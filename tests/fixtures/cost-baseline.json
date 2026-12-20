@@ -1,0 +1,74 @@
+{
+  "questions": [
+    [
+      "hi",
+      200,
+      "done",
+      "insufficient",
+      "definition",
+      "Insufficient evidence in this snapshot. Try a symbol or file path."
+    ],
+    [
+      "what changes should i do",
+      200,
+      "done",
+      "insufficient",
+      "graph",
+      "Insufficient evidence in this snapshot. Try a symbol or file path."
+    ],
+    [
+      "Explain this repository",
+      200,
+      "done",
+      "insufficient",
+      "reason",
+      "Insufficient evidence in this snapshot. Try a symbol or file path."
+    ],
+    [
+      "What can you do?",
+      200,
+      "done",
+      "insufficient",
+      "definition",
+      "Insufficient evidence in this snapshot. Try a symbol or file path."
+    ],
+    [
+      "Explain the architecture of this project.",
+      200,
+      "done",
+      "found",
+      "architecture",
+      "Static architecture · selected source locations\n\nmodels.py · Module models [1]\nDirect dependencies include dataclasses\nReferenced "
+    ],
+    [
+      "What changes if I change submit?",
+      200,
+      "done",
+      "insufficient",
+      "graph",
+      "Insufficient evidence in this snapshot. Try a symbol or file path."
+    ],
+    [
+      "What code quality issues are present?",
+      200,
+      "done",
+      "found",
+      "quality",
+      "CQ101 · Cyclomatic complexity exceeds the configured threshold. Split conditional logic into smaller, focused functions. [1]\n\nCQ10"
+    ]
+  ],
+  "models": [
+    {
+      "small": "available",
+      "coder": "unavailable",
+      "ollama": "unavailable"
+    }
+  ],
+  "before": "Checking…",
+  "after": "Checking…",
+  "probe": [
+    "available",
+    "available",
+    5343.201
+  ]
+}

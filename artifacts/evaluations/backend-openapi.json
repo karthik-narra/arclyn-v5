@@ -1,0 +1,4781 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CodeGraph AI",
+    "description": "Local repository analysis, optional mixed-language graphs, source retrieval and experimental Python risk.",
+    "version": "0.5.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Analyze Analyze Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/repository": {
+      "post": {
+        "summary": "Analyze Repository Endpoint",
+        "operationId": "analyze_repository_endpoint_analyze_repository_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RepositoryAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoryAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/graph": {
+      "post": {
+        "summary": "Analyze Graph Endpoint",
+        "operationId": "analyze_graph_endpoint_analyze_graph_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/quality/source": {
+      "post": {
+        "summary": "Analyze Quality Source Endpoint",
+        "operationId": "analyze_quality_source_endpoint_analyze_quality_source_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualitySourceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceQualityResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/quality": {
+      "post": {
+        "summary": "Analyze Quality Repository Endpoint",
+        "operationId": "analyze_quality_repository_endpoint_analyze_quality_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualityRepositoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoryQualityResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ml/model/info": {
+      "get": {
+        "tags": [
+          "Defect prediction"
+        ],
+        "summary": "Info",
+        "operationId": "info_ml_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ml/model/metrics": {
+      "get": {
+        "tags": [
+          "Defect prediction"
+        ],
+        "summary": "Metrics",
+        "operationId": "metrics_ml_model_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/defects": {
+      "post": {
+        "tags": [
+          "Defect prediction"
+        ],
+        "summary": "Defects",
+        "operationId": "defects_predict_defects_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workspace": {
+      "post": {
+        "tags": [
+          "Workspace"
+        ],
+        "summary": "Workspace",
+        "operationId": "workspace_workspace_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/index": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Create",
+        "description": "Build a new snapshot. Optionally reuse unchanged vectors from an authorized index.",
+        "operationId": "create_ai_index_post",
+        "parameters": [
+          {
+            "name": "X-Previous-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Previous-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IndexRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Ai Index Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Inspect",
+        "operationId": "inspect_ai_index_get",
+        "parameters": [
+          {
+            "name": "snapshot",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Snapshot"
+            }
+          },
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Inspect Ai Index Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Delete",
+        "operationId": "delete_ai_index_delete",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Ai Index Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/source/{part_id}": {
+      "get": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Source",
+        "operationId": "source_ai_source__part_id__get",
+        "parameters": [
+          {
+            "name": "part_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Part Id"
+            }
+          },
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Source Ai Source  Part Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/models": {
+      "get": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Models",
+        "operationId": "models_ai_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Models Ai Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/syntax": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Syntax",
+        "operationId": "syntax_ai_syntax_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Snippet"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/conversation": {
+      "get": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Conversation",
+        "operationId": "conversation_ai_conversation_get",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          },
+          {
+            "name": "X-Conversation-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Conversation-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Conversation Ai Conversation Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "New Conversation",
+        "operationId": "new_conversation_ai_conversation_post",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response New Conversation Ai Conversation Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Clear",
+        "operationId": "clear_ai_conversation_delete",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          },
+          {
+            "name": "X-Conversation-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Conversation-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Clear Ai Conversation Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/evaluation": {
+      "get": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Results",
+        "operationId": "results_ai_evaluation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Results Ai Evaluation Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/search": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Search",
+        "operationId": "search_ai_search_post",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/ask": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Ask",
+        "operationId": "ask_ai_ask_post",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Ask Ai Ask Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/regenerate": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Regenerate",
+        "operationId": "regenerate_ai_regenerate_post",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          },
+          {
+            "name": "X-Conversation-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Conversation-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Regenerate Ai Regenerate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/stream": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "Stream",
+        "description": "Newline-delimited JSON events. Disconnect to cancel generation.",
+        "operationId": "stream_ai_stream_post",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/general": {
+      "post": {
+        "tags": [
+          "Local assistant"
+        ],
+        "summary": "General",
+        "operationId": "general_ai_general_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemporaryQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/history": {
+      "post": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "History",
+        "description": "Resolve only caller-owned capabilities. Never enumerate other saved projects.",
+        "operationId": "history_ai_history_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/History"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response History Ai History Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/snapshot": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Snapshot",
+        "operationId": "snapshot_ai_snapshot_get",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Snapshot Ai Snapshot Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/compare": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Comparison",
+        "operationId": "comparison_ai_compare_get",
+        "parameters": [
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          },
+          {
+            "name": "X-Previous-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Previous-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Comparison Ai Compare Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/graph": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Graph",
+        "operationId": "graph_ai_graph_get",
+        "parameters": [
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node"
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "default": 3,
+              "title": "Depth"
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "CALLS",
+                      "INHERITS",
+                      "DEPENDS_ON",
+                      "IMPORTS",
+                      "DEFINES",
+                      "CONTAINS"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Relationship"
+            }
+          },
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/symbols": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Symbols",
+        "operationId": "symbols_ai_symbols_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Path"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Symbols Ai Symbols Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/capabilities": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Capabilities",
+        "description": "Opt-in real, bounded checks. A model alias must match before it is offered.",
+        "operationId": "capabilities_ai_capabilities_get",
+        "parameters": [
+          {
+            "name": "probe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Probe"
+            }
+          },
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Index-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Capabilities Ai Capabilities Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/reports/{section}": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Reports",
+        "description": "JSON preview by default. Complete bundles omit private conversation text.",
+        "operationId": "reports_ai_reports__section__get",
+        "parameters": [
+          {
+            "name": "section",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "complete",
+                "architecture",
+                "graph",
+                "dependencies",
+                "quality",
+                "risk",
+                "impact",
+                "tests",
+                "comparison",
+                "intelligence",
+                "languages",
+                "performance",
+                "security",
+                "conversation"
+              ],
+              "type": "string",
+              "title": "Section"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv",
+                "md",
+                "zip"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "X-Index-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "X-Index-Key"
+            }
+          },
+          {
+            "name": "X-Conversation-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Conversation-Key"
+            }
+          },
+          {
+            "name": "X-Previous-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Previous-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/runtime": {
+      "get": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Runtime",
+        "description": "Read the desktop supervisor or independently check standalone aliases.",
+        "operationId": "runtime_ai_runtime_get",
+        "parameters": [
+          {
+            "name": "ollama",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Ollama"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Runtime Ai Runtime Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/runtime/{alias}": {
+      "post": {
+        "tags": [
+          "Repository intelligence"
+        ],
+        "summary": "Select Local",
+        "description": "Request one fixed local profile. No command, path or port comes from the client.",
+        "operationId": "select_local_ai_runtime__alias__post",
+        "parameters": [
+          {
+            "name": "alias",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "small",
+                "coder",
+                "bge"
+              ],
+              "type": "string",
+              "title": "Alias"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Select Local Ai Runtime  Alias  Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisTiming": {
+        "properties": {
+          "started_at": {
+            "type": "string",
+            "title": "Started At"
+          },
+          "completed_at": {
+            "type": "string",
+            "title": "Completed At"
+          },
+          "duration_ms": {
+            "type": "number",
+            "title": "Duration Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at",
+          "completed_at",
+          "duration_ms"
+        ],
+        "title": "AnalysisTiming"
+      },
+      "AnalyzeRequest": {
+        "properties": {
+          "source_code": {
+            "type": "string",
+            "maxLength": 1000000,
+            "minLength": 1,
+            "title": "Source Code"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename",
+            "default": "<string>"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_code"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "Factor": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "contribution": {
+            "type": "number",
+            "title": "Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "value",
+          "contribution"
+        ],
+        "title": "Factor"
+      },
+      "GraphAnalysisRequest": {
+        "properties": {
+          "repository_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Repository Url"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "ignore_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Ignore Patterns"
+          },
+          "max_file_size": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "minimum": 1.0,
+            "title": "Max File Size",
+            "default": 2000000
+          },
+          "max_files": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Files",
+            "default": 5000
+          },
+          "max_total_size": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 1.0,
+            "title": "Max Total Size",
+            "default": 100000000
+          },
+          "max_workers": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Max Workers",
+            "default": 4
+          },
+          "clone_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Clone Timeout Seconds",
+            "default": 60
+          },
+          "analysis_timeout_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 1.0,
+            "title": "Analysis Timeout Seconds",
+            "default": 300
+          },
+          "max_graph_nodes": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Graph Nodes",
+            "default": 10000
+          },
+          "max_graph_edges": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Max Graph Edges",
+            "default": 25000
+          },
+          "max_algorithm_nodes": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max Algorithm Nodes",
+            "default": 3000
+          },
+          "betweenness_sample_size": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Betweenness Sample Size",
+            "default": 100
+          },
+          "max_resolution_diagnostics": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max Resolution Diagnostics",
+            "default": 1000
+          },
+          "graph_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Graph Timeout Seconds",
+            "default": 120
+          },
+          "query": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphQueryRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "repository_url"
+        ],
+        "title": "GraphAnalysisRequest"
+      },
+      "GraphAnalysisResponse": {
+        "properties": {
+          "repository": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Repository"
+          },
+          "graph": {
+            "$ref": "#/components/schemas/GraphDataResponse"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/GraphMetricsResponse"
+          },
+          "resolution_diagnostics": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Resolution Diagnostics"
+          },
+          "diagnostics_truncated": {
+            "type": "boolean",
+            "title": "Diagnostics Truncated",
+            "default": false
+          },
+          "query_result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repository",
+          "graph",
+          "metrics",
+          "resolution_diagnostics"
+        ],
+        "title": "GraphAnalysisResponse"
+      },
+      "GraphDataResponse": {
+        "properties": {
+          "directed": {
+            "type": "boolean",
+            "title": "Directed",
+            "default": true
+          },
+          "multigraph": {
+            "type": "boolean",
+            "title": "Multigraph",
+            "default": true
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNodeResponse"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdgeResponse"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "truncation_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Truncation Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nodes",
+          "edges",
+          "truncated"
+        ],
+        "title": "GraphDataResponse"
+      },
+      "GraphEdgeResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "relationship": {
+            "type": "string",
+            "title": "Relationship"
+          },
+          "resolution_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Status"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "relationship"
+        ],
+        "title": "GraphEdgeResponse"
+      },
+      "GraphMetricsResponse": {
+        "properties": {
+          "total_nodes": {
+            "type": "integer",
+            "title": "Total Nodes"
+          },
+          "total_edges": {
+            "type": "integer",
+            "title": "Total Edges"
+          },
+          "node_counts_by_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Node Counts By Type"
+          },
+          "edge_counts_by_relationship": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Edge Counts By Relationship"
+          },
+          "internal_dependency_edges": {
+            "type": "integer",
+            "title": "Internal Dependency Edges"
+          },
+          "external_dependency_edges": {
+            "type": "integer",
+            "title": "External Dependency Edges"
+          },
+          "reference_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Reference Counts"
+          },
+          "circular_dependency_groups": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Circular Dependency Groups"
+          },
+          "top_connected_components": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Top Connected Components"
+          },
+          "critical_component_ranking": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Critical Component Ranking"
+          },
+          "degree_rankings": {
+            "additionalProperties": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Degree Rankings"
+          },
+          "centrality_rankings": {
+            "additionalProperties": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Centrality Rankings"
+          },
+          "graph_density": {
+            "type": "number",
+            "title": "Graph Density"
+          },
+          "component_statistics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Component Statistics"
+          },
+          "algorithm_status": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Algorithm Status"
+          },
+          "analysis_duration_ms": {
+            "type": "number",
+            "title": "Analysis Duration Ms"
+          },
+          "definitions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Definitions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_nodes",
+          "total_edges",
+          "node_counts_by_type",
+          "edge_counts_by_relationship",
+          "internal_dependency_edges",
+          "external_dependency_edges",
+          "reference_counts",
+          "circular_dependency_groups",
+          "top_connected_components",
+          "critical_component_ranking",
+          "degree_rankings",
+          "centrality_rankings",
+          "graph_density",
+          "component_statistics",
+          "algorithm_status",
+          "analysis_duration_ms",
+          "definitions"
+        ],
+        "title": "GraphMetricsResponse"
+      },
+      "GraphNodeResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "qualified_name": {
+            "type": "string",
+            "title": "Qualified Name"
+          },
+          "node_type": {
+            "type": "string",
+            "title": "Node Type"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "qualified_name",
+          "node_type"
+        ],
+        "title": "GraphNodeResponse"
+      },
+      "GraphQueryRequest": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "bfs",
+              "dfs",
+              "incoming_dependencies",
+              "outgoing_dependencies",
+              "shortest_path",
+              "neighborhood"
+            ],
+            "title": "Kind"
+          },
+          "source_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Source Id"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          },
+          "max_depth": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Max Depth",
+            "default": 3
+          },
+          "max_results": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Max Results",
+            "default": 100
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "source_id"
+        ],
+        "title": "GraphQueryRequest"
+      },
+      "GraphView": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "title": "Snapshot"
+          },
+          "relationships": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "components": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Components"
+          },
+          "isolated": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Isolated"
+          },
+          "cycles": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Cycles"
+          },
+          "metrics": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations"
+          },
+          "root": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Root"
+          },
+          "depth": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depth"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impact"
+          },
+          "blast_radius": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blast Radius"
+          },
+          "affected_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Affected Files"
+          },
+          "related_tests": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Tests"
+          },
+          "incoming": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incoming"
+          },
+          "outgoing": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outgoing"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot",
+          "relationships",
+          "components",
+          "isolated",
+          "cycles",
+          "metrics",
+          "limitations"
+        ],
+        "title": "GraphView"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "History": {
+        "properties": {
+          "keys": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Keys"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "keys"
+        ],
+        "title": "History"
+      },
+      "IndexRequest": {
+        "properties": {
+          "repository_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repository Url"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/IndexedFile"
+                },
+                "type": "array",
+                "maxItems": 500,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "default": false
+          },
+          "polyglot": {
+            "type": "boolean",
+            "title": "Polyglot",
+            "default": false
+          },
+          "include_source": {
+            "type": "boolean",
+            "title": "Include Source",
+            "default": false
+          },
+          "embedding": {
+            "type": "string",
+            "enum": [
+              "concepts",
+              "bge"
+            ],
+            "title": "Embedding",
+            "default": "concepts"
+          },
+          "expected_snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Snapshot"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "IndexRequest"
+      },
+      "IndexedFile": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Path"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 500000,
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "source"
+        ],
+        "title": "IndexedFile"
+      },
+      "MetricReport": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "comparison": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Comparison"
+          },
+          "global_importance": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Global Importance"
+          },
+          "partitions": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Partitions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_version",
+          "comparison",
+          "global_importance",
+          "partitions"
+        ],
+        "title": "MetricReport"
+      },
+      "ModelInfo": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "status": {
+            "type": "string",
+            "const": "experimental",
+            "title": "Status"
+          },
+          "trained_at": {
+            "type": "string",
+            "title": "Trained At"
+          },
+          "dataset_sha256": {
+            "type": "string",
+            "title": "Dataset Sha256"
+          },
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_version",
+          "family",
+          "status",
+          "trained_at",
+          "dataset_sha256",
+          "schema_version",
+          "features",
+          "threshold",
+          "limitations"
+        ],
+        "title": "ModelInfo"
+      },
+      "Prediction": {
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "title": "File Path"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "predicted_class": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Predicted Class"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "calibrated_probability": {
+            "type": "null",
+            "title": "Calibrated Probability"
+          },
+          "reference_score": {
+            "type": "number",
+            "title": "Reference Score"
+          },
+          "explanations": {
+            "items": {
+              "$ref": "#/components/schemas/Factor"
+            },
+            "type": "array",
+            "title": "Explanations"
+          },
+          "missing_features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Features"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "graph_context": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Graph Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_path",
+          "model_version",
+          "predicted_class",
+          "score",
+          "reference_score",
+          "explanations",
+          "missing_features",
+          "warnings",
+          "graph_context"
+        ],
+        "title": "Prediction"
+      },
+      "PredictionReport": {
+        "properties": {
+          "operating_point": {
+            "type": "string",
+            "enum": [
+              "original",
+              "lower_false_positives"
+            ],
+            "title": "Operating Point"
+          },
+          "status": {
+            "type": "string",
+            "const": "experimental",
+            "title": "Status"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "commit_sha": {
+            "type": "string",
+            "title": "Commit Sha"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "graph_status": {
+            "type": "string",
+            "title": "Graph Status"
+          },
+          "graph_limits_reached": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Graph Limits Reached"
+          },
+          "analyzed_files": {
+            "type": "integer",
+            "title": "Analyzed Files"
+          },
+          "scored_files": {
+            "type": "integer",
+            "title": "Scored Files"
+          },
+          "skipped_files": {
+            "type": "integer",
+            "title": "Skipped Files"
+          },
+          "unsupported": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Unsupported"
+          },
+          "predictions_truncated": {
+            "type": "boolean",
+            "title": "Predictions Truncated"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "duration_ms": {
+            "type": "number",
+            "title": "Duration Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operating_point",
+          "status",
+          "model_version",
+          "commit_sha",
+          "threshold",
+          "limitations",
+          "graph_status",
+          "graph_limits_reached",
+          "analyzed_files",
+          "scored_files",
+          "skipped_files",
+          "unsupported",
+          "predictions_truncated",
+          "predictions",
+          "duration_ms"
+        ],
+        "title": "PredictionReport"
+      },
+      "PredictionRequest": {
+        "properties": {
+          "repository_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Repository Url"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "ignore_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Ignore Patterns"
+          },
+          "max_file_size": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "minimum": 1.0,
+            "title": "Max File Size",
+            "default": 2000000
+          },
+          "max_files": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Max Files",
+            "default": 500
+          },
+          "max_total_size": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": 1.0,
+            "title": "Max Total Size",
+            "default": 20000000
+          },
+          "max_workers": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Max Workers",
+            "default": 2
+          },
+          "clone_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Clone Timeout Seconds",
+            "default": 60
+          },
+          "analysis_timeout_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 1.0,
+            "title": "Analysis Timeout Seconds",
+            "default": 300
+          },
+          "operating_point": {
+            "type": "string",
+            "enum": [
+              "original",
+              "lower_false_positives"
+            ],
+            "title": "Operating Point",
+            "default": "original"
+          },
+          "max_graph_nodes": {
+            "type": "integer",
+            "maximum": 20000.0,
+            "minimum": 1.0,
+            "title": "Max Graph Nodes",
+            "default": 10000
+          },
+          "max_graph_edges": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Graph Edges",
+            "default": 25000
+          },
+          "graph_timeout_seconds": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Graph Timeout Seconds",
+            "default": 45
+          },
+          "max_predictions": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Max Predictions",
+            "default": 100
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "repository_url"
+        ],
+        "title": "PredictionRequest"
+      },
+      "QualityFindingResponse": {
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "title": "Issue Id"
+          },
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low",
+              "Info"
+            ],
+            "title": "Severity"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "title": "Confidence"
+          },
+          "file_path": {
+            "type": "string",
+            "title": "File Path"
+          },
+          "start_line": {
+            "type": "integer",
+            "title": "Start Line"
+          },
+          "end_line": {
+            "type": "integer",
+            "title": "End Line"
+          },
+          "related_symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Symbol"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "evidence": {
+            "type": "string",
+            "title": "Evidence"
+          },
+          "remediation": {
+            "type": "string",
+            "title": "Remediation"
+          },
+          "cwe": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cwe"
+          },
+          "detection_method": {
+            "type": "string",
+            "title": "Detection Method"
+          },
+          "provenance": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Provenance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "issue_id",
+          "rule_id",
+          "category",
+          "severity",
+          "confidence",
+          "file_path",
+          "start_line",
+          "end_line",
+          "related_symbol",
+          "explanation",
+          "evidence",
+          "remediation",
+          "cwe",
+          "detection_method"
+        ],
+        "title": "QualityFindingResponse"
+      },
+      "QualityRepositoryRequest": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "quality",
+                "bug",
+                "security",
+                "duplicates",
+                "graph"
+              ]
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Categories"
+          },
+          "minimum_severity": {
+            "type": "string",
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low",
+              "Info"
+            ],
+            "title": "Minimum Severity",
+            "default": "Info"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/QualityThresholdRequest"
+          },
+          "quality_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Quality Timeout Seconds",
+            "default": 120
+          },
+          "max_ast_nodes": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1000.0,
+            "title": "Max Ast Nodes",
+            "default": 250000
+          },
+          "max_findings": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max Findings",
+            "default": 500
+          },
+          "max_file_reports": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max File Reports",
+            "default": 500
+          },
+          "repository_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Repository Url"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "ignore_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Ignore Patterns"
+          },
+          "max_file_size": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "minimum": 1.0,
+            "title": "Max File Size",
+            "default": 2000000
+          },
+          "max_files": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Files",
+            "default": 5000
+          },
+          "max_total_size": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 1.0,
+            "title": "Max Total Size",
+            "default": 100000000
+          },
+          "max_workers": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Max Workers",
+            "default": 4
+          },
+          "clone_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Clone Timeout Seconds",
+            "default": 60
+          },
+          "analysis_timeout_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 1.0,
+            "title": "Analysis Timeout Seconds",
+            "default": 300
+          },
+          "max_graph_nodes": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Graph Nodes",
+            "default": 10000
+          },
+          "max_graph_edges": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Max Graph Edges",
+            "default": 25000
+          },
+          "max_algorithm_nodes": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max Algorithm Nodes",
+            "default": 3000
+          },
+          "betweenness_sample_size": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Betweenness Sample Size",
+            "default": 100
+          },
+          "max_resolution_diagnostics": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max Resolution Diagnostics",
+            "default": 1000
+          },
+          "graph_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Graph Timeout Seconds",
+            "default": 120
+          },
+          "query": {
+            "type": "null",
+            "title": "Query"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "repository_url"
+        ],
+        "title": "QualityRepositoryRequest"
+      },
+      "QualitySourceRequest": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "quality",
+                "bug",
+                "security",
+                "duplicates",
+                "graph"
+              ]
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Categories"
+          },
+          "minimum_severity": {
+            "type": "string",
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low",
+              "Info"
+            ],
+            "title": "Minimum Severity",
+            "default": "Info"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/QualityThresholdRequest"
+          },
+          "quality_timeout_seconds": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Quality Timeout Seconds",
+            "default": 30
+          },
+          "max_ast_nodes": {
+            "type": "integer",
+            "maximum": 500000.0,
+            "minimum": 1000.0,
+            "title": "Max Ast Nodes",
+            "default": 100000
+          },
+          "max_findings": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max Findings",
+            "default": 500
+          },
+          "max_file_reports": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Max File Reports",
+            "default": 500
+          },
+          "source_code": {
+            "type": "string",
+            "maxLength": 1000000,
+            "minLength": 1,
+            "title": "Source Code"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename",
+            "default": "source.py"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_code"
+        ],
+        "title": "QualitySourceRequest"
+      },
+      "QualityThresholdRequest": {
+        "properties": {
+          "max_cyclomatic_complexity": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Max Cyclomatic Complexity",
+            "default": 10
+          },
+          "max_cognitive_complexity": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Max Cognitive Complexity",
+            "default": 15
+          },
+          "max_function_lines": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Max Function Lines",
+            "default": 50
+          },
+          "max_parameters": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Max Parameters",
+            "default": 5
+          },
+          "max_nesting_depth": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Max Nesting Depth",
+            "default": 4
+          },
+          "max_class_methods": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Max Class Methods",
+            "default": 20
+          },
+          "max_class_lines": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Max Class Lines",
+            "default": 500
+          },
+          "min_duplicate_lines": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Min Duplicate Lines",
+            "description": "Minimum duplicate size: function span lines plus top-level body statement count.",
+            "default": 6
+          },
+          "max_module_dependencies": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Module Dependencies",
+            "default": 10
+          },
+          "max_incoming_dependencies": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Incoming Dependencies",
+            "default": 20
+          },
+          "min_maintainability_index": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Min Maintainability Index",
+            "default": 20.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "QualityThresholdRequest"
+      },
+      "Question": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "semantic",
+              "keyword",
+              "hybrid"
+            ],
+            "title": "Mode",
+            "default": "hybrid"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 5
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot"
+          },
+          "embedding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "concepts",
+                  "bge"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          },
+          "routing": {
+            "type": "string",
+            "enum": [
+              "automatic",
+              "deterministic",
+              "generative"
+            ],
+            "title": "Routing",
+            "default": "automatic"
+          },
+          "conversation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "coder",
+              "small",
+              "ollama"
+            ],
+            "title": "Model",
+            "default": "coder"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "Question"
+      },
+      "RepositoryAnalysisRequest": {
+        "properties": {
+          "repository_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Repository Url"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "ignore_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Ignore Patterns"
+          },
+          "max_file_size": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "minimum": 1.0,
+            "title": "Max File Size",
+            "default": 2000000
+          },
+          "max_files": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Files",
+            "default": 5000
+          },
+          "max_total_size": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 1.0,
+            "title": "Max Total Size",
+            "default": 100000000
+          },
+          "max_workers": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Max Workers",
+            "default": 4
+          },
+          "clone_timeout_seconds": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Clone Timeout Seconds",
+            "default": 60
+          },
+          "analysis_timeout_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 1.0,
+            "title": "Analysis Timeout Seconds",
+            "default": 300
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "repository_url"
+        ],
+        "title": "RepositoryAnalysisRequest"
+      },
+      "RepositoryAnalysisResponse": {
+        "properties": {
+          "repository": {
+            "$ref": "#/components/schemas/RepositoryIdentity"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/AnalysisTiming"
+          },
+          "directory_tree": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Directory Tree"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/RepositoryMetrics"
+          },
+          "largest_python_files": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Largest Python Files"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "skipped": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Skipped"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "repository",
+          "analysis",
+          "directory_tree",
+          "metrics",
+          "largest_python_files",
+          "files",
+          "skipped"
+        ],
+        "title": "RepositoryAnalysisResponse"
+      },
+      "RepositoryIdentity": {
+        "properties": {
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "requested_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Ref"
+          },
+          "commit_sha": {
+            "type": "string",
+            "title": "Commit Sha"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "owner",
+          "name",
+          "url",
+          "commit_sha"
+        ],
+        "title": "RepositoryIdentity"
+      },
+      "RepositoryMetrics": {
+        "properties": {
+          "total_files": {
+            "type": "integer",
+            "title": "Total Files",
+            "description": "Files returned by discovery: analyzed Python files, configuration files, and individually recorded skipped files. Files inside ignored directories are not traversed or counted."
+          },
+          "analyzed_python_files": {
+            "type": "integer",
+            "title": "Analyzed Python Files",
+            "description": "Python source and test files submitted to AST analysis; this count includes files that later fail analysis."
+          },
+          "configuration_files": {
+            "type": "integer",
+            "title": "Configuration Files",
+            "description": "Recognized configuration files discovered but not AST analyzed."
+          },
+          "total_lines_of_code": {
+            "type": "integer",
+            "title": "Total Lines Of Code"
+          },
+          "functions": {
+            "type": "integer",
+            "title": "Functions"
+          },
+          "methods": {
+            "type": "integer",
+            "title": "Methods"
+          },
+          "classes": {
+            "type": "integer",
+            "title": "Classes"
+          },
+          "imports": {
+            "type": "integer",
+            "title": "Imports"
+          },
+          "function_calls": {
+            "type": "integer",
+            "title": "Function Calls"
+          },
+          "source_files": {
+            "type": "integer",
+            "title": "Source Files"
+          },
+          "test_files": {
+            "type": "integer",
+            "title": "Test Files"
+          },
+          "successful_files": {
+            "type": "integer",
+            "title": "Successful Files",
+            "description": "Python files that completed AST analysis successfully."
+          },
+          "skipped_files": {
+            "type": "integer",
+            "title": "Skipped Files",
+            "description": "Files explicitly recorded as skipped during discovery."
+          },
+          "failed_files": {
+            "type": "integer",
+            "title": "Failed Files",
+            "description": "Python files that were attempted but failed; subset of analyzed_python_files."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "total_files",
+          "analyzed_python_files",
+          "configuration_files",
+          "total_lines_of_code",
+          "functions",
+          "methods",
+          "classes",
+          "imports",
+          "function_calls",
+          "source_files",
+          "test_files",
+          "successful_files",
+          "skipped_files",
+          "failed_files"
+        ],
+        "title": "RepositoryMetrics"
+      },
+      "RepositoryQualityResponse": {
+        "properties": {
+          "repository": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Repository"
+          },
+          "analysis": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Analysis"
+          },
+          "metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metrics"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/QualityFindingResponse"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "security_findings": {
+            "items": {
+              "$ref": "#/components/schemas/QualityFindingResponse"
+            },
+            "type": "array",
+            "title": "Security Findings"
+          },
+          "security_findings_truncated": {
+            "type": "boolean",
+            "title": "Security Findings Truncated"
+          },
+          "complexity": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Complexity"
+          },
+          "duplicate_groups": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Duplicate Groups"
+          },
+          "duplicate_groups_truncated": {
+            "type": "boolean",
+            "title": "Duplicate Groups Truncated"
+          },
+          "graph_analysis": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Graph Analysis"
+          },
+          "graph_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Graph Metrics"
+          },
+          "file_metrics": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "File Metrics"
+          },
+          "file_metrics_truncated": {
+            "type": "boolean",
+            "title": "File Metrics Truncated"
+          },
+          "analysis_coverage": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Analysis Coverage"
+          },
+          "skipped_files": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Skipped Files"
+          },
+          "skipped_files_truncated": {
+            "type": "boolean",
+            "title": "Skipped Files Truncated"
+          },
+          "analyzer_errors": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Analyzer Errors"
+          },
+          "analyzer_errors_truncated": {
+            "type": "boolean",
+            "title": "Analyzer Errors Truncated"
+          },
+          "report_duration_ms": {
+            "type": "number",
+            "title": "Report Duration Ms"
+          },
+          "filters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Filters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repository",
+          "analysis",
+          "metrics",
+          "findings",
+          "security_findings",
+          "security_findings_truncated",
+          "complexity",
+          "duplicate_groups",
+          "duplicate_groups_truncated",
+          "graph_analysis",
+          "graph_metrics",
+          "file_metrics",
+          "file_metrics_truncated",
+          "analysis_coverage",
+          "skipped_files",
+          "skipped_files_truncated",
+          "analyzer_errors",
+          "analyzer_errors_truncated",
+          "report_duration_ms",
+          "filters"
+        ],
+        "title": "RepositoryQualityResponse"
+      },
+      "Result": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "links": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Links"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "evidence",
+          "links",
+          "metadata"
+        ],
+        "title": "Result"
+      },
+      "Search": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "semantic",
+              "keyword",
+              "hybrid"
+            ],
+            "title": "Mode",
+            "default": "hybrid"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 5
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot"
+          },
+          "embedding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "concepts",
+                  "bge"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "Search"
+      },
+      "Snippet": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 3,
+            "title": "Path"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 24000,
+            "minLength": 1,
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "source"
+        ],
+        "title": "Snippet"
+      },
+      "SourceFile": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Path"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 500000,
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "source"
+        ],
+        "title": "SourceFile"
+      },
+      "SourceQualityResponse": {
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "title": "File Path"
+          },
+          "file_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Metrics"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/QualityFindingResponse"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "duplicate_groups": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Duplicate Groups"
+          },
+          "analysis_coverage": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Analysis Coverage"
+          },
+          "analysis_duration_ms": {
+            "type": "number",
+            "title": "Analysis Duration Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_path",
+          "file_metrics",
+          "findings",
+          "duplicate_groups",
+          "analysis_coverage",
+          "analysis_duration_ms"
+        ],
+        "title": "SourceQualityResponse"
+      },
+      "TemporaryQuestion": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "semantic",
+              "keyword",
+              "hybrid"
+            ],
+            "title": "Mode",
+            "default": "hybrid"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 5
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot"
+          },
+          "embedding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "concepts",
+                  "bge"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          },
+          "routing": {
+            "type": "string",
+            "enum": [
+              "automatic",
+              "deterministic",
+              "generative"
+            ],
+            "title": "Routing",
+            "default": "automatic"
+          },
+          "conversation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "coder",
+              "small",
+              "ollama"
+            ],
+            "title": "Model",
+            "default": "coder"
+          },
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceFile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "TemporaryQuestion"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WorkspaceReport": {
+        "properties": {
+          "sources": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Sources"
+          },
+          "languages": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Languages"
+          },
+          "references": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "repository": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Repository"
+          },
+          "metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metrics"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "nodes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "truncation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Truncation"
+          },
+          "resolutions": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Resolutions"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/RepositoryQualityResponse"
+          },
+          "ml": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Ml"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "title": "Duration Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin",
+          "repository",
+          "metrics",
+          "files",
+          "nodes",
+          "edges",
+          "truncation",
+          "resolutions",
+          "quality",
+          "ml",
+          "duration_ms"
+        ],
+        "title": "WorkspaceReport"
+      },
+      "WorkspaceRequest": {
+        "properties": {
+          "repository_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repository Url"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SourceFile"
+                },
+                "type": "array",
+                "maxItems": 500,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "default": false
+          },
+          "polyglot": {
+            "type": "boolean",
+            "title": "Polyglot",
+            "default": false
+          },
+          "include_source": {
+            "type": "boolean",
+            "title": "Include Source",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WorkspaceRequest"
+      }
+    }
+  }
+}

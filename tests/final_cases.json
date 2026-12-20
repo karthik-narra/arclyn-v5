@@ -1,0 +1,29 @@
+{
+ "sources":{
+  "rates.py":"def net_price(price, discount):\n    if discount > price:\n        raise ValueError('excess')\n    return price - discount\n",
+  "checkout.py":"from rates import net_price\ndef checkout_total(price):\n    return net_price(price, 3)\n",
+  "format.js":"export function badge(label){ return '[' + label + ']'; }",
+  "widget.js":"import {badge} from './format.js';\nexport function renderTitle(title){ debugger; return badge(title); }",
+  "currency.ts":"export interface Balance { cents: number }\nexport function toUnits(cents: number): number {return cents / 100;}",
+  "Receipt.java":"class RecordBase {}\nclass Receipt extends RecordBase {\n    int copies(){ return 2; }\n}",
+  "scale.h":"int scale_by_four(int input){return input * 4;}",
+  "main.c":"#include \"scale.h\"\nint pack_count(){return scale_by_four(3);}",
+  "ledger.cpp":"namespace Ledger {\nint remaining(int total, int spent){return total - spent;}\n}"
+ },
+ "cases":[
+  ["definition","What does net_price return and when does it raise?",["rates.py:1"],"price minus discount, ValueError if discount exceeds price"],
+  ["imports","What does checkout.py import?",["checkout.py:1"],"net_price from rates"],
+  ["call","Who calls badge?",["format.js:1","widget.js:2"],"renderTitle calls badge"],
+  ["impact","What changes if I change net_price?",["rates.py:1","checkout.py:2"],"review checkout_total as a caller"],
+  ["quality","Which quality issues affect renderTitle?",["widget.js:2"],"debugger statement"],
+  ["tests","Suggest tests for net_price",["rates.py:1"],"exercise excessive discount with ValueError and normal subtraction"],
+  ["definition","What does toUnits return?",["currency.ts:2"],"cents / 100"],
+  ["class","Which class does Receipt extend?",["Receipt.java:2"],"RecordBase"],
+  ["dependency","What does pack_count call?",["main.c:2","scale.h:1"],"scale_by_four with 3 (callee required)"],
+  ["definition","What does remaining return?",["ledger.cpp:2"],"total minus spent"],
+  ["reason","Explain why checkout_total can raise ValueError for a price of 2.",["checkout.py:2","rates.py:1"],"discount 3 exceeds price 2 so net_price raises ValueError"],
+  ["reason","Explain how badge formats a label.",["format.js:1"],"wraps it with [ and ]"],
+  ["insufficient","Where is tax_policy.yaml loaded by compute_federal_tax?",[],"absent"],
+  ["insufficient","What does refunds.ts export?",[],"absent"]
+ ]
+}

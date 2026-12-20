@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="Midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arclyn V5 · GitHub repository analysis and code knowledge graphs</title>
+  <meta name="description" content="Explore a public GitHub repository with Arclyn V5. Trace code dependencies and change impact, review Python quality findings and export reports without signing in.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Arclyn V5 · Explore a GitHub repository">
+  <meta property="og:description" content="Map dependencies, trace change impact and review code quality. Try the bundled example or a small public project.">
+  <link rel="icon" href="/ui/logo.svg">
+  <link rel="stylesheet" href="/ui/style.css">
+  <link rel="stylesheet" href="/ui/arclyn.css">
+  <script type="module" src="/ui/public.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/"><img src="/ui/logo.svg" alt="">Arclyn</a>
+    <div class="spacer"></div><button id="theme">Light theme</button></header>
+  <main class="publicDemo">
+    <small>ARCLYN V5</small>
+    <h1>Explore a GitHub repository</h1>
+    <p>Trace dependencies, check the impact of a change and review Python quality findings.</p>
+    <form id="repository">
+      <label for="url">Public GitHub URL</label>
+      <div class="wrap" style="gap:10px">
+        <input id="url" style="flex:1 1 300px;min-width:0" type="url" required maxlength="256"
+          placeholder="https://github.com/pallets/markupsafe" autocomplete="off">
+        <button class="primary" id="analyze">Analyze repository</button>
+        <button type="button" id="example">Load example</button>
+      </div>
+      <p>Default branch · Python, JavaScript, TypeScript, Java, C and C++ · Up to 100 source files, 150 KB each, 750 KB total.</p>
+      <details><summary>Limits and privacy</summary>
+        <p>Only submit public URLs. Arclyn reads the archive without running its code. Your report stays in this tab until replaced or closed. Local uploads, saved workspaces, chat and model scoring are available in the desktop version.</p>
+        <p>Archive limits are 4 MB compressed, 16 MB expanded and 2,000 entries. Graphs can have up to 1,500 nodes and 4,000 edges. Large reports may exceed the response limit. Each analysis has 30 seconds. Please allow a minute between retries when busy.</p>
+      </details>
+    </form>
+    <p id="state" role="status">Loading the order service example…</p>
+    <h2 id="project"></h2>
+    <div class="wrap" id="exports"></div>
+    <section class="pad" id="impact" aria-live="polite" hidden></section>
+    <section id="network" aria-label="Dependency graph" hidden></section>
+    <div id="output"></div>
+  </main>
+</body>
+</html>

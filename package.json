@@ -1,0 +1,19 @@
+{
+  "name": "arclyn-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "contracts": "node scripts/evidence-build.mjs",
+    "build": "node scripts/evidence-build.mjs --check && node scripts/build.mjs",
+    "test": "node --test tests/arclyn-unit.mjs",
+    "lint": "eslint frontend/*.js",
+    "typecheck": "tsc --strict --noEmit --target es2022 --module esnext frontend/evidence.ts && tsc -p tsconfig.json && tsc --strict --allowJs --checkJs --noEmit --target es2022 --module esnext frontend/contracts.js frontend/health.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "eslint": "9.39.1",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "scale": [
+    {
+      "files": 8,
+      "ingest_ms": 8.469,
+      "build_knowledge_graph_ms": 1.149,
+      "analysis_ms": 22.478,
+      "vector_ms": 0.349,
+      "save_ms": 33.023,
+      "nodes": 25,
+      "parts": 16,
+      "bytes": 48326,
+      "search_ms": 0.219,
+      "api_ms": 10.378,
+      "load_peak_python_bytes": 180455
+    },
+    {
+      "files": 60,
+      "ingest_ms": 45.041,
+      "build_knowledge_graph_ms": 5.44,
+      "analysis_ms": 80.431,
+      "vector_ms": 1.314,
+      "save_ms": 12.181,
+      "nodes": 181,
+      "parts": 120,
+      "bytes": 245178,
+      "search_ms": 1.928,
+      "api_ms": 15.869,
+      "load_peak_python_bytes": 923809
+    },
+    {
+      "files": 200,
+      "ingest_ms": 117.852,
+      "build_knowledge_graph_ms": 12.024,
+      "analysis_ms": 221.058,
+      "vector_ms": 4.358,
+      "save_ms": 21.726,
+      "nodes": 601,
+      "parts": 400,
+      "bytes": 767017,
+      "search_ms": 5.162,
+      "api_ms": 26.301,
+      "load_peak_python_bytes": 2891432
+    }
+  ],
+  "api_median_ms": {
+    "/health": 3.5,
+    "/ai/compare": 29.989,
+    "/ai/reports/complete?format=zip": 175.867,
+    "/ai/capabilities": 7.919
+  },
+  "github": {
+    "ms": 3319.45,
+    "status": 200,
+    "failures": [
+      {
+        "path": "src/markupsafe/_speedups.c",
+        "error": {
+          "message": "The selected grammar reported a syntax error."
+        }
+      }
+    ],
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "languages": {
+      "python": 12,
+      "c": 1
+    },
+    "metrics": {
+      "total_files": 38,
+      "analyzed_python_files": 12,
+      "configuration_files": 4,
+      "total_lines_of_code": 697,
+      "functions": 34,
+      "methods": 66,
+      "classes": 16,
+      "imports": 53,
+      "function_calls": 352,
+      "source_files": 5,
+      "test_files": 7,
+      "successful_files": 12,
+      "skipped_files": 21,
+      "failed_files": 1
+    },
+    "duration_ms": 3311
+  }
+}

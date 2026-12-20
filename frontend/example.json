@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "api.py",
+      "source": "from orders import place_order, cancel_order\nfrom models import Order\n\ndef submit(customer, items, country, coupon=None):\n    order = Order(customer, items, country)\n    return place_order(order, coupon)\n\ndef cancel(reference):\n    try:\n        return cancel_order(reference)\n    except:\n        return False\n"
+    },
+    {
+      "path": "orders.py",
+      "source": "from pricing import subtotal, discount\nfrom shipping import shipping_fee\nfrom store import save, remove\nfrom events import publish\nfrom models import Order\n\ndef place_order(order: Order, coupon=None):\n    if not order.items:\n        raise ValueError(\"An order needs at least one item\")\n    amount = subtotal(order.items)\n    total = amount - discount(amount, coupon) + shipping_fee(order.country)\n    reference = save(order, total)\n    publish(\"created\", reference)\n    return reference, total\n\ndef cancel_order(reference):\n    if remove(reference):\n        publish(\"cancelled\", reference)\n        return True\n    return False\n"
+    },
+    {
+      "path": "pricing.py",
+      "source": "from models import Item\n\ndef subtotal(items: list[Item]):\n    return sum(item.price * item.quantity for item in items)\n\ndef discount(amount, coupon):\n    if coupon == \"WELCOME\":\n        return amount // 10\n    if coupon == \"MEMBER\" and amount > 5000:\n        return amount // 5\n    return 0\n"
+    },
+    {
+      "path": "shipping.py",
+      "source": "def shipping_fee(country, weight=1, express=False, insured=False, remote=False, bulk=False):\n    fee = 0\n    if country == \"IN\":\n        if weight > 10:\n            fee += 900\n        elif weight > 5:\n            fee += 500\n        else:\n            fee += 250\n    elif country == \"US\" or country == \"CA\":\n        fee += 2000\n    else:\n        fee += 3000\n    if express:\n        fee *= 2\n    if insured:\n        fee += 100\n    if remote:\n        fee += 500\n    if bulk and weight > 5:\n        fee -= 200\n    return fee\n"
+    },
+    {
+      "path": "store.py",
+      "source": "from models import Order\nfrom uuid import uuid4\n\nrecords = {}\n\ndef save(order: Order, amount):\n    key = str(uuid4())\n    records[key] = (order, amount)\n    return key\n\ndef remove(key):\n    return records.pop(key, None) is not None\n"
+    },
+    {
+      "path": "events.py",
+      "source": "import logging\n\ndef publish(action, reference, history=[]):\n    history.append((action, reference))\n    logging.info(\"%s %s\", action, reference)\n    return len(history)\n"
+    },
+    {
+      "path": "models.py",
+      "source": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    name: str\n    quantity: int\n    price: int\n\n@dataclass\nclass Order:\n    customer: str\n    items: list[Item]\n    country: str\n"
+    },
+    {
+      "path": "tests/test_orders.py",
+      "source": "from orders import place_order\nfrom models import Order, Item\n\ndef test_checkout():\n    order = Order(\"guest\", [Item(\"book\", 1, 900)], \"IN\")\n    reference, total = place_order(order)\n    assert reference\n    assert total == 1150\n"
+    }
+  ]
+}

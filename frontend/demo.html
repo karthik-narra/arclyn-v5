@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="Midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arclyn · Order service demo</title>
+  <link rel="icon" href="/ui/logo.svg">
+  <link rel="stylesheet" href="/ui/style.css">
+  <link rel="stylesheet" href="/ui/arclyn.css">
+  <script type="module" src="/ui/demo.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/"><img src="/ui/logo.svg" alt="">Arclyn</a>
+    <div class="spacer"></div><button id="theme">Light theme</button></header>
+  <main class="publicDemo">
+    <small>READ-ONLY DEMO</small>
+    <h1>Order service</h1>
+    <p>Explore the bundled Python project. Select a graph node to trace possible effects on other files.</p>
+    <p>Uploads, GitHub imports, saved workspaces, ML scoring and chat are available only in local mode.</p>
+    <p id="state" role="status">Loading analysis…</p>
+    <section id="network" aria-label="Dependency graph"></section>
+    <section class="pad" id="impact" aria-live="polite"></section>
+    <div class="wrap"><a href="/ui/report.json" download="order-service.json">Download JSON</a>
+      <a href="/ui/report.pdf" download="order-service.pdf">Download PDF</a></div>
+    <div id="output"></div>
+  </main>
+</body>
+</html>

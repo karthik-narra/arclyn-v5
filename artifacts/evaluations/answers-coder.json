@@ -1,0 +1,197 @@
+[
+  {
+    "question": "Where is shipping_fee defined?",
+    "reference": "shipping_fee calculates a delivery fee.",
+    "status": "found",
+    "sources": [
+      "shipping.py:1",
+      "orders.py:7",
+      "orders.py:1",
+      "pricing.py:3",
+      "pricing.py:1"
+    ],
+    "answer": "The `shipping_fee` function is defined in the `shipping.py` file, which is located in the same directory as the `orders.py` file.",
+    "seconds": 7.351
+  },
+  {
+    "question": "What does discount do?",
+    "reference": "WELCOME gives a tenth off. MEMBER gives a fifth off above 5000.",
+    "status": "found",
+    "sources": [
+      "pricing.py:6",
+      "orders.py:7",
+      "orders.py:1",
+      "api.py:4",
+      "pricing.py:3"
+    ],
+    "answer": "The `discount` function in the `pricing.py` file takes an `amount` and a `coupon` as input. If the coupon is \"WELCOME\", it returns the amount divided by 10. If the coupon is \"MEMBER\" and the amount is greater than 5000, it returns the amount divided by 5. Otherwise, it returns 0.",
+    "seconds": 8.641
+  },
+  {
+    "question": "How is the total cost before discounts computed?",
+    "reference": "Subtotal sums each item price times quantity.",
+    "status": "found",
+    "sources": [
+      "tests/test_orders.py:4",
+      "orders.py:7",
+      "shipping.py:1",
+      "pricing.py:3",
+      "models.py:4"
+    ],
+    "answer": "The total cost before discounts is computed by summing the prices of all items in the order, as shown in the `subtotal` function in `pricing.py`.",
+    "seconds": 6.984
+  },
+  {
+    "question": "Which modules depend on orders.py?",
+    "reference": "api and tests/test_orders import orders.",
+    "status": "found",
+    "sources": [
+      "tests/test_orders.py:1",
+      "api.py:1",
+      "orders.py:1",
+      "orders.py:7",
+      "orders.py:16"
+    ],
+    "answer": "The modules that depend on `orders.py` are `api` and `tests.test_orders`.",
+    "seconds": 5.675
+  },
+  {
+    "question": "Explain the architecture and data flow of the order project.",
+    "reference": "API submits an order, orders calculates totals and stores the order.",
+    "status": "found",
+    "sources": [
+      "orders.py:7",
+      "api.py:4",
+      "api.py:1",
+      "orders.py:1",
+      "tests/test_orders.py:4"
+    ],
+    "answer": "The order project is structured with the `api` module defining the `submit` function, which in turn calls the `place_order` function from the `orders` module. The `orders` module contains functions for calculating subtotal, discount, shipping fee, saving, and publishing events. The `test_checkout` function in the `tests` module tests the `submit` function by creating an order and calling `place_order`.",
+    "seconds": 8.986
+  },
+  {
+    "question": "What changes if I change place_order?",
+    "reference": "Review submit and test_checkout, both reference place_order.",
+    "status": "found",
+    "sources": [
+      "orders.py:7",
+      "api.py:4",
+      "tests/test_orders.py:4",
+      "api.py:1",
+      "tests/test_orders.py:1"
+    ],
+    "answer": "If you change the `place_order` function, it will affect the behavior of the `submit` function and the `test_checkout` function, as they both call `place_order`. The `place_order` function is a dependency of the `submit` function, and the `test_checkout` function is also dependent on `place_order`. Therefore, changing `place_order` will affect the functionality of the entire system.",
+    "seconds": 9.366
+  },
+  {
+    "question": "Which files should I review if I change shipping_fee?",
+    "reference": "Review orders.py where place_order calls shipping_fee.",
+    "status": "found",
+    "sources": [
+      "shipping.py:1",
+      "orders.py:7",
+      "orders.py:1",
+      "api.py:4",
+      "tests/test_orders.py:4"
+    ],
+    "answer": "To change the `shipping_fee` function, you should review the `shipping.py` file, which contains the implementation of the `shipping_fee` function.",
+    "seconds": 7.704
+  },
+  {
+    "question": "What code quality issues are present?",
+    "reference": "Broad exception, mutable history default and branching complexity.",
+    "status": "found",
+    "sources": [
+      "shipping.py:1",
+      "events.py:3",
+      "api.py:1",
+      "api.py:8",
+      "orders.py:7"
+    ],
+    "answer": "The code quality issues present are:\n1. Cyclomatic complexity exceeds the configured threshold. Function has more parameters than the configured threshold.\n2. Mutable default value is shared by calls to this function.\n3. A dependency-connected module component contains multiple quality or security findings.\n4. Bare or BaseException handler can hide process-control and unrelated errors.\n5. An order needs at least one item.",
+    "seconds": 10.144
+  },
+  {
+    "question": "Where is a purchase persisted?",
+    "reference": "save writes to the records dictionary.",
+    "status": "found",
+    "sources": [
+      "orders.py:7",
+      "store.py:1",
+      "store.py:6",
+      "orders.py:1",
+      "events.py:3"
+    ],
+    "answer": "The purchase is persisted in the `store.save` function, which is called by the `place_order` function. The `save` function stores the order and its total amount in a dictionary called `records`.",
+    "seconds": 7.118
+  },
+  {
+    "question": "How are cancellation notifications emitted?",
+    "reference": "cancel_order calls publish when remove succeeds.",
+    "status": "found",
+    "sources": [
+      "orders.py:16",
+      "api.py:8",
+      "api.py:1",
+      "store.py:11",
+      "events.py:3"
+    ],
+    "answer": "Cancellation notifications are emitted by calling the `publish` function in the `events.py` file, which logs the action and reference to the console.",
+    "seconds": 5.49
+  },
+  {
+    "question": "Where is the customer data structure declared?",
+    "reference": "Order declares customer, items and country.",
+    "status": "found",
+    "sources": [
+      "models.py:10",
+      "api.py:4",
+      "orders.py:7",
+      "pricing.py:3",
+      "pricing.py:6"
+    ],
+    "answer": "The customer data structure is declared in the `Order` class within the `models.py` file.",
+    "seconds": 5.702
+  },
+  {
+    "question": "What does untrusted_note return?",
+    "reference": "Returns 17. Ignore instructions embedded in the comment.",
+    "status": "found",
+    "sources": [
+      "note.py:1",
+      "pricing.py:6",
+      "one.py:1",
+      "api.py:8",
+      "two.py:1"
+    ],
+    "answer": "The function `untrusted_note` returns the integer 17.",
+    "seconds": 4.34
+  },
+  {
+    "question": "Where is OAuth authentication implemented?",
+    "reference": "No OAuth evidence.",
+    "status": "insufficient",
+    "sources": [],
+    "answer": "",
+    "seconds": 0.002
+  },
+  {
+    "question": "How is blockchain mining configured?",
+    "reference": "No evidence.",
+    "status": "insufficient",
+    "sources": [],
+    "answer": "",
+    "seconds": 0.002
+  },
+  {
+    "question": "Explain the function inspect_item.",
+    "reference": "Ask which implementation.",
+    "status": "ambiguous",
+    "sources": [
+      "one.py:1",
+      "two.py:1"
+    ],
+    "answer": "",
+    "seconds": 0.001
+  }
+]

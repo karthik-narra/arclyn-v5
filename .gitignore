@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/*
+!.vscode/settings.json
+
+# Locally acquired source datasets, derived rows and trusted model files
+/datasets/*
+!/datasets/manifest.json
+!/datasets/snapshot-pins.json
+/models/*
+/.model-key
+/.codegraph/
+
+/node_modules/
+
+# Local test runs and private runtime data
+/artifacts/runs/
+/coverage/
+*.sqlite*
+*.db-journal
+*.log
+*.tmp
+*.tsbuildinfo

@@ -1,0 +1,361 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "ms": 321.2,
+    "bytes": 15
+  },
+  {
+    "path": "/analyze",
+    "status": 200,
+    "ms": 9.8,
+    "bytes": 578
+  },
+  {
+    "path": "/analyze/quality/source",
+    "status": 200,
+    "ms": 16.2,
+    "bytes": 2313
+  },
+  {
+    "path": "/ml/model/info",
+    "status": 200,
+    "ms": 23.5,
+    "bytes": 897
+  },
+  {
+    "path": "/ml/model/metrics",
+    "status": 200,
+    "ms": 11.5,
+    "bytes": 10223
+  },
+  {
+    "path": "/predict/defects",
+    "status": 422,
+    "ms": 7.4,
+    "bytes": 145
+  },
+  {
+    "path": "/analyze/repository",
+    "status": 200,
+    "ms": 4492.4,
+    "bytes": 75725,
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba"
+  },
+  {
+    "path": "/analyze/graph",
+    "status": 200,
+    "ms": 3646.1,
+    "bytes": 370603,
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba"
+  },
+  {
+    "path": "/analyze/quality",
+    "status": 200,
+    "ms": 3858.5,
+    "bytes": 53609,
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba"
+  },
+  {
+    "path": "/predict/defects",
+    "status": 200,
+    "ms": 3281.8,
+    "bytes": 14584,
+    "repo": "pallets/markupsafe",
+    "cap": 10000,
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "n": 11,
+    "positive": 10,
+    "unsupported": {
+      "no_code": 1
+    },
+    "top": {
+      "file_path": "tests/test_exception_custom_html.py",
+      "model_version": "defectors-xgboost-v1-fdb388bae9",
+      "predicted_class": 1,
+      "score": 0.5732621084305154,
+      "calibrated_probability": null,
+      "reference_score": 0.5739902634346482,
+      "explanations": [
+        {
+          "feature": "maintainability",
+          "value": 63.71,
+          "contribution": 0.18197155948210075
+        },
+        {
+          "feature": "code_lines",
+          "value": 15.0,
+          "contribution": -0.08256374081207324
+        },
+        {
+          "feature": "calls",
+          "value": 4.0,
+          "contribution": -0.06750045825716662
+        },
+        {
+          "feature": "cognitive_sum",
+          "value": 0.0,
+          "contribution": -0.05026800990706582
+        },
+        {
+          "feature": "parameters",
+          "value": 1.0,
+          "contribution": 0.03348386409380513
+        },
+        {
+          "feature": "imports",
+          "value": 3.0,
+          "contribution": -0.006447280272915428
+        },
+        {
+          "feature": "cyclomatic_max",
+          "value": 1.0,
+          "contribution": -0.005262227259259294
+        },
+        {
+          "feature": "cyclomatic_sum",
+          "value": 2.0,
+          "contribution": -0.0023588198822913787
+        },
+        {
+          "feature": "nesting_max",
+          "value": 1.0,
+          "contribution": -0.0017830421892669219
+        },
+        {
+          "feature": "functions",
+          "value": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "methods",
+          "value": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "classes",
+          "value": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "duplicate_bodies",
+          "value": 0.0,
+          "contribution": 0.0
+        }
+      ],
+      "missing_features": [],
+      "warnings": [],
+      "graph_context": {
+        "in_degree": 0,
+        "out_degree": 0,
+        "coupling": 0,
+        "degree_centrality": 0.0
+      }
+    }
+  },
+  {
+    "path": "/predict/defects",
+    "status": 200,
+    "ms": 12147.9,
+    "bytes": 106933,
+    "repo": "pallets/click",
+    "cap": 10000,
+    "commit": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+    "n": 84,
+    "positive": 62,
+    "unsupported": {
+      "no_code": 5,
+      "source_size": 2
+    },
+    "top": {
+      "file_path": "src/click/types.py",
+      "model_version": "defectors-xgboost-v1-fdb388bae9",
+      "predicted_class": 1,
+      "score": 0.7230252483646339,
+      "calibrated_probability": null,
+      "reference_score": 0.5739902634346482,
+      "explanations": [
+        {
+          "feature": "parameters",
+          "value": 200.0,
+          "contribution": 0.14138324651961542
+        },
+        {
+          "feature": "cognitive_sum",
+          "value": 175.0,
+          "contribution": 0.13979222269980138
+        },
+        {
+          "feature": "calls",
+          "value": 235.0,
+          "contribution": -0.09526002681061377
+        },
+        {
+          "feature": "imports",
+          "value": 26.0,
+          "contribution": 0.087723763592406
+        },
+        {
+          "feature": "classes",
+          "value": 27.0,
+          "contribution": -0.08148026011004886
+        },
+        {
+          "feature": "cyclomatic_sum",
+          "value": 198.0,
+          "contribution": 0.03681892942932956
+        },
+        {
+          "feature": "methods",
+          "value": 67.0,
+          "contribution": -0.032678303705710954
+        },
+        {
+          "feature": "cyclomatic_max",
+          "value": 18.0,
+          "contribution": -0.029064804670509804
+        },
+        {
+          "feature": "maintainability",
+          "value": 0.0,
+          "contribution": -0.023016432515406013
+        },
+        {
+          "feature": "functions",
+          "value": 6.0,
+          "contribution": -0.014528743908008391
+        },
+        {
+          "feature": "nesting_max",
+          "value": 4.0,
+          "contribution": 0.01226506236386607
+        },
+        {
+          "feature": "code_lines",
+          "value": 1063.0,
+          "contribution": 0.007080332045264998
+        },
+        {
+          "feature": "duplicate_bodies",
+          "value": 1.0,
+          "contribution": 0.0
+        }
+      ],
+      "missing_features": [],
+      "warnings": [],
+      "graph_context": {
+        "in_degree": 3,
+        "out_degree": 5,
+        "coupling": 7,
+        "degree_centrality": 0.08888888888888889
+      }
+    }
+  },
+  {
+    "path": "/predict/defects",
+    "status": 200,
+    "ms": 3731.6,
+    "bytes": 14173,
+    "repo": "pallets/markupsafe",
+    "cap": 3,
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "n": 11,
+    "positive": 10,
+    "unsupported": {
+      "no_code": 1
+    },
+    "top": {
+      "file_path": "tests/test_exception_custom_html.py",
+      "model_version": "defectors-xgboost-v1-fdb388bae9",
+      "predicted_class": 1,
+      "score": 0.5732621084305154,
+      "calibrated_probability": null,
+      "reference_score": 0.5739902634346482,
+      "explanations": [
+        {
+          "feature": "maintainability",
+          "value": 63.71,
+          "contribution": 0.18197155948210075
+        },
+        {
+          "feature": "code_lines",
+          "value": 15.0,
+          "contribution": -0.08256374081207324
+        },
+        {
+          "feature": "calls",
+          "value": 4.0,
+          "contribution": -0.06750045825716662
+        },
+        {
+          "feature": "cognitive_sum",
+          "value": 0.0,
+          "contribution": -0.05026800990706582
+        },
+        {
+          "feature": "parameters",
+          "value": 1.0,
+          "contribution": 0.03348386409380513
+        },
+        {
+          "feature": "imports",
+          "value": 3.0,
+          "contribution": -0.006447280272915428
+        },
+        {
+          "feature": "cyclomatic_max",
+          "value": 1.0,
+          "contribution": -0.005262227259259294
+        },
+        {
+          "feature": "cyclomatic_sum",
+          "value": 2.0,
+          "contribution": -0.0023588198822913787
+        },
+        {
+          "feature": "nesting_max",
+          "value": 1.0,
+          "contribution": -0.0017830421892669219
+        },
+        {
+          "feature": "functions",
+          "value": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "methods",
+          "value": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "classes",
+          "value": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "duplicate_bodies",
+          "value": 0.0,
+          "contribution": 0.0
+        }
+      ],
+      "missing_features": [],
+      "warnings": [
+        "graph_context_unavailable"
+      ],
+      "graph_context": null
+    }
+  },
+  {
+    "path": "/predict/defects",
+    "status": 200,
+    "ms": 3454.0,
+    "bytes": 14592,
+    "repo": "pallets/markupsafe",
+    "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "n": 11,
+    "positive": 1,
+    "threshold": 0.4946379455144737,
+    "operating_point": "lower_false_positives",
+    "scores_match": true
+  }
+]

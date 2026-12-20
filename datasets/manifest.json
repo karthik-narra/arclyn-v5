@@ -1,0 +1,141 @@
+{
+  "dataset": "Defectors v2",
+  "doi": "10.5281/zenodo.7708984",
+  "excluded": {
+    "duplicate_ast": 4,
+    "encoding": 3,
+    "missing": 262,
+    "no_code": 2,
+    "outside_design": 11070,
+    "parse_failed": 360,
+    "project_cap": 1524,
+    "repeat_path": 3653,
+    "size_or_binary": 292
+  },
+  "features": [
+    "code_lines",
+    "functions",
+    "methods",
+    "classes",
+    "parameters",
+    "imports",
+    "calls",
+    "cyclomatic_sum",
+    "cyclomatic_max",
+    "cognitive_sum",
+    "nesting_max",
+    "maintainability",
+    "duplicate_bodies"
+  ],
+  "input_rows": 20000,
+  "license": "CC-BY-4.0",
+  "members": {
+    "random/val": "aec773cab078b338cafa8377902afbeee0874923508c5220af1916b299b1f24b",
+    "time/test": "1f0796f9a1747853d907b7af4df11e8f6350ae8ea4e2d015931a48220edd4fd4"
+  },
+  "partitions": {
+    "test": {
+      "first": "2022-06-15T09:29:52+00:00",
+      "last": "2022-11-02T15:14:04+00:00",
+      "missing": {
+        "calls": 0,
+        "classes": 0,
+        "code_lines": 0,
+        "cognitive_sum": 0,
+        "cyclomatic_max": 0,
+        "cyclomatic_sum": 0,
+        "duplicate_bodies": 0,
+        "functions": 0,
+        "imports": 0,
+        "maintainability": 0,
+        "methods": 0,
+        "nesting_max": 0,
+        "parameters": 0
+      },
+      "positives": 116,
+      "projects": {
+        "airflow": 300,
+        "lightning": 300,
+        "openpilot": 66,
+        "poetry": 64,
+        "transformers": 109
+      },
+      "rows": 839
+    },
+    "train": {
+      "first": "1990-10-31T11:26:01+00:00",
+      "last": "2019-12-24T12:39:56+00:00",
+      "missing": {
+        "calls": 0,
+        "classes": 0,
+        "code_lines": 0,
+        "cognitive_sum": 0,
+        "cyclomatic_max": 0,
+        "cyclomatic_sum": 0,
+        "duplicate_bodies": 0,
+        "functions": 0,
+        "imports": 0,
+        "maintainability": 0,
+        "methods": 0,
+        "nesting_max": 0,
+        "parameters": 0
+      },
+      "positives": 183,
+      "projects": {
+        "ansible": 300,
+        "celery": 69,
+        "cpython": 146,
+        "django": 209,
+        "django-rest-framework": 8,
+        "numpy": 15,
+        "pandas": 145,
+        "pipenv": 2,
+        "redash": 23,
+        "scikit-learn": 116,
+        "scrapy": 15,
+        "sentry": 300,
+        "spaCy": 39
+      },
+      "rows": 1387
+    },
+    "validation": {
+      "first": "2020-01-02T05:45:26+00:00",
+      "last": "2021-12-31T02:22:47+00:00",
+      "missing": {
+        "calls": 0,
+        "classes": 0,
+        "code_lines": 0,
+        "cognitive_sum": 0,
+        "cyclomatic_max": 0,
+        "cyclomatic_sum": 0,
+        "duplicate_bodies": 0,
+        "functions": 0,
+        "imports": 0,
+        "maintainability": 0,
+        "methods": 0,
+        "nesting_max": 0,
+        "parameters": 0
+      },
+      "positives": 161,
+      "projects": {
+        "black": 8,
+        "core": 300,
+        "jax": 15,
+        "localstack": 27,
+        "ray": 254
+      },
+      "rows": 604
+    }
+  },
+  "raw_nulls": {
+    "commit": 0,
+    "content": 262,
+    "datetime": 0,
+    "filepath": 0,
+    "lines": 0,
+    "repo": 0
+  },
+  "schema": "python-file-v1",
+  "seed": 173,
+  "sha256": "fdb388bae91a32d17b2cc1061a1e00e7371340589097504fae0842e5e08fd6ad"
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 554" font-family="Segoe UI,Arial,sans-serif" role="img">
+<title>XGBoost across the five test projects</title>
+<rect width="100%" height="100%" fill="#f6f9fc"/>
+<text x="32" y="46" font-size="26" fill="#122c43" font-weight="700">XGBoost across the five test projects</text>
+<text x="32" y="77" font-size="16" fill="#466176" font-weight="400">Compare each project with its own positive fraction. The pooled result can hide large differences.</text>
+<text x="32" y="116" font-size="12" fill="#466176" font-weight="700">CODEGRAPH   /   DEFECTORS</text>
+<text x="252" y="116" font-size="16" fill="#3155b5" font-weight="700">Prior AP</text>
+<text x="604" y="116" font-size="16" fill="#00796d" font-weight="700">Model AP</text>
+<rect x="22" y="133" width="916" height="64" rx="6" fill="white"/>
+<text x="33" y="171" font-size="17" fill="#122c43" font-weight="600">airflow</text>
+<rect x="252" y="155" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="252" y="155" width="10.59" height="20" rx="3" fill="#3155b5"/>
+<text x="494" y="171" font-size="17" fill="#122c43" font-weight="600">0.047</text>
+<rect x="604" y="155" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="604" y="155" width="9.58" height="20" rx="3" fill="#00796d"/>
+<text x="846" y="171" font-size="17" fill="#122c43" font-weight="600">0.042</text>
+<rect x="22" y="205" width="916" height="64" rx="6" fill="white"/>
+<text x="33" y="243" font-size="17" fill="#122c43" font-weight="600">lightning</text>
+<rect x="252" y="227" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="252" y="227" width="41.62" height="20" rx="3" fill="#3155b5"/>
+<text x="494" y="243" font-size="17" fill="#122c43" font-weight="600">0.183</text>
+<rect x="604" y="227" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="604" y="227" width="42.47" height="20" rx="3" fill="#00796d"/>
+<text x="846" y="243" font-size="17" fill="#122c43" font-weight="600">0.187</text>
+<rect x="22" y="277" width="916" height="64" rx="6" fill="white"/>
+<text x="33" y="315" font-size="17" fill="#122c43" font-weight="600">openpilot</text>
+<rect x="252" y="299" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="252" y="299" width="6.88" height="20" rx="3" fill="#3155b5"/>
+<text x="494" y="315" font-size="17" fill="#122c43" font-weight="600">0.030</text>
+<rect x="604" y="299" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="604" y="299" width="10.44" height="20" rx="3" fill="#00796d"/>
+<text x="846" y="315" font-size="17" fill="#122c43" font-weight="600">0.046</text>
+<rect x="22" y="349" width="916" height="64" rx="6" fill="white"/>
+<text x="33" y="387" font-size="17" fill="#122c43" font-weight="600">poetry</text>
+<rect x="252" y="371" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="252" y="371" width="49.66" height="20" rx="3" fill="#3155b5"/>
+<text x="494" y="387" font-size="17" fill="#122c43" font-weight="600">0.219</text>
+<rect x="604" y="371" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="604" y="371" width="44.14" height="20" rx="3" fill="#00796d"/>
+<text x="846" y="387" font-size="17" fill="#122c43" font-weight="600">0.194</text>
+<rect x="22" y="421" width="916" height="64" rx="6" fill="white"/>
+<text x="33" y="459" font-size="17" fill="#122c43" font-weight="600">transformers</text>
+<rect x="252" y="443" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="252" y="443" width="64.56" height="20" rx="3" fill="#3155b5"/>
+<text x="494" y="459" font-size="17" fill="#122c43" font-weight="600">0.284</text>
+<rect x="604" y="443" width="227" height="20" rx="3" fill="#e5ecf3"/>
+<rect x="604" y="443" width="131.15" height="20" rx="3" fill="#00796d"/>
+<text x="846" y="459" font-size="17" fill="#122c43" font-weight="600">0.578</text>
+<text x="32" y="534" font-size="14" fill="#466176" font-weight="400">Shared scale from 0 to 1.00     /     AP = average precision</text>
+</svg>

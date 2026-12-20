@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="Midnight">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script src="/ui/theme.js"></script>
+    <title>Arclyn · Architecture intelligence</title>
+    <link rel="stylesheet" href="/ui/style.css" />
+    <link rel="stylesheet" href="/ui/assistant.css" />
+    <link rel="stylesheet" href="/ui/arclyn.css" />
+    <link rel="icon" href="/ui/logo.svg" />
+    <script type="module" src="/ui/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home"><img src="/ui/logo.svg" alt="" />Arclyn</a>
+      <nav aria-label="Primary"></nav>
+      <div class="spacer"></div>
+      <button id="find" aria-label="Search"></button><button id="themes" aria-label="Theme"></button
+      ><button id="more" aria-label="More options">•••</button>
+    </header>
+    <div id="rail" hidden></div>
+    <main></main>
+    <dialog id="analysisBox" aria-labelledby="modalTitle">
+      <form id="analysis">
+        <div class="row">
+          <h2 id="modalTitle">New analysis</h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="tabs"></div>
+        <div id="inputs"></div>
+        <label class="check"><input type="checkbox" id="ml" /> Include experimental ML scores</label>
+        <p>
+          Scores are uncalibrated and can miss defects or flag clean files. Static checks always run.
+        </p>
+        <div id="error" role="alert"></div>
+        <button class="primary" id="submit">Run analysis →</button>
+      </form>
+    </dialog>
+    <dialog id="popup" aria-label="Options"></dialog>
+    <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

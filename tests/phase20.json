@@ -1,0 +1,217 @@
+{
+  "h11": {
+    "files": [
+      "h11/_util.py"
+    ],
+    "cases": [
+      [
+        "function",
+        "When does bytesify raise TypeError?",
+        [
+          "bytesify"
+        ],
+        "Integer input"
+      ],
+      [
+        "function",
+        "What does validate return on success and raise on mismatch?",
+        [
+          "validate"
+        ],
+        "match.groupdict() and LocalProtocolError"
+      ],
+      [
+        "class",
+        "Which base class does RemoteProtocolError inherit from?",
+        [
+          "RemoteProtocolError"
+        ],
+        "ProtocolError"
+      ],
+      [
+        "tests",
+        "Suggest tests for bytesify.",
+        [
+          "bytesify"
+        ],
+        "Bytes unchanged and integer raises TypeError"
+      ],
+      [
+        "reasoning",
+        "Why might bytesify fail for non-ASCII text?",
+        [
+          "bytesify"
+        ],
+        "ASCII encoding rejects non-ASCII characters"
+      ],
+      [
+        "absent",
+        "Where is cloud_sync.py?",
+        [],
+        "absent"
+      ]
+    ]
+  },
+  "pluggy": {
+    "files": [
+      "pluggy/_result.py"
+    ],
+    "cases": [
+      [
+        "function",
+        "What does force_result reset?",
+        [
+          "Result.force_result"
+        ],
+        "Exception and traceback cleared"
+      ],
+      [
+        "function",
+        "How does get_result handle exceptions?",
+        [
+          "Result.get_result"
+        ],
+        "Raises exception with saved traceback, returns stored result otherwise"
+      ],
+      [
+        "function",
+        "What does force_exception change?",
+        [
+          "Result.force_exception"
+        ],
+        "Clears result, sets exception and traceback"
+      ],
+      [
+        "class",
+        "Which class defines force_result and force_exception?",
+        [
+          "Result.force_result",
+          "Result.force_exception"
+        ],
+        "Result owns both"
+      ],
+      [
+        "absent",
+        "Explain missing_widget_factory",
+        [],
+        "absent"
+      ]
+    ]
+  },
+  "idna": {
+    "files": [
+      "idna/intranges.py"
+    ],
+    "cases": [
+      [
+        "function",
+        "What does _encode_range return?",
+        [
+          "_encode_range"
+        ],
+        "start shifted left 32 OR end"
+      ],
+      [
+        "imports",
+        "What does intranges.py import?",
+        [
+          "intranges"
+        ],
+        "bisect"
+      ],
+      [
+        "calls",
+        "Which functions call _decode_range?",
+        [
+          "_decode_range",
+          "intranges_contain"
+        ],
+        "intranges_contain"
+      ],
+      [
+        "reasoning",
+        "Why does intranges_contain check both neighbors of the insertion point?",
+        [
+          "intranges_contain"
+        ],
+        "Preceding range contains value or next starts exactly there"
+      ],
+      [
+        "absent",
+        "Where is postgres_adapter.py?",
+        [],
+        "absent"
+      ]
+    ]
+  },
+  "ledger": {
+    "sources": {
+      "api.py": "from ledger import charge\n\ndef checkout(amount):\n    return charge(amount)\n",
+      "ledger.py": "from rules import fee\n\ndef charge(amount):\n    return amount + fee(amount)\n",
+      "rules.py": "def fee(amount):\n    if amount < 0:\n        raise ValueError('negative')\n    return amount // 10\n",
+      "audit.py": "def record(value, entries=[]):\n    entries.append(value)\n    return entries\n"
+    },
+    "cases": [
+      [
+        "architecture",
+        "Explain the architecture of this project.",
+        [
+          "api",
+          "ledger"
+        ],
+        "api depends on ledger which depends on rules"
+      ],
+      [
+        "impact",
+        "What changes if I change fee?",
+        [
+          "fee",
+          "charge",
+          "checkout"
+        ],
+        "charge calls fee and checkout calls charge"
+      ],
+      [
+        "bug",
+        "What quality issues are present in audit.py?",
+        [
+          "record"
+        ],
+        "Mutable default shared across calls"
+      ],
+      [
+        "suggestion",
+        "Suggest a fix for the issue in record.",
+        [
+          "record"
+        ],
+        "Use None and initialize fresh list"
+      ],
+      [
+        "tests",
+        "Generate tests for fee.",
+        [
+          "fee"
+        ],
+        "Negative raises ValueError otherwise amount // 10"
+      ],
+      [
+        "statistics",
+        "How many Python files are indexed?",
+        [
+          "api",
+          "ledger",
+          "rules",
+          "audit"
+        ],
+        "4"
+      ],
+      [
+        "absent",
+        "Explain stripe_webhook.py",
+        [],
+        "absent"
+      ]
+    ]
+  }
+}

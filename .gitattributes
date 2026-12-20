@@ -1,0 +1,4 @@
+docs/ml-results.json -text
+datasets/manifest.json -text
+docs/*-selection.json text eol=lf
+docs/*-evaluation.json text eol=lf

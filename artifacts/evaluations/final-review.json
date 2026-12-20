@@ -1,0 +1,401 @@
+{
+  "rubric": "Assistant review against prewritten references and fixture text. No generator grading. Missing-context cases excluded from answer rates. Occurrences validate the located code, not truth of surrounding prose.",
+  "models": {
+    "small": {
+      "answerable": 12,
+      "complete": 11,
+      "grounded": 11,
+      "strict": 10,
+      "relevant": 12,
+      "unsupported": 1,
+      "fullySupported": 10,
+      "withCitation": 12,
+      "occurrences": 15,
+      "correctLocations": 15,
+      "abstentions": 2,
+      "mean14ms": 873.99,
+      "meanRetrieval14ms": 39.24,
+      "meanGeneration2ms": 5832.67,
+      "cases": [
+        {
+          "q": "What does net_price return and when does it raise?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "rates.py:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does checkout.py import?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "checkout.py:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Who calls badge?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "format.js:1",
+            "widget.js:2"
+          ],
+          "correctLocations": 2,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What changes if I change net_price?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "rates.py:1",
+            "checkout.py:2"
+          ],
+          "correctLocations": 2,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Which quality issues affect renderTitle?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "widget.js:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Suggest tests for net_price",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "rates.py:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does toUnits return?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "currency.ts:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Which class does Receipt extend?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "Receipt.java:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does pack_count call?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "main.c:2",
+            "scale.h:1"
+          ],
+          "correctLocations": 2,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does remaining return?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "ledger.cpp:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Explain why checkout_total can raise ValueError for a price of 2.",
+          "complete": false,
+          "grounded": true,
+          "strict": false,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "checkout.py:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": false,
+          "review": "Guard and discount present separately. Missing explicit comparison for this price and citation for guard."
+        },
+        {
+          "q": "Explain how badge formats a label.",
+          "complete": true,
+          "grounded": false,
+          "strict": false,
+          "relevant": true,
+          "unsupported": true,
+          "cited": [
+            "format.js:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": false,
+          "review": "Wrapping is right. Purpose and debugger explanation speculative."
+        },
+        {
+          "q": "Where is tax_policy.yaml loaded by compute_federal_tax?",
+          "abstained": true
+        },
+        {
+          "q": "What does refunds.ts export?",
+          "abstained": true
+        }
+      ]
+    },
+    "coder": {
+      "answerable": 12,
+      "complete": 11,
+      "grounded": 10,
+      "strict": 10,
+      "relevant": 12,
+      "unsupported": 2,
+      "fullySupported": 10,
+      "withCitation": 12,
+      "occurrences": 17,
+      "correctLocations": 17,
+      "abstentions": 2,
+      "mean14ms": 1963.76,
+      "meanRetrieval14ms": 40.85,
+      "meanGeneration2ms": 13451.31,
+      "cases": [
+        {
+          "q": "What does net_price return and when does it raise?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "rates.py:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does checkout.py import?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "checkout.py:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Who calls badge?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "format.js:1",
+            "widget.js:2"
+          ],
+          "correctLocations": 2,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What changes if I change net_price?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "rates.py:1",
+            "checkout.py:2"
+          ],
+          "correctLocations": 2,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Which quality issues affect renderTitle?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "widget.js:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Suggest tests for net_price",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "rates.py:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does toUnits return?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "currency.ts:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Which class does Receipt extend?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "Receipt.java:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does pack_count call?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "main.c:2",
+            "scale.h:1"
+          ],
+          "correctLocations": 2,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "What does remaining return?",
+          "complete": true,
+          "grounded": true,
+          "strict": true,
+          "relevant": true,
+          "unsupported": false,
+          "cited": [
+            "ledger.cpp:2"
+          ],
+          "correctLocations": 1,
+          "fullySupported": true,
+          "review": "Reference matched. Check cited body or pair of caller and callee."
+        },
+        {
+          "q": "Explain why checkout_total can raise ValueError for a price of 2.",
+          "complete": false,
+          "grounded": false,
+          "strict": false,
+          "relevant": true,
+          "unsupported": true,
+          "cited": [
+            "checkout.py:2",
+            "rates.py:1",
+            "checkout.py:2"
+          ],
+          "correctLocations": 3,
+          "fullySupported": false,
+          "review": "Result contradicts branch despite correctly located functions."
+        },
+        {
+          "q": "Explain how badge formats a label.",
+          "complete": true,
+          "grounded": false,
+          "strict": false,
+          "relevant": true,
+          "unsupported": true,
+          "cited": [
+            "format.js:1"
+          ],
+          "correctLocations": 1,
+          "fullySupported": false,
+          "review": "Wrapping is right. Adds nonexistent caller and input."
+        },
+        {
+          "q": "Where is tax_policy.yaml loaded by compute_federal_tax?",
+          "abstained": true
+        },
+        {
+          "q": "What does refunds.ts export?",
+          "abstained": true
+        }
+      ]
+    }
+  }
+}

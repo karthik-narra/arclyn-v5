@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: arclyn-v5
+    runtime: docker
+    plan: free
+    branch: main
+    region: singapore
+    autoDeployTrigger: off
+    healthCheckPath: /ready
+    envVars:
+      - key: ARCLYN_MODE
+        value: public
+      - key: PORT
+        value: "8000"

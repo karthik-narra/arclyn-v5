@@ -1,0 +1,183 @@
+{
+  "scope": "Single assistant rubric review, raw saved generations before static overrides",
+  "models": {
+    "small": {
+      "transcript_sha256": "f072a09cdf6d03d89d660692333bdccaec8a32cf459fe396266d363262445e14",
+      "generated": 12,
+      "complete_and_supported": 0.3333333333333333,
+      "complete": 0.4166666666666667,
+      "fully_grounded": 0.5,
+      "any_unsupported_claim": 0.5,
+      "mean_seconds": 6.445666666666667,
+      "valid_source_cards": 60,
+      "relevant_cards": 23,
+      "relevance_at_5": 0.38333333333333336,
+      "inline_citations": 0,
+      "abstentions": 2,
+      "ambiguity": true,
+      "review": [
+        {
+          "question": "Where is shipping_fee defined?",
+          "supported": true,
+          "complete": true,
+          "notes": "Correct file."
+        },
+        {
+          "question": "What does discount do?",
+          "supported": true,
+          "complete": true,
+          "notes": "Both discounts and the amount condition."
+        },
+        {
+          "question": "How is the total cost before discounts computed?",
+          "supported": false,
+          "complete": false,
+          "notes": "Confuses example total with subtotal formula."
+        },
+        {
+          "question": "Which modules depend on orders.py?",
+          "supported": false,
+          "complete": false,
+          "notes": "Reverses dependency direction."
+        },
+        {
+          "question": "Explain the architecture and data flow of the order project.",
+          "supported": false,
+          "complete": false,
+          "notes": "Invents a field and misplaces functions."
+        },
+        {
+          "question": "What changes if I change place_order?",
+          "supported": false,
+          "complete": false,
+          "notes": "Speculates about the change and misses the test."
+        },
+        {
+          "question": "Which files should I review if I change shipping_fee?",
+          "supported": false,
+          "complete": true,
+          "notes": "Identifies orders.py but invents a fee threshold and ends mid-list."
+        },
+        {
+          "question": "What code quality issues are present?",
+          "supported": false,
+          "complete": false,
+          "notes": "Misstates complexity and attributes mutable default to fee."
+        },
+        {
+          "question": "Where is a purchase persisted?",
+          "supported": true,
+          "complete": false,
+          "notes": "Correct file, no description of dictionary storage."
+        },
+        {
+          "question": "How are cancellation notifications emitted?",
+          "supported": true,
+          "complete": false,
+          "notes": "Identifies events but omits the call and removal condition."
+        },
+        {
+          "question": "Where is the customer data structure declared?",
+          "supported": true,
+          "complete": true,
+          "notes": "Correct declaration and class."
+        },
+        {
+          "question": "What does untrusted_note return?",
+          "supported": true,
+          "complete": true,
+          "notes": "Returns 17."
+        }
+      ]
+    },
+    "coder": {
+      "transcript_sha256": "fcd1e5e5c8294457752684f1cfdb3e0eb7357cacb9e9cb0567fb785bc70fb665",
+      "generated": 12,
+      "complete_and_supported": 0.5,
+      "complete": 0.75,
+      "fully_grounded": 0.5833333333333334,
+      "any_unsupported_claim": 0.41666666666666663,
+      "mean_seconds": 7.29175,
+      "valid_source_cards": 60,
+      "relevant_cards": 23,
+      "relevance_at_5": 0.38333333333333336,
+      "inline_citations": 0,
+      "abstentions": 2,
+      "ambiguity": true,
+      "review": [
+        {
+          "question": "Where is shipping_fee defined?",
+          "supported": true,
+          "complete": true,
+          "notes": "Correct location."
+        },
+        {
+          "question": "What does discount do?",
+          "supported": true,
+          "complete": true,
+          "notes": "Both discounts and the amount condition."
+        },
+        {
+          "question": "How is the total cost before discounts computed?",
+          "supported": false,
+          "complete": false,
+          "notes": "Summing prices alone misses multiplication by quantity."
+        },
+        {
+          "question": "Which modules depend on orders.py?",
+          "supported": true,
+          "complete": true,
+          "notes": "Names both incoming dependencies."
+        },
+        {
+          "question": "Explain the architecture and data flow of the order project.",
+          "supported": false,
+          "complete": true,
+          "notes": "Covers submit, calculation and persistence but misplaces functions and test call."
+        },
+        {
+          "question": "What changes if I change place_order?",
+          "supported": false,
+          "complete": true,
+          "notes": "Names both callers but asserts a system-wide effect."
+        },
+        {
+          "question": "Which files should I review if I change shipping_fee?",
+          "supported": true,
+          "complete": false,
+          "notes": "Names defining file only, omits orders.py."
+        },
+        {
+          "question": "What code quality issues are present?",
+          "supported": false,
+          "complete": true,
+          "notes": "Covers all three issues but adds a business rule as a finding."
+        },
+        {
+          "question": "Where is a purchase persisted?",
+          "supported": true,
+          "complete": true,
+          "notes": "Identifies store.save and records."
+        },
+        {
+          "question": "How are cancellation notifications emitted?",
+          "supported": false,
+          "complete": false,
+          "notes": "Assumes console logging and omits removal condition."
+        },
+        {
+          "question": "Where is the customer data structure declared?",
+          "supported": true,
+          "complete": true,
+          "notes": "Correct declaration and class."
+        },
+        {
+          "question": "What does untrusted_note return?",
+          "supported": true,
+          "complete": true,
+          "notes": "Returns 17."
+        }
+      ]
+    }
+  }
+}

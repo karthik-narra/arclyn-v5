@@ -1,0 +1,3808 @@
+{
+  "runtime": {
+    "bge": {
+      "start_ms": 1887.84,
+      "sha256": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+      "peak_working_set_mib": 69.05
+    },
+    "small": {
+      "start_ms": 2578.78,
+      "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "probe": {
+        "checked_at": "2026-12-20T08:02:21.674578+00:00",
+        "api": "available",
+        "analysis": "available",
+        "graph": "available",
+        "reports": "available",
+        "rag": "available",
+        "risk": "defectors-xgboost-v1-fdb388bae9",
+        "embedding": {
+          "concepts": "concepts-v1",
+          "bge": "bge-small-en-v1.5-f16"
+        },
+        "retrieval": [
+          "keyword",
+          "semantic",
+          "hybrid"
+        ],
+        "routing": [
+          "automatic",
+          "deterministic",
+          "generative"
+        ],
+        "bge": "available",
+        "models": {
+          "small": {
+            "model": "small",
+            "available": true,
+            "state": "available",
+            "endpoint": "http://127.0.0.1:62918/v1"
+          },
+          "coder": {
+            "model": "coder",
+            "available": false,
+            "state": "unavailable",
+            "endpoint": "http://127.0.0.1:62919/v1"
+          },
+          "ollama": {
+            "model": "qwen2.5-coder:1.5b",
+            "available": false,
+            "state": "unavailable",
+            "endpoint": "http://127.0.0.1:11434/v1"
+          }
+        },
+        "index": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "repository": "local",
+          "provider": "bge-small-en-v1.5-f16",
+          "schema": "span-graph-v2",
+          "created": "2026-12-20T08:02:17.501352+00:00",
+          "version": 1,
+          "chunks": 22,
+          "reused": 0,
+          "stale": false,
+          "truncated": [],
+          "failed": 0,
+          "skipped": 0,
+          "ready": true,
+          "configuration": null,
+          "requires_rebuild": "When provider, embedding version, indexing options or source change"
+        },
+        "scope": "per request",
+        "index_limit": 20,
+        "max_index_bytes": 32000000,
+        "elapsed_ms": 5729.251
+      },
+      "peak_working_set_mib": 583.68
+    },
+    "coder": {
+      "start_ms": 6494.66,
+      "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "probe": {
+        "checked_at": "2026-12-20T08:02:59.843239+00:00",
+        "api": "available",
+        "analysis": "available",
+        "graph": "available",
+        "reports": "available",
+        "rag": "available",
+        "risk": "defectors-xgboost-v1-fdb388bae9",
+        "embedding": {
+          "concepts": "concepts-v1",
+          "bge": "bge-small-en-v1.5-f16"
+        },
+        "retrieval": [
+          "keyword",
+          "semantic",
+          "hybrid"
+        ],
+        "routing": [
+          "automatic",
+          "deterministic",
+          "generative"
+        ],
+        "bge": "available",
+        "models": {
+          "small": {
+            "model": "small",
+            "available": false,
+            "state": "unavailable",
+            "endpoint": "http://127.0.0.1:62918/v1"
+          },
+          "coder": {
+            "model": "coder",
+            "available": true,
+            "state": "available",
+            "endpoint": "http://127.0.0.1:62919/v1"
+          },
+          "ollama": {
+            "model": "qwen2.5-coder:1.5b",
+            "available": false,
+            "state": "unavailable",
+            "endpoint": "http://127.0.0.1:11434/v1"
+          }
+        },
+        "index": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "repository": "local",
+          "provider": "bge-small-en-v1.5-f16",
+          "schema": "span-graph-v2",
+          "created": "2026-12-20T08:02:17.501352+00:00",
+          "version": 1,
+          "chunks": 22,
+          "reused": 0,
+          "stale": false,
+          "truncated": [],
+          "failed": 0,
+          "skipped": 0,
+          "ready": true,
+          "configuration": null,
+          "requires_rebuild": "When provider, embedding version, indexing options or source change"
+        },
+        "scope": "per request",
+        "index_limit": 20,
+        "max_index_bytes": 32000000,
+        "elapsed_ms": 5764.329
+      },
+      "peak_working_set_mib": 1820.44
+    }
+  },
+  "retrieval": {
+    "concepts-v1": {
+      "build_ms": 1.7,
+      "reuse_ms": 0.23,
+      "reused": 22,
+      "keyword": {
+        "mean": {
+          "recall1": 0.75,
+          "precision1": 0.9167,
+          "hit1": 0.9167,
+          "recall3": 0.9583,
+          "precision3": 0.4167,
+          "hit3": 1,
+          "recall5": 0.9583,
+          "precision5": 0.25,
+          "hit5": 1,
+          "recall10": 0.9583,
+          "precision10": 0.125,
+          "hit10": 1,
+          "rr": 0.9583,
+          "ndcg10": 0.9303
+        },
+        "median_ms": 1.08,
+        "max_ms": 2.99,
+        "special": {
+          "Where is tax_policy.yaml loaded by compute_federal_tax?": "insufficient",
+          "What does refunds.ts export?": "insufficient"
+        },
+        "questions": 12,
+        "individual": [
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.9197207891481876
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.0,
+            "precision1": 0.0,
+            "hit1": 0,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 0.5,
+            "ndcg10": 0.6309297535714575
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 0.5,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 0.5,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 0.5,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.6131471927654584
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          }
+        ]
+      },
+      "semantic": {
+        "mean": {
+          "recall1": 0.75,
+          "precision1": 0.9167,
+          "hit1": 0.9167,
+          "recall3": 0.9583,
+          "precision3": 0.4167,
+          "hit3": 1,
+          "recall5": 0.9583,
+          "precision5": 0.25,
+          "hit5": 1,
+          "recall10": 0.9583,
+          "precision10": 0.125,
+          "hit10": 1,
+          "rr": 0.9583,
+          "ndcg10": 0.9236
+        },
+        "median_ms": 0.78,
+        "max_ms": 1.14,
+        "special": {
+          "Where is tax_policy.yaml loaded by compute_federal_tax?": "insufficient",
+          "What does refunds.ts export?": "insufficient"
+        },
+        "questions": 12,
+        "individual": [
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.9197207891481876
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.9197207891481876
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.0,
+            "precision1": 0.0,
+            "hit1": 0,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 0.5,
+            "ndcg10": 0.6309297535714575
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 0.5,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 0.5,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 0.5,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.6131471927654584
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          }
+        ]
+      },
+      "hybrid": {
+        "mean": {
+          "recall1": 0.75,
+          "precision1": 0.9167,
+          "hit1": 0.9167,
+          "recall3": 1.0,
+          "precision3": 0.4444,
+          "hit3": 1,
+          "recall5": 1.0,
+          "precision5": 0.2667,
+          "hit5": 1,
+          "recall10": 1.0,
+          "precision10": 0.1333,
+          "hit10": 1,
+          "rr": 0.9583,
+          "ndcg10": 0.9692
+        },
+        "median_ms": 0.79,
+        "max_ms": 0.95,
+        "special": {
+          "Where is tax_policy.yaml loaded by compute_federal_tax?": "insufficient",
+          "What does refunds.ts export?": "insufficient"
+        },
+        "questions": 12,
+        "individual": [
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.0,
+            "precision1": 0.0,
+            "hit1": 0,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 0.5,
+            "ndcg10": 0.6309297535714575
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          }
+        ]
+      }
+    },
+    "bge-small-en-v1.5-f16": {
+      "build_ms": 1174.19,
+      "reuse_ms": 0.31,
+      "reused": 22,
+      "keyword": {
+        "mean": {
+          "recall1": 0.75,
+          "precision1": 0.9167,
+          "hit1": 0.9167,
+          "recall3": 0.9583,
+          "precision3": 0.4167,
+          "hit3": 1,
+          "recall5": 0.9583,
+          "precision5": 0.25,
+          "hit5": 1,
+          "recall10": 0.9583,
+          "precision10": 0.125,
+          "hit10": 1,
+          "rr": 0.9583,
+          "ndcg10": 0.9303
+        },
+        "median_ms": 2.17,
+        "max_ms": 3.66,
+        "special": {
+          "Where is tax_policy.yaml loaded by compute_federal_tax?": "insufficient",
+          "What does refunds.ts export?": "insufficient"
+        },
+        "questions": 12,
+        "individual": [
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.9197207891481876
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.0,
+            "precision1": 0.0,
+            "hit1": 0,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 0.5,
+            "ndcg10": 0.6309297535714575
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 0.5,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 0.5,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 0.5,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.6131471927654584
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          }
+        ]
+      },
+      "semantic": {
+        "mean": {
+          "recall1": 0.8333,
+          "precision1": 1.0,
+          "hit1": 1,
+          "recall3": 0.9583,
+          "precision3": 0.4167,
+          "hit3": 1,
+          "recall5": 0.9583,
+          "precision5": 0.25,
+          "hit5": 1,
+          "recall10": 0.9583,
+          "precision10": 0.125,
+          "hit10": 1,
+          "rr": 1.0,
+          "ndcg10": 0.9544
+        },
+        "median_ms": 17.63,
+        "max_ms": 975.7,
+        "special": {
+          "Where is tax_policy.yaml loaded by compute_federal_tax?": "insufficient",
+          "What does refunds.ts export?": "insufficient"
+        },
+        "questions": 12,
+        "individual": [
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.9197207891481876
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.9197207891481876
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 0.5,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 0.5,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 0.5,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 0.6131471927654584
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          }
+        ]
+      },
+      "hybrid": {
+        "mean": {
+          "recall1": 0.75,
+          "precision1": 0.9167,
+          "hit1": 0.9167,
+          "recall3": 1.0,
+          "precision3": 0.4444,
+          "hit3": 1,
+          "recall5": 1.0,
+          "precision5": 0.2667,
+          "hit5": 1,
+          "recall10": 1.0,
+          "precision10": 0.1333,
+          "hit10": 1,
+          "rr": 0.9583,
+          "ndcg10": 0.9692
+        },
+        "median_ms": 17.71,
+        "max_ms": 24.98,
+        "special": {
+          "Where is tax_policy.yaml loaded by compute_federal_tax?": "insufficient",
+          "What does refunds.ts export?": "insufficient"
+        },
+        "questions": 12,
+        "individual": [
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.0,
+            "precision1": 0.0,
+            "hit1": 0,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 0.5,
+            "ndcg10": 0.6309297535714575
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 0.5,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.6666666666666666,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.4,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.2,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          },
+          {
+            "recall1": 1.0,
+            "precision1": 1.0,
+            "hit1": 1,
+            "recall3": 1.0,
+            "precision3": 0.3333333333333333,
+            "hit3": 1,
+            "recall5": 1.0,
+            "precision5": 0.2,
+            "hit5": 1,
+            "recall10": 1.0,
+            "precision10": 0.1,
+            "hit10": 1,
+            "rr": 1.0,
+            "ndcg10": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "answers": {
+    "small": [
+      {
+        "event": "done",
+        "question": "What does net_price return and when does it raise?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 19,
+            "symbol": "scale",
+            "path": "scale.h",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "716288af0a36c7fe96740af3"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 48.949,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 279,
+          "graph_nodes": [
+            "267154fe692cc8f4994d1336",
+            "802f807326b8b99476c28c87",
+            "dec0a3fe729f2e6560f1b4b8",
+            "7083efa23ed075999ee32340",
+            "716288af0a36c7fe96740af3"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 53.28
+        },
+        "answer": "Static function in rates.py [1]\nnet_price(price, discount)\nWhen discount > price \u2192 Raises ValueError('excess').\nReturns price - discount.",
+        "resolved_question": "What does net_price return and when does it raise?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does checkout.py import?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 17,
+            "symbol": "rates",
+            "path": "rates.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "09c5e97366df9e9d7f2434f0"
+          },
+          {
+            "id": 20,
+            "symbol": "widget",
+            "path": "widget.js",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "859dd4995bb52787a08f31d3"
+          },
+          {
+            "id": 7,
+            "symbol": "currency",
+            "path": "currency.ts",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "d3bb035dc555a870e79079a1"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout IMPORTS rates",
+          "checkout DEPENDS_ON rates"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 38.982,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 191,
+          "graph_nodes": [
+            "dec0a3fe729f2e6560f1b4b8",
+            "802f807326b8b99476c28c87",
+            "09c5e97366df9e9d7f2434f0",
+            "859dd4995bb52787a08f31d3",
+            "d3bb035dc555a870e79079a1"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 40.706
+        },
+        "answer": "checkout.py \u00b7 from rates import net_price [1]",
+        "resolved_question": "What does checkout.py import?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Who calls badge?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 9,
+            "symbol": "badge",
+            "path": "format.js",
+            "kind": "Function",
+            "start": 1,
+            "end": 1,
+            "node": "309e7aafb2da4be7502ee7e3"
+          },
+          {
+            "id": 21,
+            "symbol": "renderTitle",
+            "path": "widget.js",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "72d5f13ae493e47d010bacbc"
+          },
+          {
+            "id": 20,
+            "symbol": "widget",
+            "path": "widget.js",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "859dd4995bb52787a08f31d3"
+          },
+          {
+            "id": 11,
+            "symbol": "ledger",
+            "path": "ledger.cpp",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "0aa1aac425fdec58e08c88d0"
+          },
+          {
+            "id": 15,
+            "symbol": "pack_count",
+            "path": "main.c",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "acee23441cd67d4fcb92e400"
+          }
+        ],
+        "links": [
+          "widget DEFINES renderTitle",
+          "renderTitle CALLS badge"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 40.423,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 219,
+          "graph_nodes": [
+            "309e7aafb2da4be7502ee7e3",
+            "72d5f13ae493e47d010bacbc",
+            "859dd4995bb52787a08f31d3",
+            "0aa1aac425fdec58e08c88d0",
+            "acee23441cd67d4fcb92e400"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 2,
+          "total_ms": 43.096
+        },
+        "answer": "Review these static relationships for badge [1].\nrenderTitle CALLS badge [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "resolved_question": "Who calls badge?",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What changes if I change net_price?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 7,
+            "symbol": "currency",
+            "path": "currency.ts",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "d3bb035dc555a870e79079a1"
+          },
+          {
+            "id": 8,
+            "symbol": "toUnits",
+            "path": "currency.ts",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "34af81d11920d902b6d2513e"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price",
+          "currency DEFINES toUnits"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 39.105,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 313,
+          "graph_nodes": [
+            "267154fe692cc8f4994d1336",
+            "802f807326b8b99476c28c87",
+            "dec0a3fe729f2e6560f1b4b8",
+            "d3bb035dc555a870e79079a1",
+            "34af81d11920d902b6d2513e"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 2,
+          "total_ms": 40.217
+        },
+        "answer": "Review these static relationships for rates.net_price [1].\ncheckout.checkout_total CALLS rates.net_price [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "resolved_question": "What changes if I change net_price?",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Which quality issues affect renderTitle?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 21,
+            "symbol": "renderTitle",
+            "path": "widget.js",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "72d5f13ae493e47d010bacbc"
+          }
+        ],
+        "links": [],
+        "intent": "quality",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 49.582,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 1,
+          "limit": 5,
+          "context_characters": 68,
+          "graph_nodes": [
+            "72d5f13ae493e47d010bacbc"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 50.935
+        },
+        "answer": "JS01 \u00b7 Debugger statement remains in source. Remove the breakpoint before release. [1]",
+        "resolved_question": "Which quality issues affect renderTitle?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Suggest tests for net_price",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 8,
+            "symbol": "toUnits",
+            "path": "currency.ts",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "34af81d11920d902b6d2513e"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price"
+        ],
+        "intent": "tests",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 39.684,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 350,
+          "graph_nodes": [
+            "267154fe692cc8f4994d1336",
+            "802f807326b8b99476c28c87",
+            "dec0a3fe729f2e6560f1b4b8",
+            "34af81d11920d902b6d2513e",
+            "4f9359fa472b5ef445306335"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 41.176
+        },
+        "answer": "Review these test cases for net_price [1].\nExercise discount > price and verify it raises ValueError.\nOn the final return path verify price - discount.\nCheck both sides of each boundary. These suggestions have not been run.",
+        "resolved_question": "Suggest tests for net_price",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does toUnits return?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 8,
+            "symbol": "toUnits",
+            "path": "currency.ts",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "34af81d11920d902b6d2513e"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 2,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Class",
+            "start": 2,
+            "end": 4,
+            "node": "74596ff4804a01238314071f"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          }
+        ],
+        "links": [
+          "Receipt DEFINES Receipt.copies",
+          "Ledger DEFINES Ledger.remaining"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 35.95,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 300,
+          "graph_nodes": [
+            "34af81d11920d902b6d2513e",
+            "7083efa23ed075999ee32340",
+            "74596ff4804a01238314071f",
+            "4f9359fa472b5ef445306335",
+            "85d4b31381c974c526d66878"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 36.771
+        },
+        "answer": "Indexed typescript Function toUnits in currency.ts [1]\nexport function toUnits(cents: number): number {return cents / 100;}",
+        "resolved_question": "What does toUnits return?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Which class does Receipt extend?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 2,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Class",
+            "start": 2,
+            "end": 4,
+            "node": "74596ff4804a01238314071f"
+          },
+          {
+            "id": 1,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "0d6fd162d896205f53e84b34"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          }
+        ],
+        "links": [
+          "Receipt DEFINES Receipt",
+          "Receipt DEFINES Receipt.copies",
+          "Ledger DEFINES Ledger.remaining"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 43.004,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 251,
+          "graph_nodes": [
+            "74596ff4804a01238314071f",
+            "0d6fd162d896205f53e84b34",
+            "7083efa23ed075999ee32340",
+            "4f9359fa472b5ef445306335",
+            "85d4b31381c974c526d66878"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 44.345
+        },
+        "answer": "Indexed java Class Receipt in Receipt.java [1]\nclass Receipt extends RecordBase {\n    int copies(){ return 2; }\n}",
+        "resolved_question": "Which class does Receipt extend?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does pack_count call?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 15,
+            "symbol": "pack_count",
+            "path": "main.c",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "acee23441cd67d4fcb92e400"
+          },
+          {
+            "id": 18,
+            "symbol": "scale_by_four",
+            "path": "scale.h",
+            "kind": "Function",
+            "start": 1,
+            "end": 1,
+            "node": "f76900e47e1f512dfe61f9e9"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          },
+          {
+            "id": 10,
+            "symbol": "format",
+            "path": "format.js",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "9c54589e09aa78061c6f6a41"
+          }
+        ],
+        "links": [
+          "Ledger DEFINES Ledger.remaining",
+          "pack_count CALLS scale_by_four"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 38.816,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 283,
+          "graph_nodes": [
+            "acee23441cd67d4fcb92e400",
+            "f76900e47e1f512dfe61f9e9",
+            "4f9359fa472b5ef445306335",
+            "85d4b31381c974c526d66878",
+            "9c54589e09aa78061c6f6a41"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 2,
+          "total_ms": 39.726
+        },
+        "answer": "Review these static relationships for pack_count [1].\npack_count CALLS scale_by_four [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "resolved_question": "What does pack_count call?",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does remaining return?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 2,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Class",
+            "start": 2,
+            "end": 4,
+            "node": "74596ff4804a01238314071f"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          }
+        ],
+        "links": [
+          "Receipt DEFINES Receipt.copies",
+          "Ledger DEFINES Ledger.remaining"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 42.565,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 289,
+          "graph_nodes": [
+            "85d4b31381c974c526d66878",
+            "4f9359fa472b5ef445306335",
+            "7083efa23ed075999ee32340",
+            "74596ff4804a01238314071f",
+            "802f807326b8b99476c28c87"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 43.587
+        },
+        "answer": "Indexed cpp Function Ledger.remaining in ledger.cpp [1]\nint remaining(int total, int spent){return total - spent;}",
+        "resolved_question": "What does remaining return?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Explain why checkout_total can raise ValueError for a price of 2.",
+        "model": "small",
+        "status": "found",
+        "sources": [
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price"
+        ],
+        "intent": "reason",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 42.622,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 3,
+          "limit": 5,
+          "context_characters": 203,
+          "graph_nodes": [
+            "802f807326b8b99476c28c87",
+            "267154fe692cc8f4994d1336",
+            "dec0a3fe729f2e6560f1b4b8"
+          ],
+          "generation_model": "small",
+          "method": "mixed",
+          "generation_ms": 5563.726,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "first_text_ms": 5225.843,
+          "citation_count": 1,
+          "total_ms": 5608.097
+        },
+        "answer": "Checkout_total can raise ValueError for a price of 2 because the function `net_price` checks if the discount is greater than the price. If the discount is greater than the price, it raises a ValueError.\n\nUnverified interpretation. Source support is incomplete.\n\nStatic function in checkout.py [1]\ncheckout_total(price)\nReturns net_price(price, 3).",
+        "resolved_question": "Explain why checkout_total can raise ValueError for a price of 2.",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Explain how badge formats a label.",
+        "model": "small",
+        "status": "found",
+        "sources": [
+          {
+            "id": 9,
+            "symbol": "badge",
+            "path": "format.js",
+            "kind": "Function",
+            "start": 1,
+            "end": 1,
+            "node": "309e7aafb2da4be7502ee7e3"
+          },
+          {
+            "id": 21,
+            "symbol": "renderTitle",
+            "path": "widget.js",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "72d5f13ae493e47d010bacbc"
+          }
+        ],
+        "links": [
+          "renderTitle CALLS badge"
+        ],
+        "intent": "reason",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 42.226,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 2,
+          "limit": 5,
+          "context_characters": 125,
+          "graph_nodes": [
+            "309e7aafb2da4be7502ee7e3",
+            "72d5f13ae493e47d010bacbc"
+          ],
+          "generation_model": "small",
+          "method": "mixed",
+          "generation_ms": 6101.62,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "first_text_ms": 4109.367,
+          "citation_count": 1,
+          "total_ms": 6144.647
+        },
+        "answer": "Badge formats a label by wrapping it in square brackets. This is a common practice in JavaScript to indicate that a value should be displayed as a string. The `badge` function takes a label as an argument and returns a string that includes the label enclosed in square brackets. The `renderTitle` function calls the `badge` function with the title as an argument and returns the result. The debugger statement remains in the source code because it is a statement that is executed in the browser.\n\nUnverified interpretation. Source support is incomplete.\n\nIndexed javascript Function badge in format.js [1]\nexport function badge(label){ return '[' + label + ']'; }",
+        "resolved_question": "Explain how badge formats a label.",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Where is tax_policy.yaml loaded by compute_federal_tax?",
+        "model": "small",
+        "status": "insufficient",
+        "sources": [],
+        "links": [],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 26.387,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 0,
+          "limit": 5,
+          "context_characters": 0,
+          "graph_nodes": [],
+          "generation_model": null,
+          "method": "retrieval",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 0,
+          "total_ms": 27.407
+        },
+        "answer": "",
+        "resolved_question": "Where is tax_policy.yaml loaded by compute_federal_tax?",
+        "citations": [],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does refunds.ts export?",
+        "model": "small",
+        "status": "insufficient",
+        "sources": [],
+        "links": [],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 21.031,
+          "routing": "automatic",
+          "requested_model": "small",
+          "evidence_count": 0,
+          "limit": 5,
+          "context_characters": 0,
+          "graph_nodes": [],
+          "generation_model": null,
+          "method": "retrieval",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 0,
+          "total_ms": 21.932
+        },
+        "answer": "",
+        "resolved_question": "What does refunds.ts export?",
+        "citations": [],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      }
+    ],
+    "coder": [
+      {
+        "event": "done",
+        "question": "What does net_price return and when does it raise?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 19,
+            "symbol": "scale",
+            "path": "scale.h",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "716288af0a36c7fe96740af3"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 49.158,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 279,
+          "graph_nodes": [
+            "267154fe692cc8f4994d1336",
+            "802f807326b8b99476c28c87",
+            "dec0a3fe729f2e6560f1b4b8",
+            "7083efa23ed075999ee32340",
+            "716288af0a36c7fe96740af3"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 50.398
+        },
+        "answer": "Static function in rates.py [1]\nnet_price(price, discount)\nWhen discount > price \u2192 Raises ValueError('excess').\nReturns price - discount.",
+        "resolved_question": "What does net_price return and when does it raise?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does checkout.py import?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 17,
+            "symbol": "rates",
+            "path": "rates.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "09c5e97366df9e9d7f2434f0"
+          },
+          {
+            "id": 20,
+            "symbol": "widget",
+            "path": "widget.js",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "859dd4995bb52787a08f31d3"
+          },
+          {
+            "id": 7,
+            "symbol": "currency",
+            "path": "currency.ts",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "d3bb035dc555a870e79079a1"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout IMPORTS rates",
+          "checkout DEPENDS_ON rates"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 31.626,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 191,
+          "graph_nodes": [
+            "dec0a3fe729f2e6560f1b4b8",
+            "802f807326b8b99476c28c87",
+            "09c5e97366df9e9d7f2434f0",
+            "859dd4995bb52787a08f31d3",
+            "d3bb035dc555a870e79079a1"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 32.82
+        },
+        "answer": "checkout.py \u00b7 from rates import net_price [1]",
+        "resolved_question": "What does checkout.py import?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Who calls badge?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 9,
+            "symbol": "badge",
+            "path": "format.js",
+            "kind": "Function",
+            "start": 1,
+            "end": 1,
+            "node": "309e7aafb2da4be7502ee7e3"
+          },
+          {
+            "id": 21,
+            "symbol": "renderTitle",
+            "path": "widget.js",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "72d5f13ae493e47d010bacbc"
+          },
+          {
+            "id": 20,
+            "symbol": "widget",
+            "path": "widget.js",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "859dd4995bb52787a08f31d3"
+          },
+          {
+            "id": 11,
+            "symbol": "ledger",
+            "path": "ledger.cpp",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "0aa1aac425fdec58e08c88d0"
+          },
+          {
+            "id": 15,
+            "symbol": "pack_count",
+            "path": "main.c",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "acee23441cd67d4fcb92e400"
+          }
+        ],
+        "links": [
+          "widget DEFINES renderTitle",
+          "renderTitle CALLS badge"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 36.932,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 219,
+          "graph_nodes": [
+            "309e7aafb2da4be7502ee7e3",
+            "72d5f13ae493e47d010bacbc",
+            "859dd4995bb52787a08f31d3",
+            "0aa1aac425fdec58e08c88d0",
+            "acee23441cd67d4fcb92e400"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 2,
+          "total_ms": 38.071
+        },
+        "answer": "Review these static relationships for badge [1].\nrenderTitle CALLS badge [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "resolved_question": "Who calls badge?",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What changes if I change net_price?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 7,
+            "symbol": "currency",
+            "path": "currency.ts",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "d3bb035dc555a870e79079a1"
+          },
+          {
+            "id": 8,
+            "symbol": "toUnits",
+            "path": "currency.ts",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "34af81d11920d902b6d2513e"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price",
+          "currency DEFINES toUnits"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 45.132,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 313,
+          "graph_nodes": [
+            "267154fe692cc8f4994d1336",
+            "802f807326b8b99476c28c87",
+            "dec0a3fe729f2e6560f1b4b8",
+            "d3bb035dc555a870e79079a1",
+            "34af81d11920d902b6d2513e"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 2,
+          "total_ms": 47.52
+        },
+        "answer": "Review these static relationships for rates.net_price [1].\ncheckout.checkout_total CALLS rates.net_price [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "resolved_question": "What changes if I change net_price?",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Which quality issues affect renderTitle?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 21,
+            "symbol": "renderTitle",
+            "path": "widget.js",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "72d5f13ae493e47d010bacbc"
+          }
+        ],
+        "links": [],
+        "intent": "quality",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 32.883,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 1,
+          "limit": 5,
+          "context_characters": 68,
+          "graph_nodes": [
+            "72d5f13ae493e47d010bacbc"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 33.763
+        },
+        "answer": "JS01 \u00b7 Debugger statement remains in source. Remove the breakpoint before release. [1]",
+        "resolved_question": "Which quality issues affect renderTitle?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Suggest tests for net_price",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          },
+          {
+            "id": 8,
+            "symbol": "toUnits",
+            "path": "currency.ts",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "34af81d11920d902b6d2513e"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price"
+        ],
+        "intent": "tests",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 33.738,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 350,
+          "graph_nodes": [
+            "267154fe692cc8f4994d1336",
+            "802f807326b8b99476c28c87",
+            "dec0a3fe729f2e6560f1b4b8",
+            "34af81d11920d902b6d2513e",
+            "4f9359fa472b5ef445306335"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 35.161
+        },
+        "answer": "Review these test cases for net_price [1].\nExercise discount > price and verify it raises ValueError.\nOn the final return path verify price - discount.\nCheck both sides of each boundary. These suggestions have not been run.",
+        "resolved_question": "Suggest tests for net_price",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does toUnits return?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 8,
+            "symbol": "toUnits",
+            "path": "currency.ts",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "34af81d11920d902b6d2513e"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 2,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Class",
+            "start": 2,
+            "end": 4,
+            "node": "74596ff4804a01238314071f"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          }
+        ],
+        "links": [
+          "Receipt DEFINES Receipt.copies",
+          "Ledger DEFINES Ledger.remaining"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 49.129,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 300,
+          "graph_nodes": [
+            "34af81d11920d902b6d2513e",
+            "7083efa23ed075999ee32340",
+            "74596ff4804a01238314071f",
+            "4f9359fa472b5ef445306335",
+            "85d4b31381c974c526d66878"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 50.064
+        },
+        "answer": "Indexed typescript Function toUnits in currency.ts [1]\nexport function toUnits(cents: number): number {return cents / 100;}",
+        "resolved_question": "What does toUnits return?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Which class does Receipt extend?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 2,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Class",
+            "start": 2,
+            "end": 4,
+            "node": "74596ff4804a01238314071f"
+          },
+          {
+            "id": 1,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "0d6fd162d896205f53e84b34"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          }
+        ],
+        "links": [
+          "Receipt DEFINES Receipt",
+          "Receipt DEFINES Receipt.copies",
+          "Ledger DEFINES Ledger.remaining"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 43.341,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 251,
+          "graph_nodes": [
+            "74596ff4804a01238314071f",
+            "0d6fd162d896205f53e84b34",
+            "7083efa23ed075999ee32340",
+            "4f9359fa472b5ef445306335",
+            "85d4b31381c974c526d66878"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 44.273
+        },
+        "answer": "Indexed java Class Receipt in Receipt.java [1]\nclass Receipt extends RecordBase {\n    int copies(){ return 2; }\n}",
+        "resolved_question": "Which class does Receipt extend?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does pack_count call?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 15,
+            "symbol": "pack_count",
+            "path": "main.c",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "acee23441cd67d4fcb92e400"
+          },
+          {
+            "id": 18,
+            "symbol": "scale_by_four",
+            "path": "scale.h",
+            "kind": "Function",
+            "start": 1,
+            "end": 1,
+            "node": "f76900e47e1f512dfe61f9e9"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          },
+          {
+            "id": 10,
+            "symbol": "format",
+            "path": "format.js",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "9c54589e09aa78061c6f6a41"
+          }
+        ],
+        "links": [
+          "Ledger DEFINES Ledger.remaining",
+          "pack_count CALLS scale_by_four"
+        ],
+        "intent": "graph",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 42.333,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 283,
+          "graph_nodes": [
+            "acee23441cd67d4fcb92e400",
+            "f76900e47e1f512dfe61f9e9",
+            "4f9359fa472b5ef445306335",
+            "85d4b31381c974c526d66878",
+            "9c54589e09aa78061c6f6a41"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 2,
+          "total_ms": 43.441
+        },
+        "answer": "Review these static relationships for pack_count [1].\npack_count CALLS scale_by_four [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "resolved_question": "What does pack_count call?",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does remaining return?",
+        "model": "static",
+        "status": "found",
+        "sources": [
+          {
+            "id": 13,
+            "symbol": "Ledger.remaining",
+            "path": "ledger.cpp",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "85d4b31381c974c526d66878"
+          },
+          {
+            "id": 12,
+            "symbol": "Ledger",
+            "path": "ledger.cpp",
+            "kind": "Namespace",
+            "start": 1,
+            "end": 3,
+            "node": "4f9359fa472b5ef445306335"
+          },
+          {
+            "id": 3,
+            "symbol": "Receipt.copies",
+            "path": "Receipt.java",
+            "kind": "Method",
+            "start": 3,
+            "end": 3,
+            "node": "7083efa23ed075999ee32340"
+          },
+          {
+            "id": 2,
+            "symbol": "Receipt",
+            "path": "Receipt.java",
+            "kind": "Class",
+            "start": 2,
+            "end": 4,
+            "node": "74596ff4804a01238314071f"
+          },
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          }
+        ],
+        "links": [
+          "Receipt DEFINES Receipt.copies",
+          "Ledger DEFINES Ledger.remaining"
+        ],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 30.438,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 5,
+          "limit": 5,
+          "context_characters": 289,
+          "graph_nodes": [
+            "85d4b31381c974c526d66878",
+            "4f9359fa472b5ef445306335",
+            "7083efa23ed075999ee32340",
+            "74596ff4804a01238314071f",
+            "802f807326b8b99476c28c87"
+          ],
+          "generation_model": null,
+          "method": "static",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 1,
+          "total_ms": 31.643
+        },
+        "answer": "Indexed cpp Function Ledger.remaining in ledger.cpp [1]\nint remaining(int total, int spent){return total - spent;}",
+        "resolved_question": "What does remaining return?",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Explain why checkout_total can raise ValueError for a price of 2.",
+        "model": "coder",
+        "status": "found",
+        "sources": [
+          {
+            "id": 5,
+            "symbol": "checkout_total",
+            "path": "checkout.py",
+            "kind": "Function",
+            "start": 2,
+            "end": 3,
+            "node": "802f807326b8b99476c28c87"
+          },
+          {
+            "id": 16,
+            "symbol": "net_price",
+            "path": "rates.py",
+            "kind": "Function",
+            "start": 1,
+            "end": 4,
+            "node": "267154fe692cc8f4994d1336"
+          },
+          {
+            "id": 4,
+            "symbol": "checkout",
+            "path": "checkout.py",
+            "kind": "Module",
+            "start": 1,
+            "end": 1,
+            "node": "dec0a3fe729f2e6560f1b4b8"
+          }
+        ],
+        "links": [
+          "checkout DEFINES checkout.checkout_total",
+          "checkout REFERENCES rates.net_price",
+          "checkout.checkout_total CALLS rates.net_price"
+        ],
+        "intent": "reason",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 39.03,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 3,
+          "limit": 5,
+          "context_characters": 203,
+          "graph_nodes": [
+            "802f807326b8b99476c28c87",
+            "267154fe692cc8f4994d1336",
+            "dec0a3fe729f2e6560f1b4b8"
+          ],
+          "generation_model": "coder",
+          "method": "mixed",
+          "generation_ms": 12084.591,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "first_text_ms": 7242.702,
+          "citation_count": 2,
+          "total_ms": 12125.302
+        },
+        "answer": "The checkout_total function in checkout.py [1] calls the net_price function from rates.py [2]. The net_price function checks if the discount is greater than the price. If it is, it raises a ValueError. In this case, the price is 2, which is less than the discount (3), so the ValueError is not raised. The checkout_total function does not raise a ValueError for a price of 2.\n\nStatic function in checkout.py [1]\ncheckout_total(price)\nReturns net_price(price, 3).",
+        "resolved_question": "Explain why checkout_total can raise ValueError for a price of 2.",
+        "citations": [
+          1,
+          2
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Explain how badge formats a label.",
+        "model": "coder",
+        "status": "found",
+        "sources": [
+          {
+            "id": 9,
+            "symbol": "badge",
+            "path": "format.js",
+            "kind": "Function",
+            "start": 1,
+            "end": 1,
+            "node": "309e7aafb2da4be7502ee7e3"
+          },
+          {
+            "id": 21,
+            "symbol": "renderTitle",
+            "path": "widget.js",
+            "kind": "Function",
+            "start": 2,
+            "end": 2,
+            "node": "72d5f13ae493e47d010bacbc"
+          }
+        ],
+        "links": [
+          "renderTitle CALLS badge"
+        ],
+        "intent": "reason",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 68.904,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 2,
+          "limit": 5,
+          "context_characters": 125,
+          "graph_nodes": [
+            "309e7aafb2da4be7502ee7e3",
+            "72d5f13ae493e47d010bacbc"
+          ],
+          "generation_model": "coder",
+          "method": "mixed",
+          "generation_ms": 14818.02,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "first_text_ms": 8245.905,
+          "citation_count": 1,
+          "total_ms": 14888.398
+        },
+        "answer": "The `badge` function in `format.js` takes a label as input and returns a string enclosed in square brackets. The function is called by the `renderTitle` function in `widget.js`, which is called by the `render` function in the main application. The `render` function calls `renderTitle` with the title \"Hello World\", which in turn calls `badge` with the label \"Hello World\". The `badge` function formats the label by enclosing it in square brackets, resulting in the string \"[Hello World]\".\n\nUnverified interpretation. Source support is incomplete.\n\nIndexed javascript Function badge in format.js [1]\nexport function badge(label){ return '[' + label + ']'; }",
+        "resolved_question": "Explain how badge formats a label.",
+        "citations": [
+          1
+        ],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "Where is tax_policy.yaml loaded by compute_federal_tax?",
+        "model": "coder",
+        "status": "insufficient",
+        "sources": [],
+        "links": [],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 39.423,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 0,
+          "limit": 5,
+          "context_characters": 0,
+          "graph_nodes": [],
+          "generation_model": null,
+          "method": "retrieval",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 0,
+          "total_ms": 40.753
+        },
+        "answer": "",
+        "resolved_question": "Where is tax_policy.yaml loaded by compute_federal_tax?",
+        "citations": [],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      },
+      {
+        "event": "done",
+        "question": "What does refunds.ts export?",
+        "model": "coder",
+        "status": "insufficient",
+        "sources": [],
+        "links": [],
+        "intent": "definition",
+        "metadata": {
+          "snapshot": "e47137f11274e557bc6d423a1290694738d1eaa5039f2613801f970c947e515e",
+          "index": "c3195be88b",
+          "embedding": "bge-small-en-v1.5-f16",
+          "retrieval": "hybrid",
+          "retrieval_ms": 29.885,
+          "routing": "automatic",
+          "requested_model": "coder",
+          "evidence_count": 0,
+          "limit": 5,
+          "context_characters": 0,
+          "graph_nodes": [],
+          "generation_model": null,
+          "method": "retrieval",
+          "generation_ms": 0,
+          "limitations": "Static links may be incomplete. Verify generated claims against source.",
+          "citation_count": 0,
+          "total_ms": 30.966
+        },
+        "answer": "",
+        "resolved_question": "What does refunds.ts export?",
+        "citations": [],
+        "selection": {
+          "path": null,
+          "symbol": null
+        }
+      }
+    ]
+  },
+  "stream": {
+    "small": [
+      "evidence",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "done"
+    ],
+    "coder": [
+      "evidence",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "text",
+      "done"
+    ]
+  },
+  "chunks": 22,
+  "cases": [
+    [
+      "definition",
+      "What does net_price return and when does it raise?",
+      [
+        "rates.py:1"
+      ],
+      "price minus discount, ValueError if discount exceeds price"
+    ],
+    [
+      "imports",
+      "What does checkout.py import?",
+      [
+        "checkout.py:1"
+      ],
+      "net_price from rates"
+    ],
+    [
+      "call",
+      "Who calls badge?",
+      [
+        "format.js:1",
+        "widget.js:2"
+      ],
+      "renderTitle calls badge"
+    ],
+    [
+      "impact",
+      "What changes if I change net_price?",
+      [
+        "rates.py:1",
+        "checkout.py:2"
+      ],
+      "review checkout_total as a caller"
+    ],
+    [
+      "quality",
+      "Which quality issues affect renderTitle?",
+      [
+        "widget.js:2"
+      ],
+      "debugger statement"
+    ],
+    [
+      "tests",
+      "Suggest tests for net_price",
+      [
+        "rates.py:1"
+      ],
+      "exercise excessive discount with ValueError and normal subtraction"
+    ],
+    [
+      "definition",
+      "What does toUnits return?",
+      [
+        "currency.ts:2"
+      ],
+      "cents / 100"
+    ],
+    [
+      "class",
+      "Which class does Receipt extend?",
+      [
+        "Receipt.java:2"
+      ],
+      "RecordBase"
+    ],
+    [
+      "dependency",
+      "What does pack_count call?",
+      [
+        "main.c:2",
+        "scale.h:1"
+      ],
+      "scale_by_four with 3 (callee required)"
+    ],
+    [
+      "definition",
+      "What does remaining return?",
+      [
+        "ledger.cpp:2"
+      ],
+      "total minus spent"
+    ],
+    [
+      "reason",
+      "Explain why checkout_total can raise ValueError for a price of 2.",
+      [
+        "checkout.py:2",
+        "rates.py:1"
+      ],
+      "discount 3 exceeds price 2 so net_price raises ValueError"
+    ],
+    [
+      "reason",
+      "Explain how badge formats a label.",
+      [
+        "format.js:1"
+      ],
+      "wraps it with [ and ]"
+    ],
+    [
+      "insufficient",
+      "Where is tax_policy.yaml loaded by compute_federal_tax?",
+      [],
+      "absent"
+    ],
+    [
+      "insufficient",
+      "What does refunds.ts export?",
+      [],
+      "absent"
+    ]
+  ]
+}

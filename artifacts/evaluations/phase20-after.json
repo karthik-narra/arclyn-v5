@@ -1,0 +1,1729 @@
+{
+  "dataset": "0bce9c0722e80a9c7aeb4775d912c29a6419e0214dc751236ad417eed5b3803a",
+  "sources": {
+    "h11": "216a7aa11574c9845dd135a6bc40d169e2c95b719576c22a3fc676145e57cd08",
+    "pluggy": "246cdd9e1153d89b059a2482cc4bdb927c9c38d1f3cb96a5152e94130db3bb63",
+    "idna": "95ebac8d48831393dd67365c7a9a45aa6ebc3370d3ce1d1cd2a768ebda358b06",
+    "ledger": "11402c6f8f54da9338c1b70c3dd78ae13282392186b0924851c6237e7a8bdda7"
+  },
+  "runs": {
+    "small": [
+      {
+        "project": "h11",
+        "kind": "function",
+        "q": "When does bytesify raise TypeError?",
+        "ref": "Integer input",
+        "targets": [
+          [
+            "h11/_util.py",
+            127
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            127,
+            135
+          ],
+          [
+            "h11/_util.py",
+            41,
+            45
+          ],
+          [
+            "h11/_util.py",
+            1,
+            11
+          ],
+          [
+            "h11/_util.py",
+            108,
+            118
+          ],
+          [
+            "h11/_util.py",
+            59,
+            77
+          ]
+        ],
+        "generated": false,
+        "answer": "Static function in h11/_util.py [1]\nbytesify(s: Union[bytes, bytearray, memoryview, int, str])\nWhen type(s) is bytes \u2192 Returns s.\nWhen isinstance(s, str) \u2192 Sets s to s.encode('ascii').\nWhen isinstance(s, int) \u2192 Raises TypeError('expected bytes-like object, not int').\nReturns bytes(s).",
+        "search_s": 0.3438667999871541,
+        "seconds": 0.34527339998749085,
+        "peak_mib": 533.12
+      },
+      {
+        "project": "h11",
+        "kind": "function",
+        "q": "What does validate return on success and raise on mismatch?",
+        "ref": "match.groupdict() and LocalProtocolError",
+        "targets": [
+          [
+            "h11/_util.py",
+            84
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            84,
+            92
+          ],
+          [
+            "h11/_util.py",
+            59,
+            77
+          ],
+          [
+            "h11/_util.py",
+            60,
+            77
+          ],
+          [
+            "h11/_util.py",
+            12,
+            45
+          ],
+          [
+            "h11/_util.py",
+            127,
+            135
+          ]
+        ],
+        "generated": false,
+        "answer": "Static function in h11/_util.py [1]\nvalidate(regex: Pattern[bytes], data: bytes, msg: str='malformed data', *format_args: Any)\nSets match to regex.fullmatch(data).\nif not match:\n    if format_args:\n        msg = msg.format(*format_args)\n    raise LocalProtocolError(msg)\nReturns match.groupdict().",
+        "search_s": 0.01858249999349937,
+        "seconds": 0.019178199989255518,
+        "peak_mib": 533.12
+      },
+      {
+        "project": "h11",
+        "kind": "class",
+        "q": "Which base class does RemoteProtocolError inherit from?",
+        "ref": "ProtocolError",
+        "targets": [
+          [
+            "h11/_util.py",
+            80
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            80,
+            81
+          ],
+          [
+            "h11/_util.py",
+            12,
+            45
+          ],
+          [
+            "h11/_util.py",
+            59,
+            77
+          ],
+          [
+            "h11/_util.py",
+            46,
+            58
+          ],
+          [
+            "h11/_util.py",
+            60,
+            77
+          ]
+        ],
+        "generated": false,
+        "answer": "Static class in h11/_util.py [1]\nRemoteProtocolError inherits from ProtocolError.",
+        "search_s": 0.01921659999061376,
+        "seconds": 0.01950080000096932,
+        "peak_mib": 533.12
+      },
+      {
+        "project": "h11",
+        "kind": "tests",
+        "q": "Suggest tests for bytesify.",
+        "ref": "Bytes unchanged and integer raises TypeError",
+        "targets": [
+          [
+            "h11/_util.py",
+            127
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            127,
+            135
+          ],
+          [
+            "h11/_util.py",
+            1,
+            11
+          ],
+          [
+            "h11/_util.py",
+            41,
+            45
+          ],
+          [
+            "h11/_util.py",
+            108,
+            118
+          ],
+          [
+            "h11/_util.py",
+            122,
+            126
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these test cases for bytesify [1].\nExercise type(s) is bytes and verify it returns s.\nExercise isinstance(s, int) and verify it raises TypeError.\nOn the final return path verify bytes(s).\nCheck both sides of each boundary. These suggestions have not been run.",
+        "search_s": 0.015025600005174056,
+        "seconds": 0.01566820000880398,
+        "peak_mib": 533.12
+      },
+      {
+        "project": "h11",
+        "kind": "reasoning",
+        "q": "Why might bytesify fail for non-ASCII text?",
+        "ref": "ASCII encoding rejects non-ASCII characters",
+        "targets": [
+          [
+            "h11/_util.py",
+            127
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            127,
+            135
+          ],
+          [
+            "h11/_util.py",
+            122,
+            126
+          ],
+          [
+            "h11/_util.py",
+            1,
+            11
+          ]
+        ],
+        "generated": true,
+        "answer": "[1] The `bytesify` function in `h11/_util.py` fails for non-ASCII text because it attempts to encode the input as ASCII, which is not supported for non-ASCII characters. The function checks the type of the input and sets it to the encoded string if it is a string, otherwise it raises a `TypeError`.\n\nStatic function in h11/_util.py [1]\nbytesify(s: Union[bytes, bytearray, memoryview, int, str])\nWhen type(s) is bytes \u2192 Returns s.\nWhen isinstance(s, str) \u2192 Sets s to s.encode('ascii').\nWhen isinstance(s, int) \u2192 Raises TypeError('expected bytes-like object, not int').\nReturns bytes(s).",
+        "search_s": 0.014945500006433576,
+        "seconds": 5.560001100006048,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "h11",
+        "kind": "absent",
+        "q": "Where is cloud_sync.py?",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 8.180001168511808e-05,
+        "seconds": 0.00013160001253709197,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "pluggy",
+        "kind": "function",
+        "q": "What does force_result reset?",
+        "ref": "Exception and traceback cleared",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            67
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "pluggy/_result.py",
+            67,
+            78
+          ],
+          [
+            "pluggy/_result.py",
+            80,
+            89
+          ],
+          [
+            "pluggy/_result.py",
+            25,
+            84
+          ],
+          [
+            "pluggy/_result.py",
+            104,
+            108
+          ],
+          [
+            "pluggy/_result.py",
+            22,
+            24
+          ]
+        ],
+        "generated": false,
+        "answer": "Static method in pluggy/_result.py [1]\nResult.force_result(self, result: ResultType)\nSets self._result to result.\nSets self._exception to None.\nSets self._traceback to None.",
+        "search_s": 0.020476800011238083,
+        "seconds": 0.02079280000180006,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "pluggy",
+        "kind": "function",
+        "q": "How does get_result handle exceptions?",
+        "ref": "Raises exception with saved traceback, returns stored result otherwise",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            91
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "pluggy/_result.py",
+            91,
+            103
+          ],
+          [
+            "pluggy/_result.py",
+            85,
+            103
+          ],
+          [
+            "pluggy/_result.py",
+            104,
+            108
+          ],
+          [
+            "pluggy/_result.py",
+            22,
+            24
+          ],
+          [
+            "pluggy/_result.py",
+            1,
+            19
+          ]
+        ],
+        "generated": false,
+        "answer": "Static method in pluggy/_result.py [1]\nResult.get_result(self)\nSets __tracebackhide__ to True.\nSets exc to self._exception.\nSets tb to self._traceback.\nif exc is None:\n    return cast(ResultType, self._result)\nelse:\n    raise exc.with_traceback(tb)",
+        "search_s": 0.018243700003949925,
+        "seconds": 0.01864890000433661,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "pluggy",
+        "kind": "function",
+        "q": "What does force_exception change?",
+        "ref": "Clears result, sets exception and traceback",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            80
+          ]
+        ],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 0.019882299995515496,
+        "seconds": 0.020073199993930757,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "pluggy",
+        "kind": "class",
+        "q": "Which class defines force_result and force_exception?",
+        "ref": "Result owns both",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            67
+          ],
+          [
+            "pluggy/_result.py",
+            80
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "pluggy/_result.py",
+            80,
+            89
+          ],
+          [
+            "pluggy/_result.py",
+            67,
+            78
+          ],
+          [
+            "pluggy/_result.py",
+            25,
+            84
+          ],
+          [
+            "pluggy/_result.py",
+            52,
+            54
+          ],
+          [
+            "pluggy/_result.py",
+            20,
+            21
+          ]
+        ],
+        "generated": false,
+        "answer": "Static method in pluggy/_result.py [1]\nResult.force_exception(self, exception: BaseException)\nSets self._result to None.\nSets self._exception to exception.\nSets self._traceback to exception.__traceback__ if exception is not None else None.\n\nStatic method in pluggy/_result.py [2]\nResult.force_result(self, result: ResultType)\nSets self._result to result.\nSets self._exception to None.\nSets self._traceback to None.",
+        "search_s": 0.022077700006775558,
+        "seconds": 0.022670400008792058,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "pluggy",
+        "kind": "absent",
+        "q": "Explain missing_widget_factory",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 0.0020523999992292374,
+        "seconds": 0.0020927000150550157,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "idna",
+        "kind": "function",
+        "q": "What does _encode_range return?",
+        "ref": "start shifted left 32 OR end",
+        "targets": [
+          [
+            "idna/intranges.py",
+            32
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            11,
+            29
+          ],
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ]
+        ],
+        "generated": false,
+        "answer": "Static function in idna/intranges.py [1]\n_encode_range(start: int, end: int)\nReturns start << 32 | end.",
+        "search_s": 0.016852300002938136,
+        "seconds": 0.01716879999730736,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "idna",
+        "kind": "imports",
+        "q": "What does intranges.py import?",
+        "ref": "bisect",
+        "targets": [
+          [
+            "idna/intranges.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ],
+          [
+            "idna/intranges.py",
+            11,
+            29
+          ],
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ]
+        ],
+        "generated": false,
+        "answer": "idna/intranges.py \u00b7 import bisect [2]",
+        "search_s": 0.015407900005811825,
+        "seconds": 0.01561760000186041,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "idna",
+        "kind": "calls",
+        "q": "Which functions call _decode_range?",
+        "ref": "intranges_contain",
+        "targets": [
+          [
+            "idna/intranges.py",
+            36
+          ],
+          [
+            "idna/intranges.py",
+            40
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ],
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            11,
+            29
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these static relationships for idna.intranges._decode_range [1].\nidna.intranges.intranges_contain CALLS idna.intranges._decode_range [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "search_s": 0.01736900000832975,
+        "seconds": 0.017920600017532706,
+        "peak_mib": 574.83
+      },
+      {
+        "project": "idna",
+        "kind": "reasoning",
+        "q": "Why does intranges_contain check both neighbors of the insertion point?",
+        "ref": "Preceding range contains value or next starts exactly there",
+        "targets": [
+          [
+            "idna/intranges.py",
+            40
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ],
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ]
+        ],
+        "generated": true,
+        "answer": "[1] Intranges_contain checks both neighbors of the insertion point because it uses the bisect library to find the position of the insertion point. The bisect library is used to find the position of the insertion point in a sorted list, which is necessary for the function to correctly compute the range of consecutive integers. The function then checks if the insertion point is within the range of consecutive integers by comparing the start and end of the range with the insertion point. If the insertion point is within the range, the function returns True; otherwise, it returns False.\n\nStatic function in idna/intranges.py [1]\nintranges_contain(int_: int, ranges: tuple[int, ...])\nSets tuple_ to _encode_range(int_, 0).\nSets pos to bisect.bisect_left(ranges, tuple_).\nif pos > 0:\n    left, right = _decode_range(ranges[pos - 1])\n    if left <= int_ < right:\n        return True\nif pos < len(ranges):\n    left, _ = _decode_range(ranges[pos])\n    if left == int_:\n        return True\nReturns False.",
+        "search_s": 0.01952880001044832,
+        "seconds": 8.039461500011384,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "idna",
+        "kind": "absent",
+        "q": "Where is postgres_adapter.py?",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 8.560001151636243e-05,
+        "seconds": 0.00013970001600682735,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "architecture",
+        "q": "Explain the architecture of this project.",
+        "ref": "api depends on ledger which depends on rules",
+        "targets": [
+          [
+            "api.py",
+            1
+          ],
+          [
+            "ledger.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "api.py",
+            1,
+            2
+          ],
+          [
+            "rules.py",
+            1,
+            1
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "ledger.py",
+            3,
+            4
+          ],
+          [
+            "api.py",
+            3,
+            4
+          ]
+        ],
+        "generated": false,
+        "answer": "Static architecture \u00b7 selected source locations\n\napi.py \u00b7 Module api [1]\nDirect dependencies include ledger\n\nrules.py \u00b7 Module rules [2]\nReferenced by ledger\n\nledger.py \u00b7 Module ledger [3]\nDirect dependencies include rules\nReferenced by api\n\nledger.py \u00b7 Function charge [4]\nDirect dependencies include rules.fee\nReferenced by api.checkout\n\napi.py \u00b7 Function checkout [5]\nDirect dependencies include ledger.charge\n\nThis partial graph does not establish runtime order or dynamic dispatch.",
+        "search_s": 0.01976930000819266,
+        "seconds": 0.0199066000059247,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "impact",
+        "q": "What changes if I change fee?",
+        "ref": "charge calls fee and checkout calls charge",
+        "targets": [
+          [
+            "rules.py",
+            1
+          ],
+          [
+            "ledger.py",
+            3
+          ],
+          [
+            "api.py",
+            3
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "rules.py",
+            1,
+            4
+          ],
+          [
+            "ledger.py",
+            3,
+            4
+          ],
+          [
+            "api.py",
+            3,
+            4
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "api.py",
+            1,
+            2
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these static relationships for rules.fee [1].\nledger.charge CALLS rules.fee [2]\napi.checkout \u2192 ledger.charge \u2192 rules.fee [3]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "search_s": 0.01944460000959225,
+        "seconds": 0.01963580001029186,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "bug",
+        "q": "What quality issues are present in audit.py?",
+        "ref": "Mutable default shared across calls",
+        "targets": [
+          [
+            "audit.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "audit.py",
+            1,
+            1
+          ]
+        ],
+        "generated": false,
+        "answer": "BUG001 \u00b7 Mutable default value is shared by calls to this function. Use None as the default and create a fresh value inside the function. [1]",
+        "search_s": 0.022709699987899512,
+        "seconds": 0.023026299983030185,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "suggestion",
+        "q": "Suggest a fix for the issue in record.",
+        "ref": "Use None and initialize fresh list",
+        "targets": [
+          [
+            "audit.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "audit.py",
+            1,
+            3
+          ]
+        ],
+        "generated": false,
+        "answer": "BUG001 \u00b7 Mutable default value is shared by calls to this function. Use None as the default and create a fresh value inside the function. [1]",
+        "search_s": 0.026967000012518838,
+        "seconds": 0.02709690001211129,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "tests",
+        "q": "Generate tests for fee.",
+        "ref": "Negative raises ValueError otherwise amount // 10",
+        "targets": [
+          [
+            "rules.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "rules.py",
+            1,
+            4
+          ],
+          [
+            "ledger.py",
+            3,
+            4
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "api.py",
+            3,
+            4
+          ],
+          [
+            "api.py",
+            1,
+            2
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these test cases for fee [1].\nExercise amount < 0 and verify it raises ValueError.\nOn the final return path verify amount // 10.\nCheck both sides of each boundary. These suggestions have not been run.",
+        "search_s": 0.01745469999150373,
+        "seconds": 0.017821399989770725,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "statistics",
+        "q": "How many Python files are indexed?",
+        "ref": "4",
+        "targets": [
+          [
+            "api.py",
+            1
+          ],
+          [
+            "ledger.py",
+            1
+          ],
+          [
+            "rules.py",
+            1
+          ],
+          [
+            "audit.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "api.py",
+            1,
+            2
+          ],
+          [
+            "audit.py",
+            1,
+            3
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "rules.py",
+            1,
+            4
+          ]
+        ],
+        "generated": false,
+        "answer": "Snapshot totals from indexed definitions only. 4 indexed Python files, 4 functions, 0 classes, 0 methods. Sample sources [1] [2] [3] [4]",
+        "search_s": 0.00043719998211599886,
+        "seconds": 0.0005677999870385975,
+        "peak_mib": 583.21
+      },
+      {
+        "project": "ledger",
+        "kind": "absent",
+        "q": "Explain stripe_webhook.py",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 7.380000897683203e-05,
+        "seconds": 0.0001294999965466559,
+        "peak_mib": 583.21
+      }
+    ],
+    "coder": [
+      {
+        "project": "h11",
+        "kind": "function",
+        "q": "When does bytesify raise TypeError?",
+        "ref": "Integer input",
+        "targets": [
+          [
+            "h11/_util.py",
+            127
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            127,
+            135
+          ],
+          [
+            "h11/_util.py",
+            41,
+            45
+          ],
+          [
+            "h11/_util.py",
+            1,
+            11
+          ],
+          [
+            "h11/_util.py",
+            108,
+            118
+          ],
+          [
+            "h11/_util.py",
+            59,
+            77
+          ]
+        ],
+        "generated": false,
+        "answer": "Static function in h11/_util.py [1]\nbytesify(s: Union[bytes, bytearray, memoryview, int, str])\nWhen type(s) is bytes \u2192 Returns s.\nWhen isinstance(s, str) \u2192 Sets s to s.encode('ascii').\nWhen isinstance(s, int) \u2192 Raises TypeError('expected bytes-like object, not int').\nReturns bytes(s).",
+        "search_s": 0.013496899977326393,
+        "seconds": 0.01383229999919422,
+        "peak_mib": 1727.36
+      },
+      {
+        "project": "h11",
+        "kind": "function",
+        "q": "What does validate return on success and raise on mismatch?",
+        "ref": "match.groupdict() and LocalProtocolError",
+        "targets": [
+          [
+            "h11/_util.py",
+            84
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            84,
+            92
+          ],
+          [
+            "h11/_util.py",
+            59,
+            77
+          ],
+          [
+            "h11/_util.py",
+            60,
+            77
+          ],
+          [
+            "h11/_util.py",
+            12,
+            45
+          ],
+          [
+            "h11/_util.py",
+            127,
+            135
+          ]
+        ],
+        "generated": false,
+        "answer": "Static function in h11/_util.py [1]\nvalidate(regex: Pattern[bytes], data: bytes, msg: str='malformed data', *format_args: Any)\nSets match to regex.fullmatch(data).\nif not match:\n    if format_args:\n        msg = msg.format(*format_args)\n    raise LocalProtocolError(msg)\nReturns match.groupdict().",
+        "search_s": 0.02013069999520667,
+        "seconds": 0.0205617000174243,
+        "peak_mib": 1727.36
+      },
+      {
+        "project": "h11",
+        "kind": "class",
+        "q": "Which base class does RemoteProtocolError inherit from?",
+        "ref": "ProtocolError",
+        "targets": [
+          [
+            "h11/_util.py",
+            80
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            80,
+            81
+          ],
+          [
+            "h11/_util.py",
+            12,
+            45
+          ],
+          [
+            "h11/_util.py",
+            59,
+            77
+          ],
+          [
+            "h11/_util.py",
+            46,
+            58
+          ],
+          [
+            "h11/_util.py",
+            60,
+            77
+          ]
+        ],
+        "generated": false,
+        "answer": "Static class in h11/_util.py [1]\nRemoteProtocolError inherits from ProtocolError.",
+        "search_s": 0.02799190001678653,
+        "seconds": 0.02818750002188608,
+        "peak_mib": 1727.36
+      },
+      {
+        "project": "h11",
+        "kind": "tests",
+        "q": "Suggest tests for bytesify.",
+        "ref": "Bytes unchanged and integer raises TypeError",
+        "targets": [
+          [
+            "h11/_util.py",
+            127
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            127,
+            135
+          ],
+          [
+            "h11/_util.py",
+            1,
+            11
+          ],
+          [
+            "h11/_util.py",
+            41,
+            45
+          ],
+          [
+            "h11/_util.py",
+            108,
+            118
+          ],
+          [
+            "h11/_util.py",
+            122,
+            126
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these test cases for bytesify [1].\nExercise type(s) is bytes and verify it returns s.\nExercise isinstance(s, int) and verify it raises TypeError.\nOn the final return path verify bytes(s).\nCheck both sides of each boundary. These suggestions have not been run.",
+        "search_s": 0.0154663999855984,
+        "seconds": 0.01579509998555295,
+        "peak_mib": 1727.36
+      },
+      {
+        "project": "h11",
+        "kind": "reasoning",
+        "q": "Why might bytesify fail for non-ASCII text?",
+        "ref": "ASCII encoding rejects non-ASCII characters",
+        "targets": [
+          [
+            "h11/_util.py",
+            127
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "h11/_util.py",
+            127,
+            135
+          ],
+          [
+            "h11/_util.py",
+            122,
+            126
+          ],
+          [
+            "h11/_util.py",
+            1,
+            11
+          ]
+        ],
+        "generated": true,
+        "answer": "The `bytesify` function in `h11/_util.py` raises a `TypeError` if the input is not a bytes-like object, specifically when the input is a string. This is because the function expects the input to be a bytes-like object, which includes bytes, bytearray, memoryview, and int. If the input is a string, the function encodes the string to bytes using the 'ascii' encoding, which may not be the desired behavior for all strings. Therefore, bytesify might fail for non-ASCII text if the input is a string.\n\nUnverified interpretation. Source support is incomplete.\n\nStatic function in h11/_util.py [1]\nbytesify(s: Union[bytes, bytearray, memoryview, int, str])\nWhen type(s) is bytes \u2192 Returns s.\nWhen isinstance(s, str) \u2192 Sets s to s.encode('ascii').\nWhen isinstance(s, int) \u2192 Raises TypeError('expected bytes-like object, not int').\nReturns bytes(s).",
+        "search_s": 0.018295899993972853,
+        "seconds": 9.393437199993059,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "h11",
+        "kind": "absent",
+        "q": "Where is cloud_sync.py?",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 8.830000297166407e-05,
+        "seconds": 0.00014059999375604093,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "pluggy",
+        "kind": "function",
+        "q": "What does force_result reset?",
+        "ref": "Exception and traceback cleared",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            67
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "pluggy/_result.py",
+            67,
+            78
+          ],
+          [
+            "pluggy/_result.py",
+            80,
+            89
+          ],
+          [
+            "pluggy/_result.py",
+            25,
+            84
+          ],
+          [
+            "pluggy/_result.py",
+            104,
+            108
+          ],
+          [
+            "pluggy/_result.py",
+            22,
+            24
+          ]
+        ],
+        "generated": false,
+        "answer": "Static method in pluggy/_result.py [1]\nResult.force_result(self, result: ResultType)\nSets self._result to result.\nSets self._exception to None.\nSets self._traceback to None.",
+        "search_s": 0.02047279998078011,
+        "seconds": 0.02084919999470003,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "pluggy",
+        "kind": "function",
+        "q": "How does get_result handle exceptions?",
+        "ref": "Raises exception with saved traceback, returns stored result otherwise",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            91
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "pluggy/_result.py",
+            91,
+            103
+          ],
+          [
+            "pluggy/_result.py",
+            85,
+            103
+          ],
+          [
+            "pluggy/_result.py",
+            104,
+            108
+          ],
+          [
+            "pluggy/_result.py",
+            22,
+            24
+          ],
+          [
+            "pluggy/_result.py",
+            1,
+            19
+          ]
+        ],
+        "generated": false,
+        "answer": "Static method in pluggy/_result.py [1]\nResult.get_result(self)\nSets __tracebackhide__ to True.\nSets exc to self._exception.\nSets tb to self._traceback.\nif exc is None:\n    return cast(ResultType, self._result)\nelse:\n    raise exc.with_traceback(tb)",
+        "search_s": 0.017641699989326298,
+        "seconds": 0.01817470000241883,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "pluggy",
+        "kind": "function",
+        "q": "What does force_exception change?",
+        "ref": "Clears result, sets exception and traceback",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            80
+          ]
+        ],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 0.015217900014249608,
+        "seconds": 0.015316700009861961,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "pluggy",
+        "kind": "class",
+        "q": "Which class defines force_result and force_exception?",
+        "ref": "Result owns both",
+        "targets": [
+          [
+            "pluggy/_result.py",
+            67
+          ],
+          [
+            "pluggy/_result.py",
+            80
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "pluggy/_result.py",
+            80,
+            89
+          ],
+          [
+            "pluggy/_result.py",
+            67,
+            78
+          ],
+          [
+            "pluggy/_result.py",
+            25,
+            84
+          ],
+          [
+            "pluggy/_result.py",
+            52,
+            54
+          ],
+          [
+            "pluggy/_result.py",
+            20,
+            21
+          ]
+        ],
+        "generated": false,
+        "answer": "Static method in pluggy/_result.py [1]\nResult.force_exception(self, exception: BaseException)\nSets self._result to None.\nSets self._exception to exception.\nSets self._traceback to exception.__traceback__ if exception is not None else None.\n\nStatic method in pluggy/_result.py [2]\nResult.force_result(self, result: ResultType)\nSets self._result to result.\nSets self._exception to None.\nSets self._traceback to None.",
+        "search_s": 0.0187924999918323,
+        "seconds": 0.019689299981109798,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "pluggy",
+        "kind": "absent",
+        "q": "Explain missing_widget_factory",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 0.0027942000015173107,
+        "seconds": 0.002851199998985976,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "idna",
+        "kind": "function",
+        "q": "What does _encode_range return?",
+        "ref": "start shifted left 32 OR end",
+        "targets": [
+          [
+            "idna/intranges.py",
+            32
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            11,
+            29
+          ],
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ]
+        ],
+        "generated": false,
+        "answer": "Static function in idna/intranges.py [1]\n_encode_range(start: int, end: int)\nReturns start << 32 | end.",
+        "search_s": 0.019152000022586435,
+        "seconds": 0.019516700005624443,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "idna",
+        "kind": "imports",
+        "q": "What does intranges.py import?",
+        "ref": "bisect",
+        "targets": [
+          [
+            "idna/intranges.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ],
+          [
+            "idna/intranges.py",
+            11,
+            29
+          ],
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ]
+        ],
+        "generated": false,
+        "answer": "idna/intranges.py \u00b7 import bisect [2]",
+        "search_s": 0.01698939999914728,
+        "seconds": 0.01729049999266863,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "idna",
+        "kind": "calls",
+        "q": "Which functions call _decode_range?",
+        "ref": "intranges_contain",
+        "targets": [
+          [
+            "idna/intranges.py",
+            36
+          ],
+          [
+            "idna/intranges.py",
+            40
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ],
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            11,
+            29
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these static relationships for idna.intranges._decode_range [1].\nidna.intranges.intranges_contain CALLS idna.intranges._decode_range [2]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "search_s": 0.01771099999314174,
+        "seconds": 0.017952099995454773,
+        "peak_mib": 1798.36
+      },
+      {
+        "project": "idna",
+        "kind": "reasoning",
+        "q": "Why does intranges_contain check both neighbors of the insertion point?",
+        "ref": "Preceding range contains value or next starts exactly there",
+        "targets": [
+          [
+            "idna/intranges.py",
+            40
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "idna/intranges.py",
+            40,
+            55
+          ],
+          [
+            "idna/intranges.py",
+            36,
+            37
+          ],
+          [
+            "idna/intranges.py",
+            32,
+            33
+          ],
+          [
+            "idna/intranges.py",
+            1,
+            10
+          ]
+        ],
+        "generated": true,
+        "answer": "The function `intranges_contain` checks both neighbors of the insertion point because it needs to ensure that the integer being inserted is within the range of the existing integers. If the integer is not within the range of the existing integers, the function will return `False`. This is necessary to maintain the sorted order of the integers in the list.\n\nUnverified interpretation. Source support is incomplete.\n\nStatic function in idna/intranges.py [1]\nintranges_contain(int_: int, ranges: tuple[int, ...])\nSets tuple_ to _encode_range(int_, 0).\nSets pos to bisect.bisect_left(ranges, tuple_).\nif pos > 0:\n    left, right = _decode_range(ranges[pos - 1])\n    if left <= int_ < right:\n        return True\nif pos < len(ranges):\n    left, _ = _decode_range(ranges[pos])\n    if left == int_:\n        return True\nReturns False.",
+        "search_s": 0.018163700005970895,
+        "seconds": 9.383422800019616,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "idna",
+        "kind": "absent",
+        "q": "Where is postgres_adapter.py?",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 8.3099992480129e-05,
+        "seconds": 0.00013619998935610056,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "architecture",
+        "q": "Explain the architecture of this project.",
+        "ref": "api depends on ledger which depends on rules",
+        "targets": [
+          [
+            "api.py",
+            1
+          ],
+          [
+            "ledger.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "api.py",
+            1,
+            2
+          ],
+          [
+            "rules.py",
+            1,
+            1
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "ledger.py",
+            3,
+            4
+          ],
+          [
+            "api.py",
+            3,
+            4
+          ]
+        ],
+        "generated": false,
+        "answer": "Static architecture \u00b7 selected source locations\n\napi.py \u00b7 Module api [1]\nDirect dependencies include ledger\n\nrules.py \u00b7 Module rules [2]\nReferenced by ledger\n\nledger.py \u00b7 Module ledger [3]\nDirect dependencies include rules\nReferenced by api\n\nledger.py \u00b7 Function charge [4]\nDirect dependencies include rules.fee\nReferenced by api.checkout\n\napi.py \u00b7 Function checkout [5]\nDirect dependencies include ledger.charge\n\nThis partial graph does not establish runtime order or dynamic dispatch.",
+        "search_s": 0.026300400000764057,
+        "seconds": 0.026454500010004267,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "impact",
+        "q": "What changes if I change fee?",
+        "ref": "charge calls fee and checkout calls charge",
+        "targets": [
+          [
+            "rules.py",
+            1
+          ],
+          [
+            "ledger.py",
+            3
+          ],
+          [
+            "api.py",
+            3
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "rules.py",
+            1,
+            4
+          ],
+          [
+            "ledger.py",
+            3,
+            4
+          ],
+          [
+            "api.py",
+            3,
+            4
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "api.py",
+            1,
+            2
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these static relationships for rules.fee [1].\nledger.charge CALLS rules.fee [2]\napi.checkout \u2192 ledger.charge \u2192 rules.fee [3]\nThese static links indicate possible impact. Dynamic calls and other paths may be missing.",
+        "search_s": 0.017108600004576147,
+        "seconds": 0.017320799990557134,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "bug",
+        "q": "What quality issues are present in audit.py?",
+        "ref": "Mutable default shared across calls",
+        "targets": [
+          [
+            "audit.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "audit.py",
+            1,
+            1
+          ]
+        ],
+        "generated": false,
+        "answer": "BUG001 \u00b7 Mutable default value is shared by calls to this function. Use None as the default and create a fresh value inside the function. [1]",
+        "search_s": 0.01920330000575632,
+        "seconds": 0.019316799996886402,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "suggestion",
+        "q": "Suggest a fix for the issue in record.",
+        "ref": "Use None and initialize fresh list",
+        "targets": [
+          [
+            "audit.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "audit.py",
+            1,
+            3
+          ]
+        ],
+        "generated": false,
+        "answer": "BUG001 \u00b7 Mutable default value is shared by calls to this function. Use None as the default and create a fresh value inside the function. [1]",
+        "search_s": 0.019123500009300187,
+        "seconds": 0.019235999992815778,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "tests",
+        "q": "Generate tests for fee.",
+        "ref": "Negative raises ValueError otherwise amount // 10",
+        "targets": [
+          [
+            "rules.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "rules.py",
+            1,
+            4
+          ],
+          [
+            "ledger.py",
+            3,
+            4
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "api.py",
+            3,
+            4
+          ],
+          [
+            "api.py",
+            1,
+            2
+          ]
+        ],
+        "generated": false,
+        "answer": "Review these test cases for fee [1].\nExercise amount < 0 and verify it raises ValueError.\nOn the final return path verify amount // 10.\nCheck both sides of each boundary. These suggestions have not been run.",
+        "search_s": 0.016340300004230812,
+        "seconds": 0.01669459999538958,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "statistics",
+        "q": "How many Python files are indexed?",
+        "ref": "4",
+        "targets": [
+          [
+            "api.py",
+            1
+          ],
+          [
+            "ledger.py",
+            1
+          ],
+          [
+            "rules.py",
+            1
+          ],
+          [
+            "audit.py",
+            1
+          ]
+        ],
+        "status": "found",
+        "cards": [
+          [
+            "api.py",
+            1,
+            2
+          ],
+          [
+            "audit.py",
+            1,
+            3
+          ],
+          [
+            "ledger.py",
+            1,
+            2
+          ],
+          [
+            "rules.py",
+            1,
+            4
+          ]
+        ],
+        "generated": false,
+        "answer": "Snapshot totals from indexed definitions only. 4 indexed Python files, 4 functions, 0 classes, 0 methods. Sample sources [1] [2] [3] [4]",
+        "search_s": 0.0003717999788932502,
+        "seconds": 0.0004867999814450741,
+        "peak_mib": 1817.8
+      },
+      {
+        "project": "ledger",
+        "kind": "absent",
+        "q": "Explain stripe_webhook.py",
+        "ref": "absent",
+        "targets": [],
+        "status": "insufficient",
+        "cards": [],
+        "generated": false,
+        "answer": "",
+        "search_s": 6.840002606622875e-05,
+        "seconds": 0.00010660002590157092,
+        "peak_mib": 1817.8
+      }
+    ]
+  }
+}

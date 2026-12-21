@@ -5,6 +5,7 @@ await build({
   entryPoints: [
     'frontend/app.js',
     'frontend/browser-worker.js',
+    'frontend/qwen-worker.js',
     'frontend/demo.js',
     'frontend/theme.js',
     'frontend/style.css',

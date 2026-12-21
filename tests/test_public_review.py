@@ -21,13 +21,17 @@ def test_browser_ai_isolates_worker_and_disables_cloud(monkeypatch, tmp_path):
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", secrets.token_urlsafe(32))
     monkeypatch.setenv("ARCLYN_BROWSER_AI", "distilbert")
     monkeypatch.setattr(public, "RUNTIME", tmp_path)
-    for name in public.RUNTIME_FILES:
+    for name in public.RUNTIME_FILES | public.GGUF_FILES:
         (tmp_path / name).write_bytes(b"test")
     (tmp_path / "private.txt").write_text("private")
     with TestClient(public.app) as client:
         home = client.get("/")
         assert 'data-ai="browser"' in home.text
         assert "wasm-unsafe-eval" not in home.headers["content-security-policy"]
+        assert "worker-src blob:" not in home.headers["content-security-policy"]
+        assert "worker-src blob:" in client.get("/ui/qwen-worker.js").headers["content-security-policy"]
+        assert client.get("/runtime/wllama-4.1.0/private.txt").status_code == 404
+        assert client.get("/runtime/wllama-4.1.0/wllama.wasm").headers["content-type"] == "application/wasm"
         assert "wasm-unsafe-eval" in client.get("/ui/browser-worker.js").headers["content-security-policy"]
         assert client.get("/runtime/3.8.1/private.txt").status_code == 404
         assert client.get("/runtime/3.8.1/transformers.min.js").status_code == 200

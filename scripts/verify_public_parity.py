@@ -56,16 +56,17 @@ def serve(stack, cwd, storage, mode, built=False, fixture=False, browser_ai=Fals
 if __name__ == "__main__":
     os.chdir(ROOT)
     suite = sys.argv[1] if len(sys.argv) > 1 else "compare"
-    if suite not in {"compare", "smoke", "motion", "responsive", "github", "fixture", "revisions", "browser"}:
+    if suite not in {"compare", "smoke", "motion", "responsive", "github", "fixture", "revisions", "browser", "qwen"}:
         sys.exit("Unknown parity suite")
     output = ROOT / "artifacts/runs" / ("parity-" + secrets.token_hex(5))
     output.mkdir(parents=True)
     print("Local evidence", output, flush=True)
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
         work = Path(tmp)
-        if suite == "browser":
+        if suite in {"browser", "qwen"}:
             url = serve(stack, ROOT, work, "public", browser_ai=True)
-            subprocess.run(["node", "tests/browser-qa.mjs", url], check=True,
+            check = "tests/public-qwen.mjs" if suite == "qwen" else "tests/browser-qa.mjs"
+            subprocess.run(["node", check, url], check=True,
                            env={**os.environ, "ARCLYN_VERIFY_DIR": str(output) + os.sep})
             sys.exit(0)
         if suite == "fixture":

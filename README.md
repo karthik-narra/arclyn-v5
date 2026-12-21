@@ -51,15 +51,17 @@ Arclyn turns source code into an interactive knowledge graph. Follow calls and i
 | Change impact | Trace paths and related tests up to twelve steps | Adjust depth, inspect paths and find related tests |
 | Code quality | Review findings, severity and complexity | Inspect evidence and open the affected lines |
 | Reports | Section previews, PDF, JSON, CSV, Markdown, ZIP and temporary revision comparison | Save revisions and compare changes across snapshots |
-| AI and ML | Browser-based DistilBERT question answering and static symbol search | Source excerpts, local models, saved conversations and experimental scoring |
+| AI and ML | On-device Qwen with BGE retrieval, DistilBERT and static symbol search | Source excerpts, local models, saved conversations and experimental scoring |
 
 **Language coverage** spans Python, JavaScript, TypeScript, Java, C and C++. Python has the most extensive quality checks. The public service accepts up to 100 source files and 750 KB of selected source. See [coverage and operating limits](docs/OPERATIONS.md#anonymous-github-analysis).
 
 ## Ask Arclyn in the public demo
 
-Open **Assistant** and ask **Which file defines place_order?** in Browser AI mode or **Who calls place_order?** in Static analysis. Open a numbered reference to check the relevant lines in Code Explorer.
+Open **Assistant** and select **Qwen2.5-Coder-0.5B-Instruct Q4_K_M** under Language model. Ask **Which file defines place_order?** Check the highest-ranked match in Source index, then open a numbered citation in Code Explorer. **Search** ranks sources with **BGE-small-en-v1.5 F16** alone. **Ask** passes the highest-ranked source records to Qwen. Verify generated answers against the source.
 
-The demo uses [DistilBERT](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad) on the visitor's CPU. It extracts short answers from graph facts. Ask a specific question in English about a function, file count or language. Check answers against the evidence. First use downloads up to 89 MB of runtime and model files. Questions stay in the tab. If downloads are blocked, choose Static analysis. Graphs, reports and repository analysis work independently.
+Allow up to 569 MB and several minutes on first use of Qwen with BGE. A modern desktop browser with spare memory is recommended. The browser caches verified weights if storage permits. The models run in a worker on the visitor's CPU. Neither a local model server nor a provider key is needed. For a smaller download choose DistilBERT, or use Static analysis for no model download. Switching modes after an error labels the fallback explicitly.
+
+The default [DistilBERT](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad) option extracts short answers from graph facts. Ask a specific question in English about a function, file count or language. First use downloads up to 89 MB of runtime and model files. Questions stay in the tab. Graphs, reports and repository analysis work independently.
 
 ### Optional Cloudflare configuration
 

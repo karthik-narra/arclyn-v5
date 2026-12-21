@@ -5,6 +5,7 @@ import { dashboardView } from './intelligence.js'
 import { counters } from './motion.js'
 import { suggestions } from './messages.js'
 import { browserQA } from './browser-qa.js'
+import { BGE, QWEN, qwenSession } from './qwen.js'
 
 const tasks = {
   summary:'Summary', architecture:'Architecture', code:'Symbol',
@@ -85,8 +86,11 @@ export function publicAssistant(data, go, signal, message, evidence) {
   model.options[1].disabled = !ctx?.cloud
   const available = document.documentElement.dataset.ai === 'browser'
   const askBrowser = browserQA(signal)
+  const askQwen = qwenSession(signal)
+  let fallbackFrom = ''
   if (available) {
     model.options[1].remove()
+    model.add(option('qwen',QWEN))
     model.add(option('browser','Browser AI · DistilBERT'))
   }
   model.value = available || ctx?.cloud ? settings.model : 'static'
@@ -101,7 +105,7 @@ export function publicAssistant(data, go, signal, message, evidence) {
   }
   const guide = $('.chatSettings details p')
   if (guide) guide.textContent = 'Workers AI needs consent for each question and shares a free daily quota that resets at 00:00 UTC. If unavailable, choose Static analysis to use the graph in this tab. Local chat, uploads and model controls require the desktop app.'
-  if (guide && available) guide.textContent = 'DistilBERT extracts short answers from graph facts in your browser. It can make mistakes. The first question downloads the model from Hugging Face and the runtime from Arclyn. Questions stay in this tab. No AI quota. Static analysis needs no model.'
+  if (guide && available) guide.textContent = 'Qwen generates answers from BGE-ranked source lines. DistilBERT extracts graph facts. Switch modes manually if a model fails. Models download from Hugging Face and run here. Questions stay in the tab. Static analysis requires no download.'
   $('#settings .pad').innerHTML = '<strong id="indexName"></strong><p id="details"></p><small id="privacy">Only public GitHub projects and the example. This tab keeps recent conversations until reload. Cloud context and report access expire after ten minutes or sooner under load.</small><button id="index" class="primary">New analysis</button>'
   $('#indexName').textContent = ctx ? data.label + ' · ' + ctx.snapshot.slice(0,8) : 'No revision'
   $('#details').textContent = ctx ? data.nodes.length + ' graph nodes · ' + data.files.length + ' files · ' +
@@ -126,6 +130,13 @@ export function publicAssistant(data, go, signal, message, evidence) {
   const consent = $('#consent')
   const cloud = () => model.value === 'cloud'
   const browser = () => model.value === 'browser'
+  const qwen = () => model.value === 'qwen'
+  const originalDetails = $('#details').textContent
+  let indexState = ''
+  function showIndex() {
+    if (!available) return
+    $('#details').textContent = qwen() ? BGE+' · '+(indexState || 'Ready to index on Ask or Search') : originalDetails
+  }
   function lock() {
     const busy = !!pending
     picker.disabled = busy || reviews.length < 2
@@ -147,14 +158,17 @@ export function publicAssistant(data, go, signal, message, evidence) {
     task.options[0].hidden = cloud()
     task.value = cloud() ? settings.routing : 'automatic'
     task.closest('label').firstChild.textContent = cloud() ? 'Review task ' : 'Routing '
-    settings.retrieval = browser() ? 'Graph' : cloud() ? 'BGE Small' : 'Keyword'
-    retrieval.replaceChildren(option('search', cloud() ? 'BGE' : settings.retrieval))
+    settings.retrieval = qwen() ? BGE : browser() ? 'Graph' : cloud() ? 'BGE Small' : 'Keyword'
+    retrieval.replaceChildren(option('search', cloud() || qwen() ? 'BGE' : settings.retrieval))
+    model.title = model.selectedOptions[0]?.text || ''
+    showIndex()
     retrieval.title = settings.retrieval
     retrieval.disabled = true
-    lookup.title = cloud() ? 'Semantic symbol search with BGE Small' : 'Find matching symbols in this tab'
+    lookup.title = cloud() || qwen() ? 'Semantic symbol search with BGE Small' : 'Find matching symbols in this tab'
     $('#sharing').hidden = !cloud()
     feedback.textContent = cloud() ? (task.value === 'search' ? 'BGE Small · semantic search' : 'Qwen2.5-Coder 32B · verify interpretations') : ''
     if (browser()) feedback.textContent = 'First ask downloads up to 89 MB · Questions stay in this tab'
+    if (qwen()) feedback.textContent = 'First Ask downloads 569 MB · Search uses BGE only · Allow several minutes'
     reset()
   }
   model.onchange = task.onchange = () => {
@@ -193,6 +207,11 @@ export function publicAssistant(data, go, signal, message, evidence) {
         const queries = browser() ? [...(symbol ? ['Which file defines '+symbol+'?'] : []),
           'How many files were analyzed?', 'How many nodes are in the graph?', 'How many quality findings are there?'] : suggestions(true, data.file)
         if (browser()) $('#welcome p').textContent = 'Ask about a symbol or project count. DistilBERT extracts a short answer from the graph. Verify it against the evidence.'
+        if (qwen()) {
+          queries.splice(0,queries.length,...data.nodes.filter(n=>n.type==='Function' && n.line).slice(0,3)
+            .map(n=>'Which file defines '+n.name.split('.').pop()+'?'))
+          $('#welcome p').textContent = 'Qwen reads the top BGE matches. Try a symbol question and verify the cited lines. Use DistilBERT or Static analysis for smaller downloads.'
+        }
         for (const [i, text] of queries.entries()) {
           const action = ['summary','architecture','quality','code'][i]
           const btn = document.createElement('button')
@@ -247,17 +266,23 @@ export function publicAssistant(data, go, signal, message, evidence) {
       const focus = action === 'search' || suggested < 0 ? query : suggested === 3 ? data.file.slice(0,160) : ''
       const browserAnswer = browser() && !search
       const requestSignal = AbortSignal.any([signal, pending.signal])
-      const result = browserAnswer ? await askBrowser(data,query,requestSignal,text=>{ feedback.textContent=text }) :
+      const result = qwen() ? await askQwen(data,query,search,requestSignal,text=>{ feedback.textContent=text },
+        (count,best,score)=>{
+          indexState='Active · '+count+' definitions · 384 dimensions · Top match '+best.path+':'+best.line+' · '+score.toFixed(3)
+          showIndex()
+        }) : browserAnswer ? await askBrowser(data,query,requestSignal,text=>{ feedback.textContent=text }) :
         cloud() ? await askCloud(ctx, action, focus, requestSignal) :
         staticAnswer(data, query, search)
       if (signal.aborted || pending.signal.aborted) return
       const sources = result.references.map(r => ({...r, start:r.line || 1, end:r.line || 1}))
-      const semantic = cloud() && action === 'search'
+      const semantic = (cloud() || qwen()) && action === 'search'
+      const fallback = fallbackFrom && fallbackFrom !== model.value ? fallbackFrom : ''
+      fallbackFrom = ''
       const turn = {query, question:query || tasks[action], intent:action, route:model.value, answer:result.answer,
         model:semantic ? 'search' : result.model, status:'found', links:[], sources,
-        metadata:{method:browserAnswer ? 'extractive QA' : cloud() ? (semantic ? 'semantic' : 'generation') : 'static',
-          retrieval:cloud() ? (semantic ? 'BGE Small' : 'Graph facts') : 'Graph',
-          generation_model:cloud() && !semantic ? result.model : null, evidence_count:sources.length,
+        metadata:{fallback,method:browserAnswer ? 'extractive QA' : cloud() || qwen() ? (semantic ? 'semantic' : 'generation') : 'static',
+          retrieval:qwen() ? BGE : cloud() ? (semantic ? 'BGE Small' : 'Graph facts') : 'Graph',
+          generation_model:(cloud() || qwen()) && !semantic ? result.model : null, evidence_count:sources.length,
           total_ms:Math.round(performance.now()-started),
           citation_count:new Set(result.answer.match(/\[\d+\]/g) || []).size}}
       history().push(turn)
@@ -268,7 +293,14 @@ export function publicAssistant(data, go, signal, message, evidence) {
       prompt.style.height = 'auto'
       feedback.textContent = cloud() ? 'Cloud response · Check the references.' : 'Static analysis · No cloud request.'
       if (browserAnswer) feedback.textContent = 'DistilBERT · Check the extracted answer against the graph.'
+      if (qwen()) feedback.textContent = search ? 'BGE semantic search · No generation' : 'Qwen · Check the BGE references.'
+      if (fallback) feedback.textContent = 'Fallback · '+feedback.textContent
     } catch (error) {
+      if (qwen()) {
+        indexState = ''
+        showIndex()
+      }
+      if ((qwen() || browser()) && !pending.signal.aborted) fallbackFrom=model.value
       if (!signal.aborted) feedback.textContent = pending.signal.aborted ? 'Request stopped.' :
         error.name === 'TimeoutError' ? 'Cloud request timed out. Try again.' : error.message
     } finally {

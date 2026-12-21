@@ -12,17 +12,20 @@ FILES = ("dist/transformers.min.js", "dist/ort-wasm-simd-threaded.jsep.mjs",
          "dist/ort-wasm-simd-threaded.jsep.wasm", "LICENSE")
 
 
-def install():
+def install(url=URL, checksum=SHA512, files=FILES):
     dest = Path("artifacts/runs/browser-runtime")
-    with urllib.request.urlopen(URL, timeout=90) as response:
+    with urllib.request.urlopen(url, timeout=90) as response:
         archive = response.read(64 * 1024 * 1024)
-    if hashlib.sha512(archive).digest() != base64.b64decode(SHA512):
+    if hashlib.sha512(archive).digest() != base64.b64decode(checksum):
         raise ValueError("Unexpected browser runtime checksum")
     dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as package:
-        for name in FILES:
+        for name in files:
             (dest / Path(name).name).write_bytes(package.extractfile("package/" + name).read())
 
 
 if __name__ == "__main__":
     install()
+    install("https://registry.npmjs.org/@wllama/wllama/-/wllama-4.1.0.tgz",
+            "xth8DsL5/pxqZXf48TiY7Y+kRz/mmpxe8DMwuxeid8Mbzj5NoymuLVk4NpAlHxg2R8eD3bcFJv/IIVqGlF8HxQ==",
+            ("esm/index.min.js", "esm/wasm/wllama.wasm", "LICENCE"))

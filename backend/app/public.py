@@ -21,6 +21,7 @@ from .repository import normalize_github_url, RepositoryValidationError
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / "artifacts/runs/browser-runtime"
+GGUF_FILES = {"index.min.js": "text/javascript", "wllama.wasm": "application/wasm", "LICENCE": "text/plain"}
 RUNTIME_FILES = {"transformers.min.js": "text/javascript", "LICENSE": "text/plain",
                  "ort-wasm-simd-threaded.jsep.mjs": "text/javascript",
                  "ort-wasm-simd-threaded.jsep.wasm": "application/wasm"}
@@ -30,7 +31,7 @@ ASSETS = {
     **{name + ".css": "text/css" for name in ("style", "assistant", "arclyn")},
     **{name + ".js": "text/javascript" for name in (
         "app", "assistant", "browser-qa", "browser-worker", "charts", "client", "cloud", "contracts", "controls", "evidence",
-        "graph", "health", "home", "intelligence", "messages", "motion", "paths", "report",
+        "graph", "health", "home", "intelligence", "messages", "motion", "paths", "report", "qwen", "qwen-worker",
         "shared", "shell", "theme", "tools", "views", "visual",
     )},
 }
@@ -56,7 +57,7 @@ async def lifespan(app):
         raise RuntimeError("Public mode marker missing")
     app.state.browser_ai = os.getenv("ARCLYN_BROWSER_AI") == "distilbert"
     if app.state.browser_ai:
-        if not all((RUNTIME / name).is_file() for name in RUNTIME_FILES):
+        if not all((RUNTIME / name).is_file() for name in RUNTIME_FILES | GGUF_FILES):
             raise RuntimeError("Run scripts/browser_runtime.py before enabling browser inference")
         app.state.home = app.state.home.replace(b'data-mode="public"', b'data-mode="public" data-ai="browser"', 1)
     app.state.recent = deque()
@@ -80,12 +81,14 @@ app.include_router(router)
 async def headers(request: Request, call_next):
     response = await call_next(request)
     response.headers.update(HEADERS)
-    if request.url.path == "/ui/browser-worker.js" and app.state.browser_ai:
+    if request.url.path in ("/ui/browser-worker.js", "/ui/qwen-worker.js") and app.state.browser_ai:
         response.headers["Content-Security-Policy"] = (
             "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; "
             "connect-src 'self' https://huggingface.co https://*.hf.co https://*.xethub.hf.co; "
             "frame-ancestors 'none'; base-uri 'none'")
-    if request.url.path.startswith("/runtime/3.8.1/") and response.status_code == 200:
+        if request.url.path == "/ui/qwen-worker.js":
+            response.headers["Content-Security-Policy"] += "; worker-src blob:"
+    if request.url.path.startswith(("/runtime/3.8.1/", "/runtime/wllama-4.1.0/")) and response.status_code == 200:
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
@@ -125,6 +128,13 @@ async def runtime_asset(name: str):
     if not app.state.browser_ai or name not in RUNTIME_FILES:
         raise HTTPException(404)
     return FileResponse(RUNTIME / name, media_type=RUNTIME_FILES[name])
+
+
+@app.get("/runtime/wllama-4.1.0/{name}")
+async def gguf_runtime(name: str):
+    if not app.state.browser_ai or name not in GGUF_FILES:
+        raise HTTPException(404)
+    return FileResponse(RUNTIME / name, media_type=GGUF_FILES[name])
 
 
 @app.get("/api/example")

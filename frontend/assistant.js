@@ -701,7 +701,7 @@ export function assistant(data, input, go, toast, page) {
     $('#welcome')?.remove()
     const row = document.createElement('article')
     if (turn.metadata?.temporary && files.current) row.dataset.temporary = 'true'
-    const origin =
+    const origin = (turn.metadata?.fallback ? 'Fallback · ' : '') + (
       turn.metadata?.scope === 'conversation'
         ? 'Arclyn · built-in guidance'
         : turn.metadata?.scope === 'general'
@@ -713,8 +713,8 @@ export function assistant(data, input, go, toast, page) {
               : turn.model === 'DistilBERT'
                 ? 'Browser AI · DistilBERT · Extracted from graph facts'
               : turn.model === 'search'
-                ? 'Source search'
-                : 'Generated interpretation · ' + turn.model + ' · Verify claims'
+                ? 'Source search · '+(turn.metadata?.retrieval || 'Keyword')
+                : 'Generated interpretation · ' + turn.model + ' · Verify claims')
     row.innerHTML = `<div class="asked">${esc(turn.question)}</div><small>${icon('assistant')} ${esc(origin)}</small><div class="response"></div><div class="refs"></div><div class="actions"><button class="plain">Evidence</button></div>`
     const answer = row.querySelector('.response')
     answer.textContent =

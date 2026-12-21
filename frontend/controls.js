@@ -90,7 +90,7 @@ export function controls(tabs, go, get, open) {
             API:'Available', Analysis:state.analysis_busy ? 'Busy' : 'Ready',
             Graph:get()?.nodes ? get().nodes.length + ' nodes' : 'No analysis',
             Reports:get()?.ctx ? 'Checking revision…' : 'No analysis',
-            ...(document.documentElement.dataset.ai === 'browser' ? {'Browser AI':'DistilBERT · On demand'} :
+            ...(document.documentElement.dataset.ai === 'browser' ? {'Browser AI':'Qwen, BGE and DistilBERT · On demand'} :
               {'Cloudflare Workers AI':state.cloud_configured ? 'Configured · untested' : 'Off'}),
             'Local models and ML':'Local only',
           }

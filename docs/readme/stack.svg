@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="32" viewBox="0 0 572 32" fill="#eff2fa" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600">
+  <title>Python 3.13, FastAPI, NetworkX, Tree-sitter and SQLite</title>
+  <g transform="translate(0 0)">
+    <rect x=".5" y=".5" width="119" height="31" rx="7" fill="#151925" stroke="#353c50"/>
+    <circle cx="16" cy="16" r="4" fill="#ffd177"/>
+    <text x="28" y="21">Python 3.13</text>
+  </g>
+  <g transform="translate(128 0)">
+    <rect x=".5" y=".5" width="97" height="31" rx="7" fill="#151925" stroke="#353c50"/>
+    <circle cx="16" cy="16" r="4" fill="#62dfca"/>
+    <text x="28" y="21">FastAPI</text>
+  </g>
+  <g transform="translate(234 0)">
+    <rect x=".5" y=".5" width="113" height="31" rx="7" fill="#151925" stroke="#353c50"/>
+    <circle cx="16" cy="16" r="4" fill="#a8a5ff"/>
+    <text x="28" y="21">NetworkX</text>
+  </g>
+  <g transform="translate(356 0)">
+    <rect x=".5" y=".5" width="115" height="31" rx="7" fill="#151925" stroke="#353c50"/>
+    <circle cx="16" cy="16" r="4" fill="#8ac3ff"/>
+    <text x="28" y="21">Tree-sitter</text>
+  </g>
+  <g transform="translate(480 0)">
+    <rect x=".5" y=".5" width="91" height="31" rx="7" fill="#151925" stroke="#353c50"/>
+    <circle cx="16" cy="16" r="4" fill="#91dfac"/>
+    <text x="28" y="21">SQLite</text>
+  </g>
+</svg>

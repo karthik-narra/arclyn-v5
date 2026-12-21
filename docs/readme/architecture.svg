@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="416" viewBox="0 0 960 416" font-family="Segoe UI,Arial,sans-serif">
+  <title>Arclyn architecture and data flow</title>
+  <desc>Both modes use the same parsing and graph pipeline. The public worker returns a report and exits. Only local users can save a snapshot and retrieve evidence across sessions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#9cabca" stroke-width="1.3"/></marker>
+  </defs>
+  <rect width="960" height="416" rx="16" fill="#10131d"/>
+  <g font-weight="700" font-size="15" letter-spacing="2">
+    <text x="30" y="39" fill="#a2baff">INPUT</text>
+    <text x="361" y="39" fill="#c6b7ff">SHARED ANALYSIS</text>
+    <text x="686" y="39" fill="#77e3cd">OUTPUT</text>
+  </g>
+  <g fill="#171e2c" stroke="#3d5071" stroke-width="1.5">
+    <rect x="28" y="66" width="248" height="124" rx="12"/>
+    <rect x="28" y="256" width="248" height="124" rx="12"/>
+  </g>
+  <g fill="#1e1c31" stroke="#554972" stroke-width="1.5">
+    <rect x="354" y="66" width="252" height="314" rx="12"/>
+    <path d="M373 168H587 M373 275H587"/>
+  </g>
+  <g fill="#13262a" stroke="#2c615d" stroke-width="1.5">
+    <rect x="684" y="66" width="248" height="124" rx="12"/>
+    <rect x="684" y="256" width="248" height="124" rx="12"/>
+  </g>
+  <g fill="none" stroke="#9cabca" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M276 106H346"/><path d="M276 318H304Q315 318 315 307V147Q315 136 326 136H346"/>
+    <path d="M480 149V182"/><path d="M480 255V289"/>
+    <path d="M606 318H676"/><path d="M606 308H629Q640 308 640 297V139Q640 128 651 128H676"/>
+  </g>
+  <g font-size="21" font-weight="600">
+    <g fill="#b1caff"><text x="48" y="104">Public service</text><text x="48" y="294">Local workspace</text></g>
+    <g fill="#d3c7ff" text-anchor="middle">
+      <text x="480" y="105">FastAPI</text><text x="480" y="215">Source parsers</text><text x="480" y="322">Graph and quality</text>
+    </g>
+    <g fill="#89eed9"><text x="704" y="104">Both modes</text><text x="704" y="294">Local only</text></g>
+  </g>
+  <g fill="#d3dae9" font-size="17">
+    <text x="48" y="137">Example or GitHub</text><text x="48" y="162">Isolated worker per job</text>
+    <text x="48" y="327">GitHub, files or text</text><text x="48" y="352">Loopback API</text>
+    <g text-anchor="middle">
+      <text x="480" y="133">Validate and bound input</text><text x="480" y="243">Python AST · Tree-sitter</text><text x="480" y="350">NetworkX · Static rules</text>
+    </g>
+    <text x="704" y="137">Graph, impact, findings</text><text x="704" y="162">Report downloads</text>
+    <text x="704" y="327">SQLite snapshots</text><text x="704" y="352">Compare · Search · Ask</text>
+  </g>
+</svg>

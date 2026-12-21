@@ -49,13 +49,23 @@ Arclyn turns source code into an interactive knowledge graph. Follow calls and i
 | Change impact | Trace upstream files within three steps | Adjust depth, inspect paths and find related tests |
 | Code quality | Review findings, severity and complexity | Inspect evidence and open the affected lines |
 | Reports | PDF, JSON, CSV, Markdown and ZIP | Save revisions and compare changes across snapshots |
-| AI and ML | Static analysis without model inference | Cited answers, semantic search and optional experimental scoring |
+| AI and ML | Optional cloud explanations and semantic symbol search with per-request consent | Source excerpts, local models, saved conversations and experimental scoring |
 
 **Language coverage** spans Python, JavaScript, TypeScript, Java, C and C++. Python has the most extensive quality checks. The public service accepts up to 100 source files and 750 KB of selected source. See [coverage and operating limits](docs/OPERATIONS.md#anonymous-github-analysis).
 
+## Ask Arclyn in the public demo
+
+When cloud AI is enabled, open **Ask Arclyn**, choose **Trace change impact** and enter `place_order`. Review the sharing notice and confirm that request. Match the numbered references in the answer to the file and symbol list below it.
+
+- **Qwen2.5-Coder 32B** explains selected graph relationships, architecture, complexity and existing static warnings. It can suggest a correction and a test. Treat generated explanations as hypotheses and check the source.
+- **BGE Small** reranks up to ten candidate symbols by semantic similarity. Try `delivery cost` on the order service. Search uses a fixed vocabulary and a shortlist, so it can miss relevant code.
+- **Privacy** · Arclyn matches your question on the server. Only numbered relationships, counts, known rule labels and approved topic terms go to [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/data-usage/). No raw source, paths, original identifiers or verbatim questions are sent to the models. Keep private data out of the public app.
+
+AI has shared [free usage limits](docs/OPERATIONS.md#public-cloud-ai). The graph, findings and exports remain available when AI is off or unavailable.
+
 ## Architecture
 
-Arclyn parses repository code without executing it. Both modes share the analysis engine. The public service discards job data after returning the report. In the local workspace, **Save & index** preserves a revision for search, comparison and follow-up questions.
+Arclyn parses repository code without executing it. Both modes share the analysis engine. The public worker exits after analysis. With AI enabled, a compact selection of graph and finding metadata stays in server memory for up to ten minutes. In the local workspace, **Save & index** preserves a revision for search, comparison and follow-up questions.
 
 ![Two inputs feed FastAPI validation, Python AST or Tree-sitter parsing, and NetworkX graph analysis. Both modes return findings and reports. Only local users can save SQLite snapshots.](docs/readme/architecture.svg)
 

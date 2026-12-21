@@ -4,13 +4,13 @@ Use the [start and demonstration guide](../README.md) first. Standalone Uvicorn 
 
 ## Anonymous GitHub analysis
 
-Use the root Render blueprint in a Free workspace without a payment method. One Docker instance serves the UI and API on port 8000 with managed TLS at the edge. Set `ARCLYN_MODE=public`. On Render the server refuses other modes. Leave auto-deploy off and do not add credentials, disks, model mounts or databases. Validate the selected commit before deploying. Roll back to a verified public build or suspend the service if private routes become reachable.
+Use the root Render blueprint in a Free workspace without a payment method. One Docker instance serves the UI and API on port 8000 with managed TLS at the edge. Set `ARCLYN_MODE=public`. On Render the server refuses other modes. Leave auto-deploy off and do not add Git credentials, disks, model mounts or databases. Validate the selected commit before deploying. Roll back to a verified public build or suspend the service if private routes become reachable.
 
 The default branch archive comes from codeload.github.com over HTTPS, without credentials or redirects. The worker reads regular source files in memory without extracting the archive or executing project code. It filters standard ignored paths and uses the bundled language parsers. Project-specific ignore rules, configuration files and documentation are outside this projection. Python has the full quality checks. The worker exits after each request. The parent removes the temporary directory. Only the example is shared. The browser discards previous results when loading the next project.
 
 | Bound | Maximum |
 | --- | --- |
-| JSON request | 512 bytes, 5 seconds |
+| Repository request | 512 bytes, 5 seconds |
 | Archive | 4 MB compressed, 16 MB expanded, 2,000 entries |
 | Selected source | 100 files, 150 KB per file, 750 KB total |
 | Graph | 1,500 nodes, 4,000 edges |
@@ -19,6 +19,26 @@ The default branch archive comes from codeload.github.com over HTTPS, without cr
 | Report | 1.2 MB JSON, 6 MB packaged with PDF, CSV, Markdown and ZIP |
 
 Check health and readiness, verify 404 responses for local-only routes, then run `node tests/public.mjs https://your-service.onrender.com` against the actual URL. The two browser sizes each fetch MarkupSafe. Render Free may sleep after 15 minutes without traffic and restrict crawlers during sleep. See [Render's free service limits](https://render.com/docs/free).
+
+## Public cloud AI
+
+The switch is off unless `ARCLYN_PUBLIC_AI=cloudflare-free` and both `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are configured in the server environment. Use only a card-free Workers Free account and a token restricted to Workers AI. Never add credentials to the repository or build context. The analysis child receives a separate environment excluding provider credentials.
+
+Only the bundled example and anonymous GitHub analyses with a commit ID can create a context. A secure, HTTP-only cookie and an independent tab capability bind requests to one analysis. The server keeps up to 16 compact contexts in memory for at most ten minutes. New analyses can evict older contexts. Questions and answers are not saved. The endpoint accepts a bounded task, lookup text, revision and explicit consent with same-origin browser metadata. It cannot accept a repository, source, provider or model override.
+
+The provider receives structural facts, fixed labels and vocabulary matches. Original file and symbol labels stay on Arclyn and appear in numbered references. References are checked for valid indices. This check cannot validate the truth of an interpretation. Model output is displayed as text. No tools or commands are executed. See [Cloudflare data handling](https://developers.cloudflare.com/workers-ai/platform/data-usage/) for operational metadata and legal exceptions.
+
+| Bound | Active public process |
+| --- | --- |
+| Request | 1,024 bytes, 160 characters of lookup text, 4 seconds to receive |
+| Concurrency and frequency | One active per client and two total, 3 requests per minute per client and 8 total |
+| Generation | 6 attempts per client and 42 total per UTC day, 2,400 ASCII input bytes before chat formatting, 384 output tokens |
+| Embeddings | 12 searches per client and 80 total per UTC day, one query and up to 10 short symbol descriptions |
+| Provider | 15-second network timeout, 18-second overall deadline, 180 KB response limit. No paid fallback or automatic retry. |
+
+Counters are in memory on the single Render worker. Restarts reset them and shared networks may share a quota. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) independently enforces 10,000 neurons per UTC day across the account. A plan upgrade changes billing behavior. Do not upgrade. To disable AI, unset the switch and redeploy. The previous static-only public release is `4a88651`.
+
+Run `python -m pytest tests/test_public_cloud.py` for simulated provider and isolation checks. With permission to share the derived facts for the example, PyPA sampleproject and MarkupSafe, run `node tests/public-cloud.mjs https://arclyn-v5.onrender.com` for three signed-out requests against the service. A 429 may require waiting for the applicable quota to reset.
 
 ## Execution paths
 

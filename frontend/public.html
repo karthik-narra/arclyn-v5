@@ -30,13 +30,39 @@
       </div>
       <p>Default branch · Python, JavaScript, TypeScript, Java, C and C++ · Up to 100 source files, 150 KB each, 750 KB total.</p>
       <details><summary>Limits and privacy</summary>
-        <p>Only submit public URLs. Arclyn reads the archive without running its code. Your report stays in this tab until replaced or closed. Local uploads, saved workspaces, chat and model scoring are available in the desktop version.</p>
+        <p>Only submit public URLs. Arclyn reads the archive without running its code. When cloud assistance is enabled, Arclyn holds graph and quality metadata in memory for up to 10 minutes. Local uploads, saved workspaces, persistent chat and model scoring are desktop features.</p>
         <p>Archive limits are 4 MB compressed, 16 MB expanded and 2,000 entries. Graphs can have up to 1,500 nodes and 4,000 edges. Large reports may exceed the response limit. Each analysis has 30 seconds. Please allow a minute between retries when busy.</p>
       </details>
     </form>
     <p id="state" role="status">Loading the order service example…</p>
     <h2 id="project"></h2>
     <div class="wrap" id="exports"></div>
+    <section id="cloud" class="pad" hidden style="margin-top:16px">
+      <details>
+        <summary><strong>Ask Arclyn</strong> · Optional cloud AI</summary>
+        <form id="cloudForm">
+          <p>Choose a task and optionally focus on a function, file or topic. Arclyn matches your question to the current report. Explanations cover structure and findings, not individual lines of source.</p>
+          <div class="wrap" style="gap:10px">
+            <select id="task" aria-label="Review task">
+              <option value="summary">Summarize repository</option>
+              <option value="architecture">Explain architecture</option>
+              <option value="code">Explain a symbol</option>
+              <option value="impact">Trace change impact</option>
+              <option value="quality">Explain findings</option>
+              <option value="fix">Suggest a fix</option>
+              <option value="search">Semantic symbol search</option>
+            </select>
+            <input id="question" style="flex:1 1 280px;min-width:0" maxlength="160" autocomplete="off"
+              aria-label="Repository question or symbol" placeholder="e.g. Who calls place_order?">
+          </div>
+          <p>For this request, Cloudflare Workers AI receives selected counts, numbered relationships, rule labels and matched terms from a fixed vocabulary. Arclyn keeps raw questions, names, paths and source text out of the cloud prompt. Never enter secrets or private content.</p>
+          <label><input type="checkbox" id="consent" required autocomplete="off"> I agree to share these facts with Cloudflare for this request.</label>
+          <p><button id="ask" class="primary" disabled>Ask Arclyn</button></p>
+        </form>
+        <div id="reply" role="status" style="white-space:pre-wrap"></div>
+        <ol id="evidence"></ol>
+      </details>
+    </section>
     <section class="pad" id="impact" aria-live="polite" hidden></section>
     <section id="network" aria-label="Dependency graph" hidden></section>
     <div id="output"></div>

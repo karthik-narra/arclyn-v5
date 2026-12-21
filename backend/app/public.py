@@ -13,6 +13,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from starlette.middleware.gzip import GZipMiddleware
 
 from .demo import ASSETS, HEADERS, build_example
+from .public_cloud import Sessions, ask
 from .public_worker import package
 from .repository import normalize_github_url, RepositoryValidationError
 
@@ -33,11 +34,16 @@ async def lifespan(app):
     app.state.example = package(build_example(FRONTEND))
     app.state.recent = deque()
     app.state.busy = False
-    yield
+    app.state.cloud = Sessions()
+    try:
+        yield
+    finally:
+        app.state.cloud.close()
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=3)
+app.add_api_route("/api/assist", ask, methods=["POST"])
 
 
 @app.middleware("http")
@@ -78,8 +84,8 @@ async def asset(name: str):
 
 
 @app.get("/api/example")
-async def example():
-    return Response(app.state.example, media_type="application/json")
+async def example(request: Request):
+    return app.state.cloud.attach(request, Response(app.state.example, media_type="application/json"))
 
 
 async def run_worker(url):
@@ -144,6 +150,6 @@ async def analyze(request: Request):
     recent.append((now, hash(client)))
     app.state.busy = True
     try:
-        return await run_worker(url)
+        return app.state.cloud.attach(request, await run_worker(url))
     finally:
         app.state.busy = False

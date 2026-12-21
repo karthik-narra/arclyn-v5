@@ -31,8 +31,73 @@ function upstream(report) {
   }
 }
 
-let disconnect
+let disconnect, current
+const consent = $('#consent')
+const send = $('#ask')
+function resetConsent() {
+  consent.checked = false
+  send.disabled = true
+}
+consent.onchange = () => { send.disabled = !consent.checked || !!current?.pending }
+$('#question').oninput = $('#task').onchange = () => {
+  resetConsent()
+  $('#question').required = $('#task').value === 'search'
+  send.textContent = $('#task').value === 'search' ? 'Search symbols' : 'Ask Arclyn'
+}
+$('#cloudForm').onsubmit = async event => {
+  event.preventDefault()
+  const session = current
+  if (!session || session.pending || !consent.checked) return
+  const query = $('#question').value.trim()
+  const action = $('#task').value
+  const snapshot = session.snapshot
+  session.pending = true
+  resetConsent()
+  $('#task').disabled = $('#question').disabled = consent.disabled = true
+  const reply = $('#reply')
+  reply.textContent = 'Reviewing selected evidence…'
+  $('#evidence').replaceChildren()
+  try {
+    const response = await fetch('/api/assist', {
+      method:'POST', cache:'no-store', signal:AbortSignal.timeout(23000),
+      headers:{'Content-Type':'application/json','X-Arclyn-Context':session.key},
+      body:JSON.stringify({action, query, snapshot, consent:true})
+    })
+    const body = await response.json()
+    if (session !== current) return
+    if (!response.ok || body.snapshot !== snapshot) {
+      reply.textContent = body.detail || 'Unable to confirm this revision. Reload the analysis.'
+      return
+    }
+    const label = action === 'search' ? 'BGE Small · Similarity matches' :
+      'Qwen2.5-Coder · AI interpretation and suggestions are unverified. Check the cited code.'
+    reply.textContent = label + '\n\n' + body.answer
+    for (const source of body.references) {
+      const row = document.createElement('li')
+      const flags = source.warnings.map(([rule,line]) => rule + ' at line ' + line)
+      row.textContent = [source.symbol, source.path + (source.line ? ':' + source.line : ''), ...flags].join(' · ')
+      $('#evidence').append(row)
+    }
+  } catch {
+    if (session === current) reply.textContent = 'Cloud AI unavailable. You can still use the graph and reports.'
+  } finally {
+    if (session === current) {
+      session.pending = false
+      $('#task').disabled = $('#question').disabled = consent.disabled = false
+    }
+  }
+}
+
 function clearReport() {
+  current = undefined
+  $('#cloud').hidden = true
+  $('#cloud details').open = false
+  $('#cloudForm').reset()
+  $('#task').disabled = $('#question').disabled = consent.disabled = $('#question').required = false
+  send.textContent = 'Ask Arclyn'
+  resetConsent()
+  $('#reply').replaceChildren()
+  $('#evidence').replaceChildren()
   disconnect?.()
   $('#network').classList.remove('wide')
   for (const link of $('#exports').querySelectorAll('a')) URL.revokeObjectURL(link.href)
@@ -73,6 +138,11 @@ async function load(url = '') {
     const body = await response.json()
     if (!response.ok) throw new Error(body.detail || 'Analysis failed.')
     show(body)
+    const key = response.headers.get('X-Arclyn-Context')
+    if (key) {
+      current = {key, snapshot:body.report.snapshot, pending:false}
+      $('#cloud').hidden = false
+    }
   } catch (error) {
     clearReport()
     $('#state').textContent = error.name === 'TimeoutError' ? 'Request timed out. Please retry.' :

@@ -203,3 +203,16 @@ def test_real_transport_contract(monkeypatch):
     monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: client(transport=httpx.MockTransport(handler), **kw))
     result = asyncio.run(cloud.generate("summary", {"symbols":[{}]}))
     assert result == "Grounded [1]" and outcome == ["POST"]
+
+
+def test_provider_errors_only_log_numeric_status(monkeypatch, caplog):
+    token = secrets.token_urlsafe(32)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", token)
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", secrets.token_hex(16))
+    def handler(request):
+        return httpx.Response(403, json={"errors":[{"message":token, "code":10000}]})
+    client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: client(transport=httpx.MockTransport(handler), **kw))
+    with pytest.raises(ValueError):
+        asyncio.run(cloud.provider(cloud.CHAT, {}))
+    assert "status=403 code=10000" in caplog.text and token not in caplog.text

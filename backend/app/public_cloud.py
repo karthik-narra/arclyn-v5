@@ -2,6 +2,7 @@
 import asyncio
 from collections import OrderedDict, deque
 import json
+import logging
 import math
 import os
 import re
@@ -14,6 +15,8 @@ import httpx
 from .assistant.vectors import cosine
 from .public_evidence import ACTIONS, project, retrieve
 from .redaction import redact_sensitive_text
+
+LOG = logging.getLogger("arclyn.cloud")
 
 CHAT = "@cf/qwen/qwen2.5-coder-32b-instruct"
 EMBED = "@cf/baai/bge-small-en-v1.5"
@@ -113,17 +116,27 @@ async def provider(model, body):
         }) as response:
             if response.status_code == 429:
                 raise HTTPException(429, LIMIT, headers={"Retry-After": "60"})
-            if response.status_code != 200:
-                raise ValueError
             raw = bytearray()
-            async for chunk in response.aiter_raw(16384):
+            async for chunk in response.aiter_bytes(16384):
                 if len(raw) + len(chunk) > 180_000:
                     raise ValueError
                 raw.extend(chunk)
+            if response.status_code != 200:
+                # Operational codes only. Never log provider text or exception objects.
+                code = 0
+                try:
+                    error = json.loads(raw)["errors"][0]["code"]
+                    if type(error) is int and 0 < error < 100000:
+                        code = error
+                except (ValueError, LookupError, TypeError):
+                    pass
+                LOG.warning("Cloud request rejected status=%d code=%d", response.status_code, code)
+                raise ValueError
     if token.encode() in raw or account.encode() in raw:
         raise ValueError
     result = json.loads(raw)
-    if result["success"] is not True:
+    if result.get("success") is not True:
+        LOG.warning("Cloud response missing success marker")
         raise ValueError
     return result["result"]
 
@@ -142,6 +155,7 @@ async def generate(action, facts):
             or re.search(r"https?://|://|<\w|\x60{3}|[\x00-\x08\x0b-\x1f]", answer, re.I)
             or redact_sensitive_text(answer) != answer
             or os.environ["CLOUDFLARE_API_TOKEN"] in answer):
+        LOG.warning("Cloud answer failed citation or safety checks")
         raise ValueError
     return answer
 
@@ -155,6 +169,7 @@ async def semantic(facts, refs):
     result = await provider(EMBED, {"text": texts})
     vectors = result["data"]
     if len(vectors) != len(texts):
+        LOG.warning("Cloud search returned unexpected vector count")
         raise ValueError
     normalized = []
     for vector in vectors:
@@ -226,8 +241,14 @@ async def ask(request: Request):
         raise
     except (TimeoutError, httpx.TimeoutException):
         raise HTTPException(504, UNAVAILABLE) from None
-    except Exception:
+    except Exception as exc:
         # Never forward provider bodies, URLs, headers or exception details.
+        category = ("connection" if isinstance(exc, httpx.ConnectError) else
+                    "transport" if isinstance(exc, httpx.HTTPError) else
+                    "json" if isinstance(exc, json.JSONDecodeError) else
+                    "schema" if isinstance(exc, (LookupError, TypeError, AttributeError)) else
+                    "validation" if isinstance(exc, ValueError) else "other")
+        LOG.warning("Cloud inference failure category=%s", category)
         raise HTTPException(503, UNAVAILABLE) from None
     finally:
         limit.active.discard(client)

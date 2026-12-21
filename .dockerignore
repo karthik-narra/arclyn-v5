@@ -1,6 +1,7 @@
 **
 !requirements.txt
 !requirements-languages.txt
+!scripts/browser_runtime.py
 !backend/**/*.py
 !frontend/*.js
 !frontend/*.css

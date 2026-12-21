@@ -3,7 +3,7 @@ import {checkReport,connectivity} from './evidence.js'
 import { charts, animateCharts } from './charts.js'
 import { impactPaths } from './paths.js'
 import { $, esc } from './shared.js'
-import { api, contexts, download } from './client.js'
+import { api, contexts, download, isPublic } from './client.js'
 import { highlight } from './assistant.js'
 import { counters } from './motion.js'
 const details = (name, x) =>
@@ -134,7 +134,7 @@ export function tools(page, d, go, toast, signal) {
         'afterbegin',
         '<p class="pad">Full source unavailable. Reanalyze the original for complete file view.</p><div id="excerpts"></div>',
       )
-      if (ctx)
+      if (ctx && !isPublic)
         api('symbols?path=' + encodeURIComponent(d.file), { ctx, signal })
           .then((r) => {
             if (signal.aborted) return
@@ -182,10 +182,10 @@ export function tools(page, d, go, toast, signal) {
       ' ',
     )
   const content = report
-    ? `<small>ARCLYN　 /　 SAVED REVISION</small><h2>Report center</h2><p>Generate from the saved revision. Impact uses the selected node. Comparison needs a baseline. General exports omit conversation text.</p>
+    ? `<small>ARCLYN　 /　 ${isPublic ? 'TEMPORARY' : 'SAVED'} REVISION</small><h2>Report center</h2><p>Generate from the ${isPublic ? 'current revision within ten minutes' : 'saved revision'}. Impact uses the selected node. Comparison needs a baseline. General exports omit conversation text.</p>
  <div class="wrap"><select id="section" aria-label="Section">${sections.map((s) => '<option>' + s + '</option>').join('')}</select>${node}${baseline}<select id="format" aria-label="Format"><option>json</option><option>csv</option><option>md</option><option>zip</option><option>pdf</option></select><button id="generate">Generate preview</button><button id="download" class="primary">Download</button></div>`
     : compare
-      ? `<h2>Repository Compare</h2><p>Compare the same project with consistent options. Local projects match by label, so verify their origin. Save two distinct revisions first.</p>${baseline}<button id="generate">Compare</button>`
+      ? `<h2>Repository Compare</h2><p>${isPublic ? 'Analyze two branches, tags or commits of the same GitHub project in this tab within ten minutes. Choose the earlier revision below.' : 'Compare the same project with consistent options. Local projects match by label, so verify their origin. Save two distinct revisions first.'}</p>${baseline}<button id="generate">Compare</button>`
       : `<h2>${page === 'impact' ? 'Impact Analysis' : 'Graph Insights'}</h2><p>Estimate static reachability. Related tests have not been executed. Missing paths may fall outside the depth limit.</p><div class="wrap">${node}<select aria-label="Target" id="target"><option value="">Optional path endpoint</option>${options(false)}</select><label>Depth <input id="depth" type="number" min="1" max="12" value="3"></label><button id="generate">Trace</button></div>`
   root.insertAdjacentHTML(
     'afterbegin',

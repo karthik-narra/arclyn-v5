@@ -6,7 +6,11 @@ Use the [start and demonstration guide](../README.md) first. Standalone Uvicorn 
 
 Use the root Render blueprint in a Free workspace without a payment method. One Docker instance serves the UI and API on port 8000 with managed TLS at the edge. Set `ARCLYN_MODE=public`. On Render the server refuses other modes. Leave auto-deploy off and do not add Git credentials, disks, model mounts or databases. Validate the selected commit before deploying. Roll back to a verified public build or suspend the service if private routes become reachable.
 
-The default branch archive comes from codeload.github.com over HTTPS, without credentials or redirects. The worker reads regular source files in memory without extracting the archive or executing project code. It filters standard ignored paths and uses the bundled language parsers. Project-specific ignore rules, configuration files and documentation are outside this projection. Python has the full quality checks. The worker exits after each request. The parent removes the temporary directory. Only the example is shared. The browser discards previous results when loading the next project.
+The default branch or a bounded branch, tag or commit comes from codeload.github.com over HTTPS, without credentials or redirects. The worker reads regular source files in memory without extracting the archive or executing project code. It filters standard ignored paths and uses the bundled language parsers. Project-specific ignore rules, configuration files and documentation are outside this projection. Python has the full quality checks. The worker exits after each request. The parent removes the temporary directory.
+
+Public mode serves the original V5 shell, frontend modules and styles through an explicit asset list. The server sets a public-mode marker in the root HTML. Private routers remain absent. The default Docker image uses source assets. A locally built bundle can also be checked with `ARCLYN_ASSETS=built` when dist/ui is present. Keep the analysis worker, review cache and AI session service in a single process as configured.
+
+Only public GitHub archives and the example are accepted. Redacted public source is returned for Code Explorer. The tab holds up to six revisions and up to ten chats of forty turns each per revision, with no persistent history. Reloading drops these client references. Clearing the workspace drops them immediately on the client. Theme and welcome dismissal preferences can persist. Short-lived server reports require both an in-memory tab identifier and a separate revision key. The cache excludes the source map, vectors and chats. A restart, eviction or expiry requires reanalysis to generate further reports. Select two refs of the same GitHub repository under New analysis to compare them.
 
 | Bound | Maximum |
 | --- | --- |
@@ -17,14 +21,23 @@ The default branch archive comes from codeload.github.com over HTTPS, without cr
 | Worker | One active, 30 seconds wall time, 15 seconds CPU soft limit and 340 MiB virtual memory on Linux |
 | Analysis frequency | 4 per minute per client identifier, 12 per minute total. Forwarded identifiers are best effort. A restart resets counters. |
 | Report | 1.2 MB JSON, 6 MB packaged with PDF, CSV, Markdown and ZIP |
+| Temporary reviews | 16 reports for up to ten minutes, one active projection at a time, 120 graph or report requests per minute per process |
 
 Check health and readiness, verify 404 responses for local-only routes, then run `node tests/public.mjs https://your-service.onrender.com` against the actual URL. The two browser sizes each fetch MarkupSafe. Render Free may sleep after 15 minutes without traffic and restrict crawlers during sleep. See [Render's free service limits](https://render.com/docs/free).
+
+## Browser AI in the public Docker image
+
+The image runs `python scripts/browser_runtime.py` to verify the pinned Transformers.js archive and stage three runtime files and its license. With `ARCLYN_BROWSER_AI=distilbert`, public mode disables the Cloudflare connection even if earlier environment settings remain present. Remove this switch from a separate build before testing cloud mode. Local Qwen and BGE settings are independent.
+
+Only the Assistant worker receives WebAssembly and model download permissions. The model is [DistilBERT fine-tuned for SQuAD](https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad) using [quantized ONNX weights](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d). The browser downloads model files from Hugging Face when a visitor asks a question. This reveals normal download metadata to the file host. Questions and graph facts stay in the tab. One worker runs one inference at a time. Switching views or stopping a request terminates it. Use a current browser with WebAssembly SIMD. A blocked download, unsupported device or weak answer leaves static search and reports available.
+
+Run `node tests/browser-qa.mjs <public-url>` to check CPU inference, citations, isolation and mobile layout in fresh Chrome. The browser test downloads the model. No inference service or billing is involved.
 
 ## Public cloud AI
 
 The switch is off unless `ARCLYN_PUBLIC_AI=cloudflare-free` and both `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are configured in the server environment. Use only a card-free Workers Free account and a token restricted to Workers AI. Never add credentials to the repository or build context. The analysis child receives a separate environment excluding provider credentials.
 
-Only the bundled example and anonymous GitHub analyses with a commit ID can create a context. A secure, HTTP-only cookie and an independent tab capability bind requests to one analysis. The server keeps up to 16 compact contexts in memory for at most ten minutes. New analyses can evict older contexts. Questions and answers are not saved. The endpoint accepts a bounded task, lookup text, revision and explicit consent with same-origin browser metadata. It cannot accept a repository, source, provider or model override.
+Only the bundled example and anonymous GitHub analyses with a commit ID or selected-content digest can create a context. A secure, HTTP-only cookie and an independent tab capability bind requests to one analysis. The server keeps up to 16 compact contexts in memory for at most ten minutes. New analyses can evict older contexts. The server stores no chat. The endpoint accepts a bounded task, lookup text, revision and explicit consent with same-origin browser metadata. It cannot accept a repository, source, provider or model override.
 
 The provider receives structural facts, fixed labels and vocabulary matches. Original file and symbol labels stay on Arclyn and appear in numbered references. References are checked for valid indices. This check cannot validate the truth of an interpretation. Model output is displayed as text. No tools or commands are executed. See [Cloudflare data handling](https://developers.cloudflare.com/workers-ai/platform/data-usage/) for operational metadata and legal exceptions.
 
@@ -38,7 +51,7 @@ The provider receives structural facts, fixed labels and vocabulary matches. Ori
 
 Counters are in memory on the single Render worker. Restarts reset them and shared networks may share a quota. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) independently enforces 10,000 neurons per UTC day across the account. A plan upgrade changes billing behavior. Do not upgrade. To disable AI, unset the switch and redeploy. The previous static-only public release is `4a88651`.
 
-Run `python -m pytest tests/test_public_cloud.py` for simulated provider and isolation checks. With permission to share the derived facts for the example, PyPA sampleproject and MarkupSafe, run `node tests/public-cloud.mjs https://arclyn-v5.onrender.com` for three signed-out requests against the service. A 429 may require waiting for the applicable quota to reset.
+Run `python -m pytest tests/test_public_cloud.py tests/test_public_review.py` for simulated provider and isolation checks. Use `python -B scripts/verify_public_parity.py fixture` to test cloud consent, citations and comparison entirely on loopback. See the [comparison report](ARCLYN_V5_PUBLIC_PARITY.md) for the complete test matrix. The separate tests/public-cloud.mjs smoke test makes real model requests when pointed at a configured service and requires approval to share derived facts.
 
 ## Execution paths
 

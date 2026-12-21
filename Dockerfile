@@ -7,6 +7,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
     && install -d -m 700 -o codegraph /var/lib/codegraph
 COPY requirements*.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt -r requirements-languages.txt
+COPY scripts/browser_runtime.py ./scripts/
+RUN python scripts/browser_runtime.py
+ENV ARCLYN_BROWSER_AI=distilbert
 COPY backend/ ./backend/
 COPY frontend/ ./frontend/
 COPY artifacts/evaluations/ ./artifacts/evaluations/

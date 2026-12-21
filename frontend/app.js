@@ -1,5 +1,5 @@
 import { validateIndex, validGraph, recovery } from './contracts.js'
-import { recent, remember } from './client.js'
+import { recent, remember, isPublic, analyzePublic, retainReview, openReview, clearReviews } from './client.js'
 import { $, esc, icon } from './shared.js'
 import { api, contexts, save, validURL } from './client.js'
 import { controls } from './controls.js'
@@ -26,6 +26,7 @@ function toast(message) {
   timer = setTimeout(() => $('#toast').classList.remove('show'), 4200)
 }
 function go(to, id, line) {
+  if (isPublic && to === 'revision') return reopen(id, view.signal, page)
   if (data && to === 'files' && id) {
     data.file = id
     data.line = line
@@ -74,7 +75,7 @@ function show() {
   const list = contexts()
   if (!data) {
     main.innerHTML =
-      '<section class="pad"><h1>Choose a repository</h1><p>Analyze a public repository, folder or pasted source to begin.</p><button id="new">New analysis</button> <button id="try">Try order-service</button><div id="history"></div></section>'
+      `<section class="pad"><h1>Choose a repository</h1><p>Analyze a public repository${isPublic ? ' or try the example' : ', folder or pasted source'} to begin.</p><button id="new">New analysis</button> <button id="try">Try order-service</button><div id="history"></div></section>`
     $('#try').onclick = () => run('Example', null, page)
   } else {
     rail.hidden = false
@@ -132,19 +133,27 @@ function show() {
   }
   $('#new').onclick = () => dialog.showModal()
   const history = $('#history')
-  history.innerHTML = `<p>Saved snapshots</p>${list.map((c, i) => `<button data-open="${i}">${esc(c.label)} · ${esc(c.snapshot.slice(0, 8))} · ${c.provider === 'concepts-v1' ? 'Light' : 'BGE'}</button>`).join('') || '<small>None saved</small>'}${data ? '<button id="clear">Clear workspace</button>' : ''}`
+  history.innerHTML = `<p>${isPublic ? 'This tab · last six revisions' : 'Saved snapshots'}</p>${list.map((c, i) => `<button data-open="${i}">${esc(c.label)} · ${esc(c.snapshot.slice(0, 8))} · ${isPublic ? 'Temporary' : c.provider === 'concepts-v1' ? 'Light' : 'BGE'}</button>`).join('') || '<small>None saved</small>'}${data ? '<button id="clear">Clear workspace</button>' : ''}`
   history
     .querySelectorAll('[data-open]')
     .forEach((b) => (b.onclick = () => reopen(list[b.dataset.open], view.signal)))
   if ($('#clear'))
     $('#clear').onclick = () => {
       remember(null)
+      if (isPublic) clearReviews()
       data = analysisInput = null
       select('GitHub')
       show()
     }
 }
 async function reopen(ctx, signal, destination = 'overview') {
+  if (isPublic) {
+    const previous = openReview(ctx.key)
+    if (!previous) return toast('Revision unavailable. Analyze it again.')
+    data = previous.data
+    analysisInput = previous.input
+    return go(destination)
+  }
   const version = ++reopenVersion
   try {
     const r = await api('snapshot', { ctx, signal })
@@ -239,10 +248,20 @@ const modes = {
   Example: `<p>Analyze the bundled order-service project. <a href="/ui/example.json" target="_blank" rel="noopener">Read example files ↗</a></p>`,
 }
 let mode
+if (isPublic) {
+  $('#ml').disabled = true
+  $('#analysis > p').textContent = 'Experimental scoring requires the local app. Public reviews expire after ten minutes or sooner under load. Use only public code.'
+}
 function select(key) {
   mode = key
   $('#error').textContent = ''
-  $('#inputs').innerHTML = modes[key] + '<small>Up to 500 files · 500 KB per file · 5 MB total</small>'
+  const localOnly = isPublic && !['GitHub', 'Example'].includes(key)
+  $('#submit').disabled = localOnly
+  $('#inputs').innerHTML = localOnly
+    ? '<p>Open Arclyn locally for files, folders and pasted source. The public service accepts only public GitHub projects and the bundled example.</p>'
+    : modes[key] + (isPublic
+      ? '<small>100 source files · 150 KB per file · 750 KB total · 4 MB archive · 30 seconds</small>'
+      : '<small>Up to 500 files · 500 KB per file · 5 MB total</small>')
   $('#tabs').innerHTML = Object.keys(modes)
     .map((k) => `<button type="button" class="${k === key ? 'active' : ''}">${k}</button>`)
     .join('')
@@ -256,6 +275,7 @@ $('#close').onclick = () => dialog.close()
 async function prepare(key) {
   if(key==='Current')return [structuredClone(analysisInput),data.label]
   if (key === 'Example') {
+    if (isPublic) return [{}, 'order-service']
     const response = await fetch('/ui/example.json')
     if (!response.ok) throw Error('Example files unavailable.')
     return [await response.json(), 'order-service']
@@ -350,7 +370,7 @@ async function run(key, url, destination = 'overview') {
         `<h2>${key === 'GitHub' ? 'Fetching and analyzing repository' : 'Analyzing source files'}…</h2><p id="elapsed" role="status">Building graph and quality report</p><button id="cancel">Cancel</button><div class="skeleton"></div><div class="skeleton large"></div>`
       $('#cancel').onclick = () => controller.abort()
     }
-    const res = await fetch('/workspace', {
+    const res = isPublic ? await analyzePublic(body, controller.signal) : await fetch('/workspace', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -359,7 +379,7 @@ async function run(key, url, destination = 'overview') {
     const report = await res.json().catch(() => null)
     if (!res.ok)
       throw Error(
-        recovery('analysis', res.status) +
+        (isPublic ? 'Public analysis ·' : recovery('analysis', res.status)) +
           ' ' +
           (typeof report?.detail === 'string'
             ? report.detail
@@ -393,10 +413,12 @@ async function run(key, url, destination = 'overview') {
     )
       throw Error('Incomplete analysis response. Check the server version.')
     controller.signal.throwIfAborted()
-    data = { ...report, example: key === 'Example'||(key==='Current'&&data.example), label: name }
+    const next = { ...report, example: key === 'Example'||(key==='Current'&&data.example), label: name }
+    if (isPublic) retainReview(res, next, body)
+    data = next
     analysisInput = body
-    data.created = new Date().toISOString()
-    data.ctx = contexts().find(
+    if (!isPublic) data.created = new Date().toISOString()
+    if (!isPublic) data.ctx = contexts().find(
       (c) =>
         c.snapshot === report.repository.commit_sha && c.label === name && c.risk === body.experimental,
     )

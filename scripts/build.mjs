@@ -4,6 +4,7 @@ await mkdir('dist/ui', { recursive: true })
 await build({
   entryPoints: [
     'frontend/app.js',
+    'frontend/browser-worker.js',
     'frontend/demo.js',
     'frontend/theme.js',
     'frontend/style.css',

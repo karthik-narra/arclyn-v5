@@ -5,6 +5,8 @@ import { attachment, renderAnswer, suggestions } from './messages.js'
 import { remember, contexts as saved, download, save, api as client } from './client.js'
 import { counters } from './motion.js'
 import { $, esc, icon } from './shared.js'
+import { isPublic } from './client.js'
+import { publicAssistant } from './cloud.js'
 
 let dispose
 export function leaveAssistant() {
@@ -40,7 +42,7 @@ export function assistant(data, input, go, toast, page) {
   let contexts = saved().filter(sameAnalysis)
   const snapshot = data.repository.commit_sha
   let active = contexts.find((c) => c.key === data.ctx?.key)
-  const settings = (data.settings ??= preferences())
+  const settings = (data.settings ??= isPublic ? {model:document.documentElement.dataset.ai === 'browser' ? 'browser' : 'static', routing:'summary', retrieval:'keyword'} : preferences())
   const session = new AbortController()
   let rebuilding
   let request,
@@ -57,7 +59,7 @@ export function assistant(data, input, go, toast, page) {
   }
   const main = $('main')
   main.onclick = null
-  main.innerHTML = `<div class="intro"><div><h1>Assistant · ${esc(data.label)}</h1><small>Local workspace · Verify generated claims against the source.</small></div><button id="fresh">＋ New conversation</button></div>
+  main.innerHTML = `<div class="intro"><div><h1>Assistant · ${esc(data.label)}</h1><small>${isPublic ? 'Public' : 'Local'} workspace · Verify generated claims against the source.</small></div><button id="fresh">＋ New conversation</button></div>
  <div class="tabs"><a href="#assistant">Chat</a><a href="#intelligence">AI Intelligence</a></div><section class="context">
  <label>Repository context<select id="contexts"></select></label>
  <label>Language model<select id="model"><option value="coder">Qwen Coder 1.5B</option><option value="small">Qwen Coder 0.5B</option><option value="ollama">Ollama</option></select></label>
@@ -85,7 +87,6 @@ export function assistant(data, input, go, toast, page) {
  <section id="evidenceCard" hidden><div class="heading row"><h2>Retrieval evidence</h2></div><div class="pad" id="evidence">Select an answer to inspect the retrieved sources and graph links.</div></section>
  </div></div>
  <dialog id="upload" aria-label="Inspect source"></dialog><dialog id="viewer" aria-labelledby="viewerTitle"><div class="row"><h2 id="viewerTitle">Source</h2><button id="dismiss" aria-label="Close source">×</button></div><div id="snippet"></div></dialog>`
-  const files = attachment(session.signal, highlight)
   const intel = $('#intel')
   main.classList.add('assistantView')
   $('.tabs a[href="#' + page + '"]').classList.add('active')
@@ -116,7 +117,6 @@ export function assistant(data, input, go, toast, page) {
     paint()
     counters(intel)
   }
-  for (const id of Object.keys(settings)) $('#' + id).value = settings[id]
   const feed = $('#messages'),
     status = $('#feedback'),
     viewer = $('#viewer'),
@@ -125,6 +125,11 @@ export function assistant(data, input, go, toast, page) {
     prompt.style.height = 'auto'
     prompt.style.height = Math.min(148, prompt.scrollHeight + 4) + 'px'
   }
+  if (isPublic) {
+    return publicAssistant(data, go, session.signal, message, showEvidence)
+  }
+  const files = attachment(session.signal, highlight)
+  for (const id of Object.keys(settings)) $('#' + id).value = settings[id]
   const alert = (err) => {
     if (!closed) status.textContent = err.name === 'AbortError' ? 'Generation stopped.' : err.message
   }
@@ -652,6 +657,7 @@ export function assistant(data, input, go, toast, page) {
       btn.className = 'cite'
       btn.textContent = '[' + (i + 1) + '] ' + item.path + ':' + item.start + '–' + item.end
       btn.onclick = () => {
+        if (isPublic) return go('files', item.path, item.start)
         if (!temporary) return source(item.id)
         if (files.current?.path !== item.path || !files.current?.preview) {
           toast('Temporary source cleared. Reattach and ask again.')
@@ -677,7 +683,13 @@ export function assistant(data, input, go, toast, page) {
   function showEvidence(turn) {
     $('#evidenceCard').hidden = !turn.sources.length
     const panel = $('#evidence')
-    panel.innerHTML = `<strong>${turn.sources.length} source excerpts</strong><p>${esc(turn.question)}</p>`
+    panel.innerHTML = `<strong>${turn.sources.length} ${isPublic ? 'source references' : 'source excerpts'}</strong><p>${esc(turn.question)}</p>`
+    if (isPublic) for (const [i, item] of turn.sources.entries()) {
+      const entry = document.createElement('div')
+      entry.textContent = '[' + (i + 1) + '] ' + item.symbol + ' · ' + item.path +
+        (item.warnings || []).map(([rule, line]) => ' · ' + rule + ' at line ' + line).join('')
+      panel.append(entry)
+    }
     panel.append(citations(turn.sources, turn.metadata?.temporary))
     if (turn.links.length)
       panel.insertAdjacentHTML(
@@ -698,6 +710,8 @@ export function assistant(data, input, go, toast, page) {
             ? 'Retrieval'
             : turn.model === 'static'
               ? 'Static analysis'
+              : turn.model === 'DistilBERT'
+                ? 'Browser AI · DistilBERT · Extracted from graph facts'
               : turn.model === 'search'
                 ? 'Source search'
                 : 'Generated interpretation · ' + turn.model + ' · Verify claims'
@@ -748,7 +762,7 @@ export function assistant(data, input, go, toast, page) {
         context.textContent = 'Follow-up interpreted as ' + turn.resolved_question
         answer.before(context)
       }
-      if (turn.sources.length && turn.model !== 'static') {
+      if (turn.sources.length && turn.model !== 'static' && !isPublic) {
         const note = document.createElement('small')
         note.textContent = turn.citations?.length
           ? 'References identify source excerpts. Check the generated interpretation against the code.'

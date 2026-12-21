@@ -77,7 +77,7 @@ export function render(page, d, label, focus, go) {
   ].filter(Boolean)
   main.innerHTML =
     `<div class="intro"><div><h1>${esc(label)} ${d.example ? tag('Example', 'var(--warn)') : ''}</h1>
- <small>${icon('dependencies')} ${esc(d.repository.branch || d.repository.requested_ref || (d.origin === 'local' ? 'Snapshot' : 'Commit'))}　<code>${esc(d.repository.commit_sha.slice(0, 8))}</code>　·　${icon('clock')} ${fmt(d.duration_ms)} ms</small></div>
+ <small>${icon('dependencies')} ${esc(d.repository.branch || d.repository.requested_ref || (d.origin === 'github' ? 'Commit' : 'Snapshot'))}　<code>${esc(d.repository.commit_sha.slice(0, 8))}</code>　·　${icon('clock')} ${fmt(d.duration_ms)} ms</small></div>
  <span class="status"><i></i>${warnings.length ? 'Partial analysis' : 'Analysis complete'}</span></div>` +
     (warnings.length
       ? `<p class="notice">${esc(warnings.join(' · '))} · ${link('repository', 'View coverage')}</p>`

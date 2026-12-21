@@ -10,7 +10,8 @@ const errors = []
 async function downloads(page, sample) {
   let report
   for (const ext of ['json','pdf','md','csv','zip']) {
-    const [file] = await Promise.all([page.waitForEvent('download'),page.click('a[download$=".'+ext+'"]')])
+    await page.selectOption('#format',ext)
+    const [file] = await Promise.all([page.waitForEvent('download'),page.click('#download')])
     const bytes = fs.readFileSync(await file.path())
     assert.ok(bytes.length > 100)
     if (ext === 'json') {
@@ -37,32 +38,45 @@ try {
     const home = await page.goto(base, {timeout:120000})
     assert.ok(home.ok())
     assert.ok(home.headers()['content-security-policy'].includes("frame-ancestors 'none'"))
+    await page.waitForSelector('#origin:not(:empty)')
     for (const sample of [true,false]) {
       if (!sample) {
+        await page.click('#new')
         await page.fill('#url','https://github.com/pallets/markupsafe')
-        await page.click('#analyze')
-      }
-      await page.waitForFunction(()=>!document.querySelector('#analyze').disabled, null, {timeout:50000})
-      console.log(width, await page.innerText('#state'))
-      assert.equal(await page.locator('#output .brief').count(),1)
+        const [res] = await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/analyze'),{timeout:50000}),page.click('#submit')])
+        assert.equal(res.status(),200)
+        await page.locator('#rail strong').getByText('pallets/markupsafe').waitFor()
+      } else await page.click('nav [data-page=workspace]')
+      await page.click('#rail a[href="#graph"]')
+      await page.waitForSelector('#scene .node')
       assert.ok(await page.locator('#scene .node').count())
-      const initial = await page.innerText('#impact')
-      if (sample) assert.match(initial,/shipping_fee.*api.py/)
+      const initial = await page.innerText('#inspector h3')
       await page.locator('#scene .node').nth(1).click()
-      assert.notEqual(await page.innerText('#impact'), initial)
+      assert.notEqual(await page.innerText('#inspector h3'), initial)
+      if(sample){
+        await page.fill('#search','shipping_fee')
+        await page.locator('#matches [data-id]').filter({hasText:'shipping.shipping_fee'}).first().click()
+      }
       await page.click('#traceNode')
-      assert.match(await page.innerText('#impact'),/Upstream files/)
-      await page.click('#theme')
+      await page.waitForSelector('#sourceJump')
+      if(sample)assert.match(await page.innerText('#output'),/api.py/)
+      await page.click('#themes')
+      await page.locator('#popup button').filter({hasText:sample?'Daylight':'Midnight'}).click()
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
-      assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0)
+      assert.deepEqual(await page.evaluate(()=>[...Object.keys(localStorage),...Object.keys(sessionStorage)]),['arclyn.theme'])
+      await page.click('#rail a[href="#reports"]')
+      await page.click('#generate')
+      await page.waitForSelector('#output .brief')
       await downloads(page, sample)
       if (process.env.ARCLYN_VERIFY_DIR) {
         await page.evaluate(()=>window.scrollTo(0,0))
         await page.screenshot({path:process.env.ARCLYN_VERIFY_DIR+'public-'+width+'-'+sample+'.png'})
       }
     }
-    await page.click('#example')
-    await page.locator('#project').getByText('order-service').waitFor()
+    await page.click('#new')
+    await page.click('#tabs button:has-text("Example")')
+    await page.click('#submit')
+    await page.locator('#rail strong').filter({hasText:'order-service'}).waitFor()
     await page.close()
   }
   assert.deepEqual(errors,[])

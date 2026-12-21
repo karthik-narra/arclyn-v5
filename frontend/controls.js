@@ -1,7 +1,7 @@
 import {optionalStatus} from './evidence.js'
 import { health } from './health.js'
 import { $, esc, icon } from './shared.js'
-import { api } from './client.js'
+import { api, isPublic } from './client.js'
 export function controls(tabs, go, get, open) {
   const menu = $('#popup'),
     sheet = $('#sheet')
@@ -76,6 +76,38 @@ export function controls(tabs, go, get, open) {
     sheet.showModal()
   }
   async function status() {
+    if (isPublic) {
+      panel('System Status', '<p>Public service · Local models and storage stay on your computer.</p><button id="refresh">Refresh checks</button><div id="services" role="status"></div>')
+      const out = $('#services'), button = $('#refresh')
+      async function inspect() {
+        button.disabled = true
+        out.textContent = 'Checking…'
+        try {
+          const response = await fetch('/ready', {cache:'no-store', signal:AbortSignal.timeout(6000)})
+          const state = await response.json()
+          if (!response.ok || state.status !== 'ok') throw Error()
+          const rows = {
+            API:'Available', Analysis:state.analysis_busy ? 'Busy' : 'Ready',
+            Graph:get()?.nodes ? get().nodes.length + ' nodes' : 'No analysis',
+            Reports:get()?.ctx ? 'Checking revision…' : 'No analysis',
+            ...(document.documentElement.dataset.ai === 'browser' ? {'Browser AI':'DistilBERT · On demand'} :
+              {'Cloudflare Workers AI':state.cloud_configured ? 'Configured · untested' : 'Off'}),
+            'Local models and ML':'Local only',
+          }
+          if (get()?.ctx) {
+            try {
+              const graph = await api('graph?', {ctx:get().ctx})
+              rows.Reports = graph.snapshot === get()?.ctx?.snapshot ? 'Revision available' : 'Revision changed'
+            } catch (e) { rows.Reports = e.message }
+          }
+          out.innerHTML = Object.entries(rows).map(([key,value]) =>
+            '<div class="row">' + key + '<strong>' + esc(value) + '</strong></div>').join('')
+        } catch { out.textContent = 'Public service check failed. Retry shortly.' }
+        finally { button.disabled = false }
+      }
+      button.onclick = inspect
+      return inspect()
+    }
     panel(
       'System Status',
       '<p>Loopback diagnostics · Internet access is separate. Local Qwen operates independently of optional Ollama.</p><button id="refresh">Refresh checks</button><div id="services" role="status"></div>',
@@ -154,6 +186,12 @@ export function controls(tabs, go, get, open) {
       ['Analysis Report', get() && (() => go('repository'))],
       ['Export & Download', get() && (() => go('reports'))],
       ['System Status', status],
+      ...(isPublic ? [['Settings', () => {
+        const privacy = document.documentElement.dataset.ai === 'browser' ? 'Browser AI runs on this device.' : 'Cloud review requires consent for each request.'
+        panel('Settings', '<p>Appearance is saved in this browser. Revisions and conversations stay temporary. '+privacy+'</p><div class="wrap"><button id="appearance">Theme</button><button id="chatSettings">Assistant settings</button></div>')
+        $('#appearance').onclick = () => { sheet.close(); $('#themes').click() }
+        $('#chatSettings').onclick = () => { sheet.close(); go('assistant') }
+      }]] : []),
     ])
   function search() {
     panel(

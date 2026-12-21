@@ -24,9 +24,13 @@ def archive(entries):
 
 def test_public_routes_and_report():
     with TestClient(public.app) as client:
-        assert client.get("/").status_code == 200
-        for path in ("/ai/runtime", "/docs", "/openapi.json", "/ui/app.js", "/ui/index.html",
-                     "/ui/example.json", "/.env", "/api/analyze/private-key"):
+        home = client.get("/")
+        assert home.status_code == 200
+        assert 'data-mode="public"' in home.text and '/ui/app.js' in home.text
+        for name in ("app.js", "example.json", "theme.js", "assistant.css", "arclyn.css"):
+            assert client.get("/ui/" + name).status_code == 200
+        for path in ("/ai/runtime", "/docs", "/openapi.json", "/ui/public.js", "/ui/index.html",
+                     "/ui/demo.html", "/.env", "/api/analyze/private-key"):
             assert client.get(path).status_code == 404
         for path in ("/workspace", "/analyze", "/ai/index", "/predict/defects"):
             assert client.post(path).status_code == 404

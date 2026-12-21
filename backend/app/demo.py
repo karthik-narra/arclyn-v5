@@ -25,10 +25,13 @@ HEADERS = {
 }
 
 
-def build_example(frontend):
+def build_example(frontend, *, workspace=None):
     sample = json.loads((frontend / "example.json").read_bytes())
     collector = Collector()
-    report = checked_analysis(WorkspaceRequest(files=sample["files"], polyglot=True), collector)
+    report = checked_analysis(WorkspaceRequest(files=sample["files"], polyglot=True,
+                                               include_source=workspace is not None), collector)
+    if workspace is not None:
+        workspace.update(report, origin="bundled example")
     index = store.build(report, collector.finish(report), Concepts())
     index["configuration"] = {"experimental": False}
     result = services.sections(index, None, None, "complete", None, None)

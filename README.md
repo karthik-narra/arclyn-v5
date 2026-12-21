@@ -4,6 +4,8 @@
 
 <h1 align="center">Arclyn V5</h1>
 
+> [Open the Arclyn V5 demo](https://arclyn-v5.onrender.com/). The free server can take about a minute to wake up. Try the bundled order-service project or a small public GitHub repository. In Assistant, ask **Which file defines place_order?** and follow the citation. See the [V5 comparison report](docs/ARCLYN_V5_PUBLIC_PARITY.md) for the original interface review.
+
 <p align="center"><strong>Trace a code change from one function to the files and tests that depend on it.</strong></p>
 
 <p align="center">
@@ -42,20 +44,26 @@ Arclyn turns source code into an interactive knowledge graph. Follow calls and i
 
 ## Features
 
-| Capability | [Public demo](https://arclyn-v5.onrender.com/) | Local workspace |
+| Capability | Public mode in this workspace | Local workspace |
 | --- | --- | --- |
 | Repository input | Bundled example or small public GitHub repository | GitHub, files, folders or pasted code |
-| Knowledge graph | Search symbols, filter relationships and export SVG or PNG | Jump from a node to its source and inspect dependencies |
-| Change impact | Trace upstream files within three steps | Adjust depth, inspect paths and find related tests |
+| Knowledge graph | Search, filter, open redacted public source and export SVG or PNG | Jump from a node to its source and inspect dependencies |
+| Change impact | Trace paths and related tests up to twelve steps | Adjust depth, inspect paths and find related tests |
 | Code quality | Review findings, severity and complexity | Inspect evidence and open the affected lines |
-| Reports | PDF, JSON, CSV, Markdown and ZIP | Save revisions and compare changes across snapshots |
-| AI and ML | Optional cloud explanations and semantic symbol search with per-request consent | Source excerpts, local models, saved conversations and experimental scoring |
+| Reports | Section previews, PDF, JSON, CSV, Markdown, ZIP and temporary revision comparison | Save revisions and compare changes across snapshots |
+| AI and ML | Browser-based DistilBERT question answering and static symbol search | Source excerpts, local models, saved conversations and experimental scoring |
 
 **Language coverage** spans Python, JavaScript, TypeScript, Java, C and C++. Python has the most extensive quality checks. The public service accepts up to 100 source files and 750 KB of selected source. See [coverage and operating limits](docs/OPERATIONS.md#anonymous-github-analysis).
 
 ## Ask Arclyn in the public demo
 
-When cloud AI is enabled, open **Ask Arclyn**, choose **Trace change impact** and enter `place_order`. Review the sharing notice and confirm that request. Match the numbered references in the answer to the file and symbol list below it.
+Open **Assistant** and ask **Which file defines place_order?** in Browser AI mode or **Who calls place_order?** in Static analysis. Open a numbered reference to check the relevant lines in Code Explorer.
+
+The demo uses [DistilBERT](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad) on the visitor's CPU. It extracts short answers from graph facts. Ask a specific question in English about a function, file count or language. Check answers against the evidence. First use downloads up to 89 MB of runtime and model files. Questions stay in the tab. If downloads are blocked, choose Static analysis. Graphs, reports and repository analysis work independently.
+
+### Optional Cloudflare configuration
+
+The browser release disables the cloud endpoint. Separate deployments configured for Workers Free can instead use the following models with explicit consent per question.
 
 - **Qwen2.5-Coder 32B** explains selected graph relationships, architecture, complexity and existing static warnings. It can suggest a correction and a test. Treat generated explanations as hypotheses and check the source.
 - **BGE Small** reranks up to ten candidate symbols by semantic similarity. Try `delivery cost` on the order service. Search uses a fixed vocabulary and a shortlist, so it can miss relevant code.
@@ -65,7 +73,7 @@ AI has shared [free usage limits](docs/OPERATIONS.md#public-cloud-ai). The graph
 
 ## Architecture
 
-Arclyn parses repository code without executing it. Both modes share the analysis engine. The public worker exits after analysis. With AI enabled, a compact selection of graph and finding metadata stays in server memory for up to ten minutes. In the local workspace, **Save & index** preserves a revision for search, comparison and follow-up questions.
+Arclyn parses repository code without executing it. Both modes share the original V5 frontend and analysis engine. The public worker exits after analysis. A bounded collection of redacted reports and optional cloud contexts stays in server memory for up to ten minutes. The browser holds recent public revisions and temporary chats in tab memory. In the local workspace, **Save & index** preserves a revision for search, comparison and follow-up questions.
 
 ![Two inputs feed FastAPI validation, Python AST or Tree-sitter parsing, and NetworkX graph analysis. Both modes return findings and reports. Only local users can save SQLite snapshots.](docs/readme/architecture.svg)
 
@@ -141,7 +149,7 @@ Use the browser tab opened by the launcher. It selects an available loopback por
 | [MarkupSafe at `4e11127`](https://github.com/pallets/markupsafe/tree/4e111271b1494995708a9e878a10829b5e10c7ba) | 280 nodes, 609 relationships and 9 findings across 12 parsed files. One C file had a parse error. |
 | [Public API](tests/test_public.py) and [release checks](tests/test_candidate.py) | 23 targeted pytest cases passed, including input limits, isolation and report integrity |
 | [Frontend tests](tests/arclyn-unit.mjs) | 26 Node.js tests passed |
-| [Live browser checks](tests/public.mjs) | Chrome at 390 and 1440 px verified graph navigation, impact and all five report downloads |
+| [Public browser checks](tests/public.mjs) | Chrome at 390 and 1440 px verified graph navigation, impact and all five report downloads on loopback |
 | [Retrieval evaluation](artifacts/evaluations/retrieval-results.json) | BGE hybrid search achieved **0.9792 mean Recall@5** on 12 [fixture questions](tests/rag_cases.json). This measures retrieval of relevant evidence on that set. |
 
 <a name="phase-5-defect-prediction"></a>
@@ -150,7 +158,7 @@ Use the browser tab opened by the launcher. It selects an available loopback por
 <details>
 <summary><strong>Install the ML dependencies and reproduce the test runs</strong></summary>
 
-Use PowerShell, the virtual environment above, Node.js 24 and npm. The Python suite imports the offline ML dependencies. The browser check uses installed Chrome, the live service and the current MarkupSafe default branch. Repository counts can change as that branch advances.
+Use PowerShell, the virtual environment above, Node.js 24 and npm. The Python suite imports the offline ML dependencies. The smoke check uses installed Chrome and temporary loopback servers.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt -r requirements-languages.txt
@@ -160,7 +168,7 @@ npm.cmd test
 npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run build
-node tests/public.mjs https://arclyn-v5.onrender.com
+.\.venv\Scripts\python.exe -B scripts/verify_public_parity.py smoke
 ```
 
 For the full test matrix, see [operations and verification](docs/OPERATIONS.md#troubleshooting-and-verification).

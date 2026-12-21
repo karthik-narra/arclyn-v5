@@ -22,9 +22,9 @@ MAX_EXPANDED = 16_000_000
 MAX_OUTPUT = 6_000_000
 
 
-def download(url):
+def download(url, revision="HEAD"):
     _, owner, name = normalize_github_url(url)
-    target = f"https://codeload.github.com/{owner}/{name}/tar.gz/HEAD"
+    target = f"https://codeload.github.com/{owner}/{name}/tar.gz/{revision}"
     data = bytearray()
     with httpx.stream("GET", target, follow_redirects=False, trust_env=False, timeout=8,
                       headers={"Accept-Encoding": "identity", "User-Agent": "Arclyn-V5"}) as response:
@@ -64,9 +64,18 @@ def sources(data):
     return WorkspaceRequest(files=files, polyglot=True), commit, omitted
 
 
-def analyze(url):
+def validate_revision(value):
+    if (not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_./-]{0,99}", value)
+            or ".." in value or any(part in ("", ".") for part in value.split("/"))):
+        raise ValueError("Unsupported public revision")
+    return value
+
+
+def analyze(url, *, revision=None, workspace=None):
     _, owner, name = normalize_github_url(url)
-    request, commit, omitted = sources(download(url))
+    archive = download(url, validate_revision(revision)) if revision else download(url)
+    request, commit, omitted = sources(archive)
+    request.include_source = workspace is not None
     collector = Collector()
     report = checked_analysis(request, collector)
     if len(report["nodes"]) > 1500 or len(report["edges"]) > 4000:
@@ -74,10 +83,14 @@ def analyze(url):
     report["origin"] = "github"
     repo = report["repository"]
     repo.update(owner=owner, name=name, url=f"https://github.com/{owner}/{name}")
+    if revision:
+        repo["requested_ref"] = revision
     if re.fullmatch("[0-9a-f]{40}", commit):
         repo["commit_sha"] = commit
     else:
         report["origin"] = "github (revision is a selected-content digest)"
+    if workspace is not None:
+        workspace.update(report)
     index = store.build(report, collector.finish(report), Concepts())
     index["configuration"] = {"experimental": False}
     result = services.sections(index, None, None, "complete", None, None)
@@ -87,14 +100,17 @@ def analyze(url):
     return result
 
 
-def package(report):
+def package(report, workspace=None):
     title = "arclyn-" + report["snapshot"][:12]
     body = {"report": report, "exports": {}}
     if len(services.render(title, report, "json")) > 1_200_000:
         raise HTTPException(413)
-    for fmt in ("pdf", "md", "csv", "zip"):
-        data = services.render(title, report, fmt)
-        body["exports"][fmt] = base64.b64encode(data).decode("ascii")
+    if workspace is None:
+        for fmt in ("pdf", "md", "csv", "zip"):
+            data = services.render(title, report, fmt)
+            body["exports"][fmt] = base64.b64encode(data).decode("ascii")
+    else:
+        body["workspace"] = workspace
     encoded = json.dumps(body, ensure_ascii=False, allow_nan=False).encode()
     if len(encoded) > MAX_OUTPUT:
         raise HTTPException(413)
@@ -108,7 +124,10 @@ if __name__ == "__main__":
         resource.setrlimit(resource.RLIMIT_CPU, (15, 16))
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     try:
-        sys.stdout.buffer.write(package(analyze(sys.stdin.buffer.read(512).decode())))
+        job = json.loads(sys.stdin.buffer.read(1024))
+        workspace = {} if job["workspace"] else None
+        result = analyze(job["url"], revision=job["revision"], workspace=workspace)
+        sys.stdout.buffer.write(package(result, workspace))
     except HTTPException as exc:
         sys.exit({413: 13, 504: 14, 502: 12}.get(exc.status_code, 22))
     except (MemoryError, RecursionError):
